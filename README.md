@@ -24,6 +24,33 @@ The full findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). In short:
 | `output/NN_*.csv` | Numbered audit tables cited in the report |
 | `inventory/` | Every source URL with HTTP status and size, plus SHA-256 hashes |
 
+## The final product: best code per EIN
+
+`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v1-2026-12-16.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
+
+| Column | Description |
+|---|---|
+| `category` | Workflow category (below) |
+| `best_ntee` | Best 3-character NTEE code; `NA` when there is none |
+| `nteev2` | NTEE-V2 code `SUBSECTOR-CODE-TYPE`, e.g. `EDU-B70-RG` |
+| `org_type` | `RG`, or a specialty type (`MS`, `MM`, `PA`, `AA`, `NS`, `MT`, `RP`) taken from the latest raw code for that field |
+| `method` | How the code was picked: single code, hybrid rule (and which branch), mission review, crosswalk, … |
+| `confidence` | `high`, `medium`, `low` or `none` |
+| `flag_reason` | Why the row needs review; empty for category 1 |
+| `has_mission` | Whether an e-file mission statement exists |
+| `best_ntee_label`, `code_history`, `candidates` | Full file only: description, run-length history `B25{2003-2008};;…`, candidate codes |
+
+| Category | EINs | % |
+|---|---|---|
+| 1 Automatic, high confidence | 3,283,274 | 87.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 350,512 | 9.3 |
+| 3 Queue: mission available, no usable code | 8,914 | 0.2 |
+| 4 Flag: no usable code, no mission | 106,914 | 2.9 |
+
+Category 1 is single-code orgs, conflicts within one major group, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups (75–80% acceptable in the blind test); about 60% of them have a mission to check against.
+
+Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 matches it 94% on the full code and 99.97% on the major group. A further 488k category-1 orgs that NCCS codes Z99 get a code here from their history.
+
 ## Converting codes to NTEE-V2
 
 ```r
@@ -99,6 +126,7 @@ The raw data (about 168 GB) and the DuckDB database (about 54 GB) are not in the
 8. `scripts/13_build_xwalks.R` writes the crosswalks.
 9. `scripts/15_ruling_year.R` builds the ruling-date history; ruling year = earliest date on record.
 10. `scripts/16`–`18` run the conflict-rule test, the workflow counts and the mixed valid/invalid check.
+11. `scripts/19_ntee_best.R` builds the final per-EIN table.
 
 Scripts `00*`, `05*`, `06*`, `profile_ntee.R` and `check_*.R` are exploratory or supporting.
 

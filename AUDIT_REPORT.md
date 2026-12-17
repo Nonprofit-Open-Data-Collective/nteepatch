@@ -32,6 +32,33 @@ Three caveats:
 - 4-character specialty codes count toward an org's code history: through same-row `NTEEFINAL` in legacy years, and as the padded field (when it's a valid code) in IRS years.
 - Every conflict-class EIN can be resolved automatically. The split between automatic and adjudication only controls which ones get human review.
 
+## The final product: best code per EIN
+
+`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v1-2026-12-16.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
+
+| Column | Description |
+|---|---|
+| `category` | Workflow category (below) |
+| `best_ntee` | Best 3-character NTEE code; `NA` when there is none |
+| `nteev2` | NTEE-V2 code `SUBSECTOR-CODE-TYPE`, e.g. `EDU-B70-RG` |
+| `org_type` | `RG`, or a specialty type (`MS`, `MM`, `PA`, `AA`, `NS`, `MT`, `RP`) taken from the latest raw code for that field |
+| `method` | How the code was picked: single code, hybrid rule (and which branch), mission review, crosswalk, … |
+| `confidence` | `high`, `medium`, `low` or `none` |
+| `flag_reason` | Why the row needs review; empty for category 1 |
+| `has_mission` | Whether an e-file mission statement exists |
+| `best_ntee_label`, `code_history`, `candidates` | Full file only: description, run-length history `B25{2003-2008};;…`, candidate codes |
+
+| Category | EINs | % |
+|---|---|---|
+| 1 Automatic, high confidence | 3,283,274 | 87.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 350,512 | 9.3 |
+| 3 Queue: mission available, no usable code | 8,914 | 0.2 |
+| 4 Flag: no usable code, no mission | 106,914 | 2.9 |
+
+Category 1 is single-code orgs, conflicts within one major group, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups (75–80% acceptable in the blind test); about 60% of them have a mission to check against.
+
+Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 matches it 94% on the full code and 99.97% on the major group. A further 488k category-1 orgs that NCCS codes Z99 get a code here from their history.
+
 ## Conflicting codes: which one is right?
 
 **646,816 orgs (17.8%)** have more than one valid field code over their history: 297,108 within one major group and 349,708 across groups. To test rules for choosing among them, a reviewer looked at 300 conflicted orgs (stratified sample) with only the mission statement and the shuffled candidate codes; no years or counts were shown. The reviewer marked every candidate that fit.

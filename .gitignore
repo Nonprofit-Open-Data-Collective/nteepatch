@@ -6,3 +6,5 @@ tmp/
 logs/
 # full reviewer bundle (83 MB) is rebuilt by scripts/12_reviewer_bundle.R
 output/reviewer_bundle/reviewer_bundle_*.csv
+# full best-code file (60 MB) is rebuilt by scripts/19_ntee_best.R; the compact file is committed
+output/ntee_best/ntee_best_v1-*.parquet

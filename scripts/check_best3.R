@@ -1,0 +1,5 @@
+suppressPackageStartupMessages({ library(DBI); library(duckdb) })
+con <- dbConnect(duckdb(), "D:/BMF_NTEE_AUDIT/bmf_ntee_audit.duckdb", read_only = TRUE)
+print(dbGetQuery(con, "SELECT nteev2, best_ntee_label, count(*) n FROM ntee_best WHERE best_ntee LIKE '_00' GROUP BY ALL ORDER BY n DESC LIMIT 4"), row.names=FALSE)
+print(dbGetQuery(con, "SELECT count(*) FILTER (WHERE best_ntee_label LIKE '%not a valid%') bad_labels FROM ntee_best"))
+dbDisconnect(con, shutdown = TRUE)
