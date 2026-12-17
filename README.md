@@ -1,0 +1,107 @@
+# ntee_fix
+
+A proposed workflow for fixing invalid, conflicting and missing NTEE codes in the IRS Business Master File (BMF). It is built on an audit of every BMF archive NCCS publishes, 1989–2026.
+
+The full findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). In short:
+
+- **Missing codes are a new gap.** Legacy NCCS BMF files have a code for nearly every organization. The raw IRS BMF (2023 onward) is 30–33% missing.
+- **History fills most of it.** 90.6% of orgs missing a code today have one in a legacy NCCS file.
+- **About 93% of EINs can be coded automatically,** from a single valid code, a hybrid rule for conflicting codes, or crosswalks. About 1.7% are candidates for adjudication against their mission statements. About 2.9% have no usable code and no mission.
+
+## What's here
+
+| Path | Contents |
+|---|---|
+| `AUDIT_REPORT.md` | Findings, workflow counts, conflict-rule test |
+| `scripts/nteev2_clean.R` | **The converter**: raw NTEE (legacy NTEECC, NTEEFINAL or IRS NTEE_CD) to NTEE-V2, with resolution method and confidence |
+| `reference/xwalk/ntee_code_xwalk.csv` | Code-level crosswalk: raw code to NTEE (typos, an undocumented IRS code, chapter families) |
+| `reference/xwalk/ntee_ein_xwalk.csv` | Org-level crosswalk: EIN (+ raw code) to NTEE, from org history and mission review |
+| `reference/lookups/` | NCCS lookup tables (NTEE codes, NTEE-V2 subsectors, legacy 5-character crosswalk, …) |
+| `reference/irs_eo_info/` | IRS EO BMF codebook (January 2026) and its NTEE list |
+| `output/reviewer_bundle/` | Review queue: one row per EIN with the evidence needed to decide a code (CSV and XLSX) |
+| `output/mission_review/` | Mission-statement reviews of invalid, specialty and resolved codes |
+| `output/adjudication/` | Blind test of rules for conflicting codes; workflow counts by lane |
+| `output/NN_*.csv` | Numbered audit tables cited in the report |
+| `inventory/` | Every source URL with HTTP status and size, plus SHA-256 hashes |
+
+## Converting codes to NTEE-V2
+
+```r
+source("scripts/nteev2_clean.R")
+
+# legacy NCCS files: NTEECC plus the same-row NTEEFINAL
+out <- nteev2_clean(bmf$NTEECC, source_type = "legacy_nteecc",
+                    companion = bmf$NTEEFINAL, ein = bmf$EIN)
+
+# IRS BMF
+out <- nteev2_clean(irs$NTEE_CD, source_type = "irs", ein = irs$EIN)
+```
+
+Each input row returns:
+
+| Column | Description |
+|---|---|
+| `ntee_orig` | The input, unchanged |
+| `ntee_std` | The normalized code |
+| `ntee_kind` | One of `valid3`, `spec4`, `invalid3`, `stub`, … |
+| `ntee_resolved` | The 3-character field code |
+| `nteev2_org_type` | The organization type, such as `RG` or `MS` |
+| `nteev2_subsector` | The NTEE-V2 subsector |
+| `nteev2` | The full code, e.g. `EDU-B70-MS` |
+| `resolution_method` | The rule that produced the code |
+| `resolution_confidence` | `high`, `medium`, `low` or `none` |
+
+Missing input stays `NA`; NCCS emits `UNU-Z99-RG` instead.
+
+Rules apply in order:
+1. Valid code (common codes 01–19 map to x00).
+2. Valid code plus a 4th character: drop the 4th character.
+3. 5-character `NTEEFINAL`.
+4. 4-character specialty code with a same-row `NTEEFINAL`.
+5. EIN crosswalk.
+6. Code crosswalk.
+7. Specialty code padded (`B117` → B70) and validated, else x00.
+8. Stub padded.
+9. Letter O read as zero.
+10. Undefined common code → x00.
+11. Otherwise unresolved.
+
+Organizations whose code points at a university or hospital go to `UNI` or `HOS` with their own type, so specialty support orgs land there too. Filter on `nteev2_org_type == "RG"` to drop them. `scripts/14_test_nteev2_clean.R` runs 22 edge-case tests and a comparison against the NTEE-V2 NCCS publishes.
+
+## Choosing among conflicting codes
+
+For orgs whose history holds more than one valid code, use the **hybrid rule**:
+- If one code covers at least 80% of the org's years, use it (the mode).
+- Otherwise use the latest code that has held for at least 3 years.
+
+In a blind mission review of 300 conflicted orgs, the hybrid rule gave an acceptable code 83% of the time. That's better than the mode alone (77%) or the most recent code (80%). Details are in the report and `output/adjudication/`.
+
+## Reviewer bundle format
+
+`output/reviewer_bundle/review_queue_*.xlsx` has one row per EIN and one sheet per queue. Text cells follow these conventions so the bundle can be parsed into JSON:
+
+- **Code sequences:** `B25{2003-2008};;B34{2009}`, each code followed by the years it held.
+- **Code lists with labels:** `A24 {description} ;; A37 {description}`. Specialty codes show type and field, as in `B117 {Single Organization Support -> Libraries}`.
+- **Candidates:** `basis:CODE[confidence] | ...`.
+- **Review columns:** `review_decision`, `review_decision_label`, `review_type`, `reviewer`, `reviewed_at`, `review_notes`.
+
+## Rebuilding
+
+The raw data (about 168 GB) and the DuckDB database (about 54 GB) are not in the repo. Requirements: R 4.5+ with `DBI`, `duckdb` and `openxlsx`, plus `curl`. Paths are set to `D:/BMF_NTEE_AUDIT`; edit `ROOT` in each script to relocate.
+
+1. `scripts/01_download.sh` downloads every source in `inventory/source_inventory.csv`.
+2. `scripts/02_load_sources.R` loads one DuckDB table per file into the `src` schema.
+3. `scripts/02b_hashes.R` flags byte-identical monthly files as duplicates. It reads `inventory/sha256_all.txt`.
+4. `scripts/03_build_long.R` builds the harmonized long table `bmf_long`, keeping original NTEE values.
+5. `scripts/04_audit.R` produces the missingness, gap-fill and code-change tables (`output/01`–`23`).
+6. `scripts/07`–`11` build the evidence ladder for invalid codes and the mission-review samples. Mission text comes from NCCS e-file tables `F9-P03-T00-MISSION` and `F9-P03-T02-PROGRAMS-EZ` (efile_v3_1, 2009–2025).
+7. `scripts/12_reviewer_bundle.R` builds the reviewer bundle.
+8. `scripts/13_build_xwalks.R` writes the crosswalks.
+9. `scripts/15_ruling_year.R` builds the ruling-date history; ruling year = earliest date on record.
+10. `scripts/16`–`18` run the conflict-rule test, the workflow counts and the mixed valid/invalid check.
+
+Scripts `00*`, `05*`, `06*`, `profile_ntee.R` and `check_*.R` are exploratory or supporting.
+
+## Status
+
+The mission reviews and crosswalk decisions were made by Claude subagents reading e-file mission statements. They are marked `reviewed_by: claude-subagent …` and still need human review before production use. Confidence tiers come from spot-checks of 5–25 orgs per cell, so treat them as approximate.
