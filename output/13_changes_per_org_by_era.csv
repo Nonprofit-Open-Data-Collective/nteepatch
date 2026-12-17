@@ -1,0 +1,4 @@
+"era","n_orgs","n_transitions","n_code3_changes","pct_transitions_changed","n_major_changes","pct_transitions_major_changed","n_orgs_with_any_change"
+"IRS era (NTEE_CD)",1624704,44365915,2682,0.006,1508,0.003,2638
+"legacy (NCCS NTEECC)",2926155,124212543,1465505,1.18,947823,0.763,478525
+"seam legacy->IRS",1146214,1146214,309117,26.969,163953,14.304,309117

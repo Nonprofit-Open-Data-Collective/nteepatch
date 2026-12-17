@@ -1,0 +1,5 @@
+pf_filing_requirement_code,pf_filing_requirement_code_definition,pf_filing_requirement_code_description,pf_filing_requirement_code_effective_date
+0,No 990-PF return,No return due,20241213
+1,990-PF return,Return due 5 months or the 15th day of the 5th month after the end of the taxable year.,20241213
+2,990-PF return,"Revoked, required to file Form 990-PF and Form 1120.",20241213
+3,990-PF return,Presumptive,20241213

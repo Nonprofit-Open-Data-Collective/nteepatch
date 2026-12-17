@@ -1,0 +1,8 @@
+suppressPackageStartupMessages({ library(DBI); library(duckdb) })
+con <- dbConnect(duckdb(), "D:/BMF_NTEE_AUDIT/bmf_ntee_audit.duckdb", read_only = TRUE)
+print(dbGetQuery(con, "SELECT s.family, c.column_name, count(*) n FROM source_columns c JOIN sources s USING (source_id)
+  WHERE regexp_matches(c.column_name_upper, 'RUL|YEAR') GROUP BY ALL ORDER BY 1,3 DESC"), row.names = FALSE)
+print(dbGetQuery(con, "SELECT RULEDATE, count(*) n FROM src.raw_nccs_legacy_2015_07 GROUP BY 1 ORDER BY 2 DESC LIMIT 5"))
+print(dbGetQuery(con, "SELECT RULEDATE, count(*) n FROM src.raw_nccs_legacy_1995_01 GROUP BY 1 ORDER BY 2 DESC LIMIT 5"))
+print(dbGetQuery(con, "SELECT RULING, count(*) n FROM src.raw_irs_monthly_2026_12 GROUP BY 1 ORDER BY 2 DESC LIMIT 5"))
+dbDisconnect(con, shutdown = TRUE)

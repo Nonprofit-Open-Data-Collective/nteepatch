@@ -1,0 +1,81 @@
+category,raw,nccs_nteev2,fiscal_nteev2,same,rows_sampled
+00 3-char valid (baseline),X20,REL-X20-RG,REL-X20-RG,TRUE,511950
+00 3-char valid (baseline),X21,REL-X21-RG,REL-X21-RG,TRUE,317040
+00 3-char valid (baseline),P20,HMS-P20-RG,HMS-P20-RG,TRUE,198589
+00 3-char valid (baseline),T20,PSB-T20-RG,PSB-T20-RG,TRUE,198225
+00 3-char valid (baseline),W30,PSB-W30-RG,PSB-W30-RG,TRUE,161052
+00 3-char valid (baseline),B94,EDU-B94-RG,EDU-B94-RG,TRUE,148720
+01 4-char valid + digit modifier,B834,EDU-B83-RG,EDU-B83-RG,TRUE,5159
+01 4-char valid + digit modifier,D200,ENV-D20-RG,ENV-D20-RG,TRUE,4034
+01 4-char valid + digit modifier,B844,EDU-B84-RG,EDU-B84-RG,TRUE,3363
+01 4-char valid + digit modifier,A650,ART-A65-RG,ART-A65-RG,TRUE,2703
+01 4-char valid + digit modifier,E220,HOS-E22-RG,HOS-E22-RG,TRUE,2455
+01 4-char valid + digit modifier,X200,REL-X20-RG,REL-X20-RG,TRUE,2088
+02 4-char valid + letter modifier,X20Z,REL-X20-RG,REL-X20-RG,TRUE,13331
+02 4-char valid + letter modifier,T20Z,PSB-T20-RG,PSB-T20-RG,TRUE,6642
+02 4-char valid + letter modifier,X99Z,REL-X99-RG,REL-X99-RG,TRUE,6336
+02 4-char valid + letter modifier,Z99Z,UNU-Z99-RG,UNU-Z99-RG,TRUE,5877
+02 4-char valid + letter modifier,X21Z,REL-X21-RG,REL-X21-RG,TRUE,5805
+02 4-char valid + letter modifier,B82Z,EDU-B82-RG,EDU-B82-RG,TRUE,3634
+03 4-char specialty (digits 2-3 in 01-19),B112,EDU-B00-MS,EDU-B20-MS,FALSE,28894
+03 4-char specialty (digits 2-3 in 01-19),B117,EDU-B00-MS,EDU-B70-MS,FALSE,15272
+03 4-char specialty (digits 2-3 in 01-19),I036,HMS-I00-PA,HMS-I60-PA,FALSE,6966
+03 4-char specialty (digits 2-3 in 01-19),E112,HEL-E00-MS,HOS-E20-MS,FALSE,4902
+03 4-char specialty (digits 2-3 in 01-19),N116,HMS-N00-MS,HMS-N60-MS,FALSE,4105
+03 4-char specialty (digits 2-3 in 01-19),X112,REL-X00-MS,REL-X20-MS,FALSE,3645
+05 5-char in NCCS crosswalk,S0241,PSB-S41-MT,PSB-S41-MT,TRUE,260
+05 5-char in NCCS crosswalk,I0360,HMS-I60-PA,HMS-I60-PA,TRUE,249
+05 5-char in NCCS crosswalk,E0390,HEL-E90-PA,HEL-E90-PA,TRUE,237
+05 5-char in NCCS crosswalk,B1170,EDU-B70-MS,EDU-B70-MS,TRUE,217
+05 5-char in NCCS crosswalk,E1170,HEL-E70-MS,HEL-E70-MS,TRUE,202
+05 5-char in NCCS crosswalk,F0380,HEL-F80-PA,HEL-F80-PA,TRUE,185
+06 5-char specialty pointing at university / hospital,E1120,HEL-E20-MS,HOS-E20-MS,FALSE,97
+06 5-char specialty pointing at university / hospital,E1920,HEL-E20-NS,HOS-E20-NS,FALSE,95
+06 5-char specialty pointing at university / hospital,E1121,HEL-E21-MS,HOS-E21-MS,FALSE,70
+06 5-char specialty pointing at university / hospital,E1122,HEL-E22-MS,HOS-E22-MS,FALSE,62
+06 5-char specialty pointing at university / hospital,B1143,EDU-B43-MS,UNI-B43-MS,FALSE,56
+06 5-char specialty pointing at university / hospital,E0121,HEL-E21-AA,HOS-E21-AA,FALSE,30
+08 5-char non-specialty,B4310,UNU-B00-RG,UNI-B43-RG,FALSE,0
+09 3-char not in NCCS lookup,P72,UNU-Z99-RG,HMS-P72-RG,FALSE,923
+09 3-char not in NCCS lookup,P2C,UNU-Z99-RG,HMS-P2C-RG,FALSE,545
+09 3-char not in NCCS lookup,D52,UNU-Z99-RG,ENV-D52-RG,FALSE,120
+09 3-char not in NCCS lookup,Z01,UNU-Z99-AA,UNU-Z00-AA,FALSE,89
+09 3-char not in NCCS lookup,X26,UNU-Z99-RG,REL-X26-RG,FALSE,38
+09 3-char not in NCCS lookup,O5O,UNU-Z99-RG,HMS-O5O-RG,FALSE,24
+10 4-char whose first 3 are not a valid code,B71Z,UNU-Z99-RG,EDU-B71-RG,FALSE,994
+10 4-char whose first 3 are not a valid code,B71I,UNU-Z99-RG,EDU-B71-RG,FALSE,469
+10 4-char whose first 3 are not a valid code,T00Z,UNU-Z99-RG,PSB-TZ0-RG,FALSE,443
+10 4-char whose first 3 are not a valid code,B22Z,UNU-Z99-RG,EDU-B22-RG,FALSE,362
+10 4-char whose first 3 are not a valid code,A7XZ,UNU-Z99-RG,ART-A7X-RG,FALSE,319
+10 4-char whose first 3 are not a valid code,E39Z,UNU-Z99-RG,HEL-E39-RG,FALSE,282
+11 one- or two-character stub,X2,REL-X20-RG,REL-X2-MT,FALSE,43
+11 one- or two-character stub,T2,PSB-T20-RG,PSB-T2-MT,FALSE,37
+11 one- or two-character stub,S4,PSB-S40-RG,PSB-S4-RG,FALSE,22
+11 one- or two-character stub,B9,EDU-B90-RG,EDU-B9-RG,FALSE,21
+11 one- or two-character stub,O5,HMS-O50-RG,HMS-O5-RP,FALSE,20
+11 one- or two-character stub,P2,HMS-P20-RG,HMS-P2-MT,FALSE,20
+12 punctuation in code,"E01,",HEL-E00-AA,"HEL-E,0-AA",FALSE,2
+12 punctuation in code,"F03,",HEL-F00-PA,"HEL-F,0-PA",FALSE,2
+12 punctuation in code,"S01,",PSB-S00-AA,"PSB-S,0-AA",FALSE,2
+12 punctuation in code,"B03,",EDU-B00-PA,"EDU-B,0-PA",FALSE,1
+12 punctuation in code,"B11,",EDU-B00-MS,"EDU-B,0-MS",FALSE,1
+12 punctuation in code,"B12,",EDU-B00-MM,"EDU-B,0-MM",FALSE,1
+13 blank / missing,"",UNU-Z99-RG,UNU-Z99-RG,TRUE,1269262
+"15 3-char undefined common code (04,06-10,13-18)",S10,UNU-Z99-RG,PSB-S00-RG,FALSE,6
+"15 3-char undefined common code (04,06-10,13-18)",B09,UNU-Z99-RG,EDU-B00-RG,FALSE,4
+"15 3-char undefined common code (04,06-10,13-18)",F10,UNU-Z99-RG,HEL-F00-RG,FALSE,3
+"15 3-char undefined common code (04,06-10,13-18)",A13,UNU-Z99-RG,ART-A00-RG,FALSE,2
+"15 3-char undefined common code (04,06-10,13-18)",B04,UNU-Z99-RG,EDU-B00-RG,FALSE,2
+"15 3-char undefined common code (04,06-10,13-18)",B13,UNU-Z99-RG,EDU-B00-RG,FALSE,2
+16 3-char university / hospital,E22,HOS-E22-RG,HOS-E22-RG,TRUE,10792
+16 3-char university / hospital,E21,HOS-E21-RG,HOS-E21-RG,TRUE,9057
+16 3-char university / hospital,B43,UNI-B43-RG,UNI-B43-RG,TRUE,8604
+16 3-char university / hospital,E20,HOS-E20-RG,HOS-E20-RG,TRUE,7663
+16 3-char university / hospital,B50,UNI-B50-RG,UNI-B50-RG,TRUE,3940
+16 3-char university / hospital,B42,UNI-B42-RG,UNI-B42-RG,TRUE,3303
+17 first character not a letter,052,UNU-Z99-RG,UNU-052-RG,FALSE,26
+17 first character not a letter,0000,UNU-Z99-RG,UNU-000-RG,FALSE,12
+17 first character not a letter,050,UNU-Z99-RG,UNU-050-RG,FALSE,12
+17 first character not a letter,520,UNU-Z99-RG,UNU-520-RG,FALSE,2
+17 first character not a letter,890,UNU-Z99-RG,UNU-890-RG,FALSE,2
+17 first character not a letter,000,UNU-Z99-RG,UNU-000-RG,FALSE,1

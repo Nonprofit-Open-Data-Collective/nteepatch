@@ -1,0 +1,656 @@
+ntee3,in_ntee_original,in_nodc_ntee,in_ntee_cc_2005,in_nccs_lookup_2025,definition
+A01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+A02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+A03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+A05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+A11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+A12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+A19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.*
+A20,TRUE,TRUE,TRUE,TRUE,"Arts, Cultural Organizations - Multipurpose"
+A23,TRUE,TRUE,TRUE,TRUE,"Cultural, Ethnic Awareness"
+A24,TRUE,TRUE,TRUE,TRUE,Folk Arts
+A25,TRUE,TRUE,TRUE,TRUE,Arts Education
+A26,TRUE,TRUE,TRUE,TRUE,Arts Council/Agency
+A27,TRUE,TRUE,TRUE,TRUE,Community Celebrations
+A30,TRUE,TRUE,TRUE,TRUE,"Media, Communications Organizations"
+A31,TRUE,TRUE,TRUE,TRUE,"Film, Video"
+A32,TRUE,TRUE,TRUE,TRUE,Television
+A33,TRUE,TRUE,TRUE,TRUE,"Printing, Publishing"
+A34,TRUE,TRUE,TRUE,TRUE,Radio
+A40,TRUE,TRUE,TRUE,TRUE,Visual Arts Organizations
+A50,TRUE,TRUE,TRUE,TRUE,"Museum, Museum Activities"
+A51,TRUE,TRUE,TRUE,TRUE,Art Museums
+A52,TRUE,TRUE,TRUE,TRUE,Children's Museums
+A53,TRUE,TRUE,FALSE,TRUE,Folk Arts Museums
+A54,TRUE,TRUE,TRUE,TRUE,History Museums
+A56,TRUE,TRUE,TRUE,TRUE,"Natural History, Natural Science Museums"
+A57,TRUE,TRUE,TRUE,TRUE,Science and Technology Museums
+A60,TRUE,TRUE,TRUE,TRUE,Performing Arts Organizations
+A61,TRUE,TRUE,TRUE,TRUE,Performing Arts Centers
+A62,TRUE,TRUE,TRUE,TRUE,Dance
+A63,TRUE,TRUE,TRUE,TRUE,Ballet
+A65,TRUE,TRUE,TRUE,TRUE,Theater
+A68,TRUE,TRUE,TRUE,TRUE,Music
+A69,TRUE,TRUE,TRUE,TRUE,Symphony Orchestras
+A6A,TRUE,TRUE,TRUE,TRUE,Opera
+A6B,TRUE,TRUE,TRUE,TRUE,"Singing, Choral"
+A6C,TRUE,TRUE,TRUE,TRUE,"Music Groups, Bands, Ensembles"
+A6E,TRUE,TRUE,TRUE,TRUE,Performing Arts Schools
+A70,TRUE,TRUE,TRUE,TRUE,Humanities Organizations
+A80,TRUE,TRUE,TRUE,TRUE,"Historical Societies, Related Historical Activities"
+A82,TRUE,TRUE,TRUE,TRUE,Historical Societies & Historic Preservation
+A84,TRUE,TRUE,TRUE,TRUE,Commemorative Events
+A90,TRUE,TRUE,TRUE,TRUE,Arts Service Organizations and Activities
+A99,TRUE,TRUE,TRUE,TRUE,"Arts, Culture, and Humanities N.E.C."
+B01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+B02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+B03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+B05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+B11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+B12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+B19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.
+B20,TRUE,TRUE,TRUE,TRUE,"Elementary, Secondary Education, K - 12"
+B21,TRUE,TRUE,TRUE,TRUE,"Kindergarten, Preschool, Nursery School, Early Admissions"
+B24,TRUE,TRUE,TRUE,TRUE,"Primary, Elementary Schools"
+B25,TRUE,TRUE,TRUE,TRUE,"Secondary, High School"
+B28,TRUE,TRUE,TRUE,TRUE,Specialized Education Institutions
+B29,TRUE,TRUE,TRUE,TRUE,Charter Schools
+B30,TRUE,TRUE,TRUE,TRUE,"Vocational, Technical Schools"
+B40,TRUE,TRUE,TRUE,TRUE,Higher Education Institutions
+B41,TRUE,TRUE,TRUE,TRUE,Community or Junior Colleges
+B42,TRUE,TRUE,TRUE,TRUE,Undergraduate College (4-year)
+B43,TRUE,TRUE,TRUE,TRUE,University or Technological Institute
+B50,TRUE,TRUE,TRUE,TRUE,"Graduate, Professional Schools (Separate Entities)"
+B60,TRUE,TRUE,TRUE,TRUE,"Adult, Continuing Education"
+B70,TRUE,TRUE,TRUE,TRUE,Libraries
+B80,TRUE,TRUE,TRUE,TRUE,"Student Services, Organizations of Students"
+B82,TRUE,TRUE,TRUE,TRUE,"Scholarships, Student Financial Aid Services, Awards"
+B83,TRUE,TRUE,TRUE,TRUE,"Student Sororities, Fraternities"
+B84,TRUE,TRUE,TRUE,TRUE,Alumni Associations
+B90,TRUE,TRUE,TRUE,TRUE,Educational Services and Schools - Other
+B92,TRUE,TRUE,TRUE,TRUE,"Remedial Reading, Reading Encouragement"
+B94,TRUE,TRUE,TRUE,TRUE,Parent/Teacher Group
+B99,TRUE,TRUE,TRUE,TRUE,Education N.E.C.
+C01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+C02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+C03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+C05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+C11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+C12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+C19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.
+C20,TRUE,TRUE,TRUE,TRUE,Pollution Abatement and Control Services
+C27,TRUE,TRUE,TRUE,TRUE,Recycling Programs
+C30,TRUE,TRUE,TRUE,TRUE,Natural Resources Conservation and Protection
+C32,TRUE,TRUE,TRUE,TRUE,"Water Resource, Wetlands Conservation and Management"
+C34,TRUE,TRUE,TRUE,TRUE,Land Resources Conservation
+C35,TRUE,TRUE,TRUE,TRUE,Energy Resources Conservation and Development
+C36,TRUE,TRUE,TRUE,TRUE,Forest Conservation
+C40,TRUE,TRUE,TRUE,TRUE,"Botanical, Horticultural, and Landscape Services"
+C41,TRUE,TRUE,TRUE,TRUE,"Botanical Gardens, Arboreta and Botanical Organizations"
+C42,TRUE,TRUE,TRUE,TRUE,"Garden Club, Horticultural Program"
+C50,TRUE,TRUE,TRUE,TRUE,Environmental Beautification and Aesthetics
+C60,TRUE,TRUE,TRUE,TRUE,Environmental Education and Outdoor Survival Programs
+C99,TRUE,TRUE,TRUE,TRUE,"Environmental Quality, Protection, and Beautification N.E.C."
+D01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+D02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+D03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+D05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+D11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+D12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+D19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.
+D20,TRUE,TRUE,TRUE,TRUE,Animal Protection and Welfare
+D30,TRUE,TRUE,TRUE,TRUE,"Wildlife Preservation, Protection"
+D31,TRUE,TRUE,TRUE,TRUE,Protection of Endangered Species
+D32,TRUE,TRUE,TRUE,TRUE,"Bird Sanctuary, Preserve"
+D33,TRUE,TRUE,TRUE,TRUE,Fisheries Resources
+D34,TRUE,TRUE,TRUE,TRUE,"Wildlife Sanctuary, Refuge"
+D40,TRUE,TRUE,TRUE,TRUE,Veterinary Services
+D50,TRUE,TRUE,TRUE,TRUE,"Zoo, Zoological Society"
+D60,TRUE,TRUE,TRUE,TRUE,Other Services - Specialty Animals
+D61,TRUE,TRUE,TRUE,TRUE,"Animal Training, Behavior"
+D99,TRUE,TRUE,TRUE,TRUE,Animal-Related N.E.C.
+E01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+E02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+E03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+E05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+E11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+E12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+E19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.
+E20,TRUE,TRUE,TRUE,TRUE,Hospitals and Related Primary Medical Care Facilities
+E21,TRUE,TRUE,TRUE,TRUE,Community Health Systems
+E22,TRUE,TRUE,TRUE,TRUE,"Hospital, General"
+E24,TRUE,TRUE,TRUE,TRUE,"Hospital, Specialty"
+E30,TRUE,TRUE,TRUE,TRUE,"Health Treatment Facilities, Primarily Outpatient"
+E31,TRUE,TRUE,TRUE,TRUE,Group Health Practice (Health Maintenance Organizations)
+E32,TRUE,TRUE,TRUE,TRUE,"Ambulatory Health Center, Community Clinic"
+E40,TRUE,TRUE,TRUE,TRUE,Reproductive Health Care Facilities and Allied Services
+E42,TRUE,TRUE,TRUE,TRUE,Family Planning Centers
+E50,TRUE,TRUE,TRUE,TRUE,Rehabilitative Medical Services
+E60,TRUE,TRUE,TRUE,TRUE,Health Support Services
+E61,TRUE,TRUE,TRUE,TRUE,Blood Supply Related
+E62,TRUE,TRUE,TRUE,TRUE,"Ambulance, Emergency Medical Transport Services"
+E65,TRUE,TRUE,TRUE,TRUE,Organ and Tissue Banks
+E6A,TRUE,FALSE,FALSE,TRUE,Pharmacies & Drugstores
+E70,TRUE,TRUE,TRUE,TRUE,Public Health Program (Includes General Health and Wellness Promotion Services)
+E80,TRUE,TRUE,TRUE,TRUE,"Health, General and Financing"
+E86,TRUE,TRUE,TRUE,TRUE,"Patient Services - Entertainment, Recreation"
+E90,TRUE,TRUE,TRUE,TRUE,Nursing Services (General)
+E91,TRUE,TRUE,TRUE,TRUE,"Nursing, Convalescent Facilities"
+E92,TRUE,TRUE,TRUE,TRUE,Home Health Care
+E99,TRUE,TRUE,TRUE,TRUE,Health - General and Rehabilitative N.E.C.
+F01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+F02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+F03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+F05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+F11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+F12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+F19,TRUE,TRUE,TRUE,TRUE,Nonmonetary Support N.E.C.
+F20,TRUE,TRUE,TRUE,TRUE,"Alcohol, Drug and Substance Abuse, Dependency Prevention and Treatment"
+F21,TRUE,TRUE,TRUE,TRUE,"Alcohol, Drug Abuse, Prevention Only"
+F22,TRUE,TRUE,TRUE,TRUE,"Alcohol, Drug Abuse, Treatment Only"
+F30,TRUE,TRUE,TRUE,TRUE,"Mental Health Treatment F31 Psychiatric, Mental Health Hospital"
+F31,TRUE,TRUE,TRUE,TRUE,Psychiatric Hospitals
+F32,TRUE,TRUE,TRUE,TRUE,Community Mental Health Center
+F33,TRUE,TRUE,TRUE,TRUE,Residential Mental Health Treatment
+F40,TRUE,TRUE,TRUE,TRUE,"Hot Line, Crisis Intervention Services"
+F42,TRUE,TRUE,TRUE,TRUE,Rape Victim Services
+F50,TRUE,TRUE,TRUE,TRUE,Addictive Disorders N.E.C.
+F52,TRUE,TRUE,TRUE,TRUE,Smoking Addiction
+F53,TRUE,TRUE,TRUE,TRUE,"Eating Disorder, Addiction"
+F54,TRUE,TRUE,TRUE,TRUE,Gambling Addiction
+F60,TRUE,TRUE,TRUE,TRUE,"Counseling, Support Groups"
+F70,TRUE,TRUE,TRUE,TRUE,Mental Health Disorders
+F80,TRUE,TRUE,TRUE,TRUE,Mental Health Association
+F99,TRUE,TRUE,TRUE,TRUE,"Mental Health, Crisis Intervention N.E.C."
+G01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+G02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+G03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+G05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+G11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+G12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+G19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+G20,TRUE,TRUE,TRUE,TRUE,Birth Defects and Genetic Diseases
+G25,TRUE,TRUE,TRUE,TRUE,Down Syndrome
+G30,TRUE,TRUE,TRUE,TRUE,Cancer
+G32,TRUE,TRUE,TRUE,TRUE,Breast Cancer
+G40,TRUE,TRUE,TRUE,TRUE,Diseases of Specific Organs
+G41,TRUE,TRUE,TRUE,TRUE,"Eye Diseases, Blindness and Vision Impairments"
+G42,TRUE,TRUE,TRUE,TRUE,Ear and Throat Diseases
+G43,TRUE,TRUE,TRUE,TRUE,"Heart and Circulatory System Diseases, Disorders"
+G44,TRUE,TRUE,TRUE,TRUE,Kidney Disease
+G45,TRUE,TRUE,TRUE,TRUE,Lung Disease
+G48,TRUE,TRUE,TRUE,TRUE,Brain Disorders
+G50,TRUE,TRUE,TRUE,TRUE,"Nerve, Muscle and Bone Diseases"
+G51,TRUE,TRUE,TRUE,TRUE,Arthritis
+G54,TRUE,TRUE,TRUE,TRUE,Epilepsy
+G60,TRUE,TRUE,TRUE,TRUE,Allergy Related Diseases
+G61,TRUE,TRUE,TRUE,TRUE,Asthma
+G70,TRUE,TRUE,TRUE,TRUE,"Digestive Diseases, Disorders"
+G80,TRUE,TRUE,TRUE,TRUE,Specifically Named Diseases
+G81,TRUE,TRUE,TRUE,TRUE,AIDS
+G83,TRUE,TRUE,TRUE,TRUE,Alzheimer's Disease
+G84,TRUE,TRUE,TRUE,TRUE,Autism
+G90,TRUE,TRUE,TRUE,TRUE,Medical Disciplines
+G92,TRUE,TRUE,TRUE,TRUE,"Biomedicine, Bioengineering"
+G94,TRUE,TRUE,TRUE,TRUE,Geriatrics
+G96,TRUE,TRUE,TRUE,TRUE,"Neurology, Neuroscience"
+G98,TRUE,TRUE,TRUE,TRUE,Pediatrics
+G99,TRUE,TRUE,TRUE,TRUE,Voluntary Health Associations & Medical Disciplines N.E.C.
+G9B,TRUE,TRUE,TRUE,TRUE,Surgery Specialties
+H01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+H02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+H03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+H05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+H11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+H12,TRUE,TRUE,TRUE,TRUE,Fund Raising and/or Fund Distribution
+H19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+H20,TRUE,TRUE,TRUE,TRUE,"Birth Defects, Genetic Diseases Research"
+H25,TRUE,TRUE,TRUE,TRUE,Down Syndrome Research
+H30,TRUE,TRUE,TRUE,TRUE,Cancer Research
+H32,TRUE,TRUE,TRUE,TRUE,Breast Cancer Research
+H40,TRUE,TRUE,TRUE,TRUE,Diseases of Specific Organ Research
+H41,TRUE,TRUE,TRUE,TRUE,"Eye Diseases, Blindness & Vision Impairments Research"
+H42,TRUE,TRUE,TRUE,TRUE,Ear and Throat Research
+H43,TRUE,TRUE,TRUE,TRUE,"Heart, Circulatory Research"
+H44,TRUE,TRUE,TRUE,TRUE,Kidney Diseases Research
+H45,TRUE,TRUE,TRUE,TRUE,Lung Diseases Research
+H48,TRUE,TRUE,TRUE,TRUE,Brain Disorders Research
+H50,TRUE,TRUE,TRUE,TRUE,"Nerve, Muscle, Bone Diseases Research"
+H51,TRUE,TRUE,TRUE,TRUE,Arthritis Research
+H54,TRUE,TRUE,TRUE,TRUE,Epilepsy Research
+H60,TRUE,TRUE,TRUE,TRUE,Allergy Related Disease Research
+H61,TRUE,TRUE,TRUE,TRUE,Asthma Research
+H70,TRUE,TRUE,TRUE,TRUE,"Digestive Disease, Disorder Research"
+H80,TRUE,TRUE,TRUE,TRUE,Specifically Named Diseases Research
+H81,TRUE,TRUE,TRUE,TRUE,AIDS Research
+H83,TRUE,TRUE,TRUE,TRUE,Alzheimer's Disease Research
+H84,TRUE,TRUE,TRUE,TRUE,Autism Research
+H90,TRUE,TRUE,TRUE,TRUE,Medical Disciplines Research
+H92,TRUE,TRUE,TRUE,TRUE,"Biomedicine, Bioengineering Research"
+H94,TRUE,TRUE,TRUE,TRUE,Geriatrics Research
+H96,TRUE,TRUE,TRUE,TRUE,"Neurology, Neuroscience Research"
+H98,TRUE,TRUE,TRUE,TRUE,Pediatrics Research
+H99,TRUE,TRUE,TRUE,TRUE,Medical Research N.E.C.
+H9B,TRUE,TRUE,TRUE,TRUE,Surgical Specialties Research
+I01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+I02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+I03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+I05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+I11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+I12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+I19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+I20,TRUE,TRUE,TRUE,TRUE,Crime Prevention
+I21,TRUE,TRUE,TRUE,TRUE,Delinquency Prevention
+I23,TRUE,TRUE,TRUE,TRUE,Drunk Driving Related
+I30,TRUE,TRUE,TRUE,TRUE,Correctional Facilities N.E.C.
+I31,TRUE,TRUE,TRUE,TRUE,"Half-Way House for Offenders, Ex-Offenders"
+I40,TRUE,TRUE,TRUE,TRUE,Rehabilitation Services for Offenders
+I43,TRUE,TRUE,TRUE,TRUE,Inmate Support
+I44,TRUE,TRUE,TRUE,TRUE,Prison Alternatives
+I50,TRUE,TRUE,TRUE,TRUE,"Administration of Justice, Courts"
+I51,TRUE,TRUE,TRUE,TRUE,"Dispute Resolution, Mediation Services"
+I60,TRUE,TRUE,TRUE,TRUE,Law Enforcement
+I70,TRUE,TRUE,TRUE,TRUE,Protection Against Abuse
+I71,TRUE,TRUE,TRUE,TRUE,"Spouse Abuse, Prevention"
+I72,TRUE,TRUE,TRUE,TRUE,"Child Abuse, Prevention"
+I73,TRUE,TRUE,TRUE,TRUE,"Sexual Abuse, Prevention"
+I80,TRUE,TRUE,TRUE,TRUE,Legal Services
+I83,TRUE,TRUE,TRUE,TRUE,Public Interest Law
+I99,TRUE,TRUE,TRUE,TRUE,"Crime, Legal Related N.E.C."
+J01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+J02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+J03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+J05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+J11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+J12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+J19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+J20,TRUE,TRUE,TRUE,TRUE,Employment Procurement Assistance
+J21,TRUE,TRUE,TRUE,TRUE,Vocational Counseling
+J22,TRUE,TRUE,TRUE,TRUE,Job Training
+J30,TRUE,TRUE,TRUE,TRUE,Vocational Rehabilitation
+J32,TRUE,TRUE,TRUE,TRUE,Goodwill Industries
+J33,TRUE,TRUE,TRUE,TRUE,Sheltered Employment
+J40,TRUE,TRUE,TRUE,TRUE,Labor Unions
+J99,TRUE,TRUE,TRUE,TRUE,Employment N.E.C.
+K01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+K02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+K03,TRUE,TRUE,TRUE,TRUE,Professional Societies & Associations
+K05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+K11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+K12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+K19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+K20,TRUE,TRUE,TRUE,TRUE,Agricultural Programs
+K25,TRUE,TRUE,TRUE,TRUE,Farmland Preservation
+K26,TRUE,TRUE,TRUE,TRUE,Animal Husbandry
+K28,TRUE,TRUE,TRUE,TRUE,"Farm Bureau, Grange"
+K2A,TRUE,FALSE,FALSE,TRUE,Other Vegetable (except Potato) & Melon Farming
+K2B,TRUE,FALSE,FALSE,TRUE,"Soil Preparation, Planting, & Cultivating"
+K2C,TRUE,FALSE,FALSE,TRUE,Wineries
+K30,TRUE,TRUE,TRUE,TRUE,Food Programs
+K31,TRUE,TRUE,TRUE,TRUE,"Food Banks, Pantries"
+K34,TRUE,TRUE,TRUE,TRUE,Congregate Meals
+K35,TRUE,TRUE,TRUE,TRUE,Soup Kitchens
+K36,TRUE,TRUE,TRUE,TRUE,Meals on Wheels
+K40,TRUE,TRUE,TRUE,TRUE,Nutrition
+K50,TRUE,TRUE,TRUE,TRUE,Home Economics
+K6A,TRUE,FALSE,FALSE,TRUE,Meat Markets
+K6B,TRUE,FALSE,FALSE,TRUE,Confectionary and Nut Stores
+K6C,TRUE,FALSE,FALSE,TRUE,Caterers
+K6D,TRUE,FALSE,FALSE,TRUE,Mobile Food Services
+K6E,TRUE,FALSE,FALSE,TRUE,Drinking Places (Alcoholic Beverages)
+K6F,TRUE,FALSE,FALSE,TRUE,Snack and Nonalcoholic Beverage Bars
+K90,TRUE,FALSE,FALSE,TRUE,Limited-Service Restaurants
+K91,TRUE,FALSE,FALSE,TRUE,Supermarkets and Other Grocery (except Convenience) Stores
+K92,TRUE,FALSE,FALSE,TRUE,Convenience Stores
+K93,TRUE,FALSE,FALSE,TRUE,Fruit and Vegetable Markets
+K94,TRUE,FALSE,FALSE,TRUE,All Other Specialty Food Stores
+K95,TRUE,FALSE,FALSE,TRUE,Food (Health) Supplement Stores
+K96,TRUE,FALSE,FALSE,TRUE,Warehouse Clubs and Supercenters
+K97,TRUE,FALSE,FALSE,TRUE,Food Service Contractors
+K98,TRUE,FALSE,FALSE,TRUE,Full-Service Restaurants
+K99,TRUE,TRUE,TRUE,TRUE,"Food, Agriculture, and Nutrition N.E.C."
+L01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+L02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+L03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+L05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+L11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+L12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+L19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+L20,TRUE,TRUE,TRUE,TRUE,"Housing Development, Construction, Management"
+L21,TRUE,TRUE,TRUE,TRUE,Low-Income & Subsidized Rental Housing
+L22,TRUE,TRUE,TRUE,TRUE,Senior Citizens' Housing/Retirement Communities
+L24,TRUE,TRUE,TRUE,TRUE,Independent Housing for People with Disabilities
+L25,TRUE,TRUE,TRUE,TRUE,Housing Rehabilitation
+L30,TRUE,TRUE,TRUE,TRUE,Housing Search Assistance
+L40,TRUE,TRUE,TRUE,TRUE,Temporary Housing
+L41,TRUE,TRUE,TRUE,TRUE,Homeless Shelters
+L4A,TRUE,FALSE,FALSE,TRUE,Hotels (except Casino Hotels) & Motels
+L4B,TRUE,FALSE,FALSE,TRUE,Bed and Breakfast Inns
+L50,TRUE,TRUE,TRUE,TRUE,Homeowners & Tenants Associations
+L80,TRUE,TRUE,TRUE,TRUE,Housing Support
+L81,TRUE,TRUE,TRUE,TRUE,Home Improvement and Repairs
+L82,TRUE,TRUE,TRUE,TRUE,Housing Expense Reduction Support
+L99,TRUE,TRUE,TRUE,TRUE,"Housing, Shelter N.E.C."
+M01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+M02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+M03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+M05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+M11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+M12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+M19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+M20,TRUE,TRUE,TRUE,TRUE,Disaster Preparedness and Relief Services
+M23,TRUE,TRUE,TRUE,TRUE,Search and Rescue Squads
+M24,TRUE,TRUE,TRUE,TRUE,Fire Prevention
+M40,TRUE,TRUE,TRUE,TRUE,Safety Education
+M41,TRUE,TRUE,TRUE,TRUE,First Aid
+M42,TRUE,TRUE,TRUE,TRUE,Automotive Safety
+M60,TRUE,TRUE,TRUE,TRUE,Public Safety Benevolent Associations
+M99,TRUE,TRUE,TRUE,TRUE,"Public Safety, Disaster Preparedness & Relief N.E.C."
+N01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+N02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+N03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+N05,TRUE,TRUE,TRUE,TRUE,Research Institutes and/or Public Policy Analysis
+N11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+N12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+N19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+N20,TRUE,TRUE,TRUE,TRUE,Camps
+N2A,TRUE,FALSE,FALSE,TRUE,RV (Recreation Vehicle) Parks and Campgrounds
+N2B,TRUE,FALSE,FALSE,TRUE,Recreational and Vacation Camps (Except Campgrounds)
+N30,TRUE,TRUE,TRUE,TRUE,Physical Fitness and Community Recreational Facilities
+N31,TRUE,TRUE,TRUE,TRUE,Community Recreational Centers
+N32,TRUE,TRUE,TRUE,TRUE,Parks and Playgrounds
+N40,TRUE,TRUE,TRUE,TRUE,Sports Associations &Training Facilities
+N50,TRUE,TRUE,TRUE,TRUE,Recreational l Clubs
+N52,TRUE,TRUE,TRUE,TRUE,Fairs
+N60,TRUE,TRUE,TRUE,TRUE,Amateur Sports
+N61,TRUE,TRUE,TRUE,TRUE,"Fishing, Hunting"
+N62,TRUE,TRUE,TRUE,TRUE,Basketball
+N63,TRUE,TRUE,TRUE,TRUE,"Baseball, Softball"
+N64,TRUE,TRUE,TRUE,TRUE,Soccer
+N65,TRUE,TRUE,TRUE,TRUE,Football
+N66,TRUE,TRUE,TRUE,TRUE,Racquet Sports
+N67,TRUE,TRUE,TRUE,TRUE,Swimming & Other Water Recreation
+N68,TRUE,TRUE,TRUE,TRUE,Winter Sports
+N69,TRUE,TRUE,TRUE,TRUE,Equestrian
+N6A,TRUE,TRUE,TRUE,TRUE,Golf
+N70,TRUE,TRUE,TRUE,TRUE,Amateur Sports Competitions
+N71,TRUE,TRUE,TRUE,TRUE,Olympics
+N72,TRUE,TRUE,TRUE,TRUE,Special Olympics
+N80,TRUE,TRUE,TRUE,TRUE,Professional Athletic Leagues
+N99,TRUE,TRUE,TRUE,TRUE,Recreation& Sports N.E.C.
+O01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+O02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+O03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+O05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+O11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+O12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+O19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+O20,TRUE,TRUE,TRUE,TRUE,"Youth Centers, Clubs"
+O21,TRUE,TRUE,TRUE,TRUE,Boys Clubs
+O22,TRUE,TRUE,TRUE,TRUE,Girls Clubs
+O23,TRUE,TRUE,TRUE,TRUE,Boys and Girls Clubs
+O30,TRUE,TRUE,TRUE,TRUE,"Adult, Child Matching Programs"
+O31,TRUE,TRUE,TRUE,TRUE,"Big Brothers, Big Sisters"
+O40,TRUE,TRUE,TRUE,TRUE,Scouting
+O41,TRUE,TRUE,TRUE,TRUE,Boy Scouts of America
+O42,TRUE,TRUE,TRUE,TRUE,Girl Scouts of the U.S.A.
+O43,TRUE,TRUE,TRUE,TRUE,Camp Fire
+O50,TRUE,TRUE,TRUE,TRUE,Youth Development Programs
+O51,TRUE,TRUE,TRUE,TRUE,Youth Community Service Clubs
+O52,TRUE,TRUE,TRUE,TRUE,Youth Development - Agricultural
+O53,TRUE,TRUE,TRUE,TRUE,Youth Development - Business
+O54,TRUE,TRUE,TRUE,TRUE,Youth Development – Citizenship
+O55,TRUE,TRUE,TRUE,TRUE,Youth Development – Religious Leadership
+O99,TRUE,TRUE,TRUE,TRUE,Youth Development N.E.C.
+P01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+P02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+P03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+P05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+P11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+P12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+P19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+P20,TRUE,TRUE,TRUE,TRUE,Human Service Organizations
+P21,TRUE,TRUE,TRUE,TRUE,American Red Cross
+P22,TRUE,TRUE,TRUE,TRUE,Urban League
+P24,TRUE,TRUE,TRUE,TRUE,Salvation Army
+P26,TRUE,TRUE,TRUE,TRUE,Volunteers of America
+P27,TRUE,TRUE,TRUE,TRUE,Young Men's or Women's Associations
+P28,TRUE,TRUE,TRUE,TRUE,Neighborhood Centers
+P29,TRUE,TRUE,TRUE,TRUE,Thrift Shops
+P30,TRUE,TRUE,TRUE,TRUE,"Children's, Youth Services"
+P31,TRUE,TRUE,TRUE,TRUE,Adoption
+P32,TRUE,TRUE,TRUE,TRUE,Foster Care
+P33,TRUE,TRUE,TRUE,TRUE,Child Day Care
+P40,TRUE,TRUE,TRUE,TRUE,Family Services
+P42,TRUE,TRUE,TRUE,TRUE,Single Parent Agencies
+P43,TRUE,TRUE,TRUE,TRUE,Family Violence Shelters
+P44,TRUE,TRUE,TRUE,TRUE,In-Home Assistance
+P45,TRUE,TRUE,TRUE,TRUE,Family Services for Adolescent Parents
+P46,TRUE,TRUE,TRUE,TRUE,Family Counseling
+P47,TRUE,TRUE,TRUE,TRUE,Pregnancy Centers
+P50,TRUE,TRUE,TRUE,TRUE,Personal Social Services
+P51,TRUE,TRUE,TRUE,TRUE,Financial Counseling
+P52,TRUE,TRUE,TRUE,TRUE,Transportation Assistance
+P58,TRUE,TRUE,TRUE,TRUE,Gift Distribution
+P60,TRUE,TRUE,TRUE,TRUE,Emergency Assistance
+P61,TRUE,TRUE,TRUE,TRUE,Travelers' Aid
+P62,TRUE,TRUE,TRUE,TRUE,Victims' Services
+P70,TRUE,TRUE,TRUE,TRUE,Residential Care & Adult Day Programs
+P71,TRUE,TRUE,TRUE,TRUE,Adult Day Care
+P73,TRUE,TRUE,TRUE,TRUE,Group Homes
+P74,TRUE,TRUE,TRUE,TRUE,Hospices
+P75,TRUE,TRUE,TRUE,TRUE,Supportive Housing for Older Adults
+P76,TRUE,TRUE,FALSE,TRUE,Homes for Children & Adolescents
+P7A,TRUE,FALSE,FALSE,TRUE,"Residential Intellectual & Developmental Disability Facilities (Group Homes, Intermediate Care Facilities & Hospitals)"
+P80,TRUE,TRUE,TRUE,TRUE,Centers to Support the Independence of Specific Populations
+P81,TRUE,TRUE,TRUE,TRUE,Senior Centers
+P82,TRUE,TRUE,TRUE,TRUE,Developmentally Disabled Centers
+P83,TRUE,TRUE,FALSE,TRUE,Womens' Centers
+P84,TRUE,TRUE,TRUE,TRUE,"Ethnic, Immigrant Centers"
+P85,TRUE,TRUE,TRUE,TRUE,Homeless Centers
+P86,TRUE,TRUE,TRUE,TRUE,Blind/Visually Impaired Centers
+P87,TRUE,TRUE,TRUE,TRUE,Deaf/Hearing Impaired Centers
+P88,TRUE,TRUE,TRUE,TRUE,LGBT Centers
+P99,TRUE,TRUE,TRUE,TRUE,Human Services N.E.C.
+Q01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy Organizations
+Q02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+Q03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+Q05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+Q11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+Q12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+Q19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+Q20,TRUE,TRUE,TRUE,TRUE,Promotion of International Understanding
+Q21,TRUE,TRUE,TRUE,TRUE,International Cultural Exchange
+Q22,TRUE,TRUE,TRUE,TRUE,International Academic Exchange
+Q23,TRUE,TRUE,TRUE,TRUE,"International Exchange, N.E.C."
+Q30,TRUE,TRUE,TRUE,TRUE,International Development
+Q31,TRUE,TRUE,TRUE,TRUE,International Agricultural Development
+Q32,TRUE,TRUE,TRUE,TRUE,International Economic Development
+Q33,TRUE,TRUE,TRUE,TRUE,International Relief
+Q34,TRUE,TRUE,FALSE,TRUE,International Educational Development
+Q35,TRUE,TRUE,TRUE,TRUE,International Democracy & Civil Society Development
+Q36,TRUE,TRUE,FALSE,TRUE,International Science & Technology Development
+Q38,TRUE,TRUE,FALSE,TRUE,"International Environment, Population & Sustainability"
+Q39,TRUE,TRUE,FALSE,TRUE,International Health Development
+Q40,TRUE,TRUE,TRUE,TRUE,International Peace and Security
+Q41,TRUE,TRUE,TRUE,TRUE,"Arms Control, Peace"
+Q42,TRUE,TRUE,TRUE,TRUE,United Nations Association
+Q43,TRUE,TRUE,TRUE,TRUE,National Security
+Q50,TRUE,TRUE,TRUE,TRUE,"International Affairs, Foreign Policy, & Globalization"
+Q51,TRUE,TRUE,TRUE,TRUE,International Economic & Trade Policy
+Q70,TRUE,TRUE,TRUE,TRUE,International Human Rights
+Q71,TRUE,TRUE,TRUE,TRUE,"International Migration, Refugee Issues"
+Q99,TRUE,TRUE,TRUE,TRUE,"International, Foreign Affairs, and National Security N.E.C."
+R01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+R02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+R03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+R05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+R11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+R12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+R19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+R20,TRUE,TRUE,TRUE,TRUE,Civil Rights
+R21,TRUE,TRUE,FALSE,TRUE,Immigrant’s Rights
+R22,TRUE,TRUE,TRUE,TRUE,Minority Rights
+R23,TRUE,TRUE,TRUE,TRUE,Disabled Persons' Rights
+R24,TRUE,TRUE,TRUE,TRUE,Women's Rights
+R25,TRUE,TRUE,TRUE,TRUE,Seniors' Rights
+R26,TRUE,TRUE,TRUE,TRUE,"Lesbian, Gay Rights"
+R27,TRUE,TRUE,FALSE,TRUE,Patient’s Rights
+R28,TRUE,TRUE,TRUE,TRUE,Children’s Rights
+R29,TRUE,TRUE,FALSE,TRUE,Employee & Workers Rights
+R30,TRUE,TRUE,TRUE,TRUE,"Intergroup, Race Relations"
+R40,TRUE,TRUE,TRUE,TRUE,"Voter Education, Registration"
+R60,TRUE,TRUE,TRUE,TRUE,Civil Liberties
+R61,TRUE,TRUE,TRUE,TRUE,Reproductive Rights
+R62,TRUE,TRUE,TRUE,TRUE,Right to Life
+R63,TRUE,TRUE,TRUE,TRUE,"Censorship, Freedom of Speech and Press"
+R65,TRUE,TRUE,FALSE,TRUE,Freedom of Religion Issues
+R67,TRUE,TRUE,TRUE,TRUE,"Right to Die, Euthanasia"
+R99,TRUE,TRUE,TRUE,TRUE,"Civil Rights, Social Action, Advocacy N.E.C."
+S01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+S02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+S03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+S05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+S11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+S12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+S19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+S20,TRUE,TRUE,TRUE,TRUE,"Community, Neighborhood Development"
+S21,TRUE,TRUE,TRUE,TRUE,Community Coalitions
+S22,TRUE,TRUE,TRUE,TRUE,"Neighborhood, Block Associations"
+S30,TRUE,TRUE,TRUE,TRUE,Economic Development
+S31,TRUE,TRUE,TRUE,TRUE,"Urban, Community Economic Development"
+S32,TRUE,TRUE,TRUE,TRUE,Rural Economic Development
+S40,TRUE,TRUE,TRUE,TRUE,Business and Industry
+S41,TRUE,TRUE,TRUE,TRUE,Chambers of Commerce & Business Leagues
+S43,TRUE,TRUE,TRUE,TRUE,Small Business Development
+S46,TRUE,TRUE,TRUE,TRUE,Boards of Trade
+S47,TRUE,TRUE,TRUE,TRUE,Real Estate Associations
+S50,TRUE,TRUE,TRUE,TRUE,Nonprofit Management
+S80,TRUE,TRUE,TRUE,TRUE,Community Service Clubs
+S81,TRUE,TRUE,TRUE,TRUE,Women's Service Clubs
+S82,TRUE,TRUE,TRUE,TRUE,Men's Service Clubs
+S99,TRUE,TRUE,TRUE,TRUE,"Community Improvement, Capacity Building N.E.C."
+T01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+T02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+T03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+T05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+T11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+T12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+T19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+T20,TRUE,TRUE,TRUE,TRUE,Private Grantmaking Foundations
+T21,TRUE,TRUE,TRUE,TRUE,Corporate Foundations
+T22,TRUE,TRUE,TRUE,TRUE,Private Independent Foundations
+T23,TRUE,TRUE,TRUE,TRUE,Private Operating Foundations
+T30,TRUE,TRUE,TRUE,TRUE,Public Foundations
+T31,TRUE,TRUE,TRUE,TRUE,Community Foundations
+T40,TRUE,TRUE,TRUE,TRUE,Voluntarism Promotion
+T50,TRUE,TRUE,TRUE,TRUE,"Philanthropy, Charity, Voluntarism Promotion"
+T70,TRUE,TRUE,TRUE,TRUE,Federated Giving Programs
+T90,TRUE,TRUE,TRUE,TRUE,Named Trusts N.E.C.
+T99,TRUE,TRUE,TRUE,TRUE,"Philanthropy, Voluntarism, and Grantmaking Foundations N.E.C."
+U01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+U02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+U03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+U05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+U11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+U12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+U19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+U20,TRUE,TRUE,TRUE,TRUE,General Science
+U21,TRUE,TRUE,TRUE,TRUE,Marine Science and Oceanography
+U30,TRUE,TRUE,TRUE,TRUE,"Physical & Earth Sciences,"
+U31,TRUE,TRUE,TRUE,TRUE,Astronomy
+U33,TRUE,TRUE,TRUE,TRUE,"Chemistry, Chemical Engineering"
+U34,TRUE,TRUE,TRUE,TRUE,Mathematics
+U36,TRUE,TRUE,TRUE,TRUE,Geology
+U40,TRUE,TRUE,TRUE,TRUE,Engineering and Technology
+U41,TRUE,TRUE,TRUE,TRUE,Computer Science
+U42,TRUE,TRUE,TRUE,TRUE,Engineering
+U50,TRUE,TRUE,TRUE,TRUE,Biological & Life Sciences
+U99,TRUE,TRUE,TRUE,TRUE,Science and Technology N.E.C.
+V01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+V02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+V03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+V05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+V11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+V12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+V19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+V20,TRUE,TRUE,TRUE,TRUE,Social Science
+V21,TRUE,TRUE,TRUE,TRUE,"Anthropology, Sociology"
+V22,TRUE,TRUE,TRUE,TRUE,Economics
+V23,TRUE,TRUE,TRUE,TRUE,Behavioral Science
+V24,TRUE,TRUE,TRUE,TRUE,Political Science
+V25,TRUE,TRUE,TRUE,TRUE,Population Studies
+V26,TRUE,TRUE,TRUE,TRUE,"Law, Jurisprudence"
+V30,TRUE,TRUE,TRUE,TRUE,Interdisciplinary Research
+V31,TRUE,TRUE,TRUE,TRUE,Black Studies
+V32,TRUE,TRUE,TRUE,TRUE,Women's Studies
+V33,TRUE,TRUE,TRUE,TRUE,Ethnic Studies
+V34,TRUE,TRUE,TRUE,TRUE,Urban Studies
+V35,TRUE,TRUE,TRUE,TRUE,International Studies
+V36,TRUE,TRUE,TRUE,TRUE,Gerontology
+V37,TRUE,TRUE,TRUE,TRUE,Labor Studies
+V99,TRUE,TRUE,TRUE,TRUE,Social Science N.E.C.
+W01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+W02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+W03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+W05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+W11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+W12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+W19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+W20,TRUE,TRUE,FALSE,TRUE,Government and Public Administration
+W22,TRUE,TRUE,TRUE,TRUE,"Public Finance, Taxation, Monetary Policy"
+W24,TRUE,TRUE,TRUE,TRUE,Citizen Participation
+W30,TRUE,TRUE,FALSE,TRUE,"Military, Veterans' Organizations"
+W40,TRUE,TRUE,FALSE,TRUE,Public Transportation Systems
+W50,TRUE,TRUE,TRUE,TRUE,Telecommunications
+W60,TRUE,TRUE,FALSE,TRUE,Financial Institutions
+W61,TRUE,TRUE,TRUE,TRUE,Credit Unions
+W70,TRUE,TRUE,FALSE,TRUE,Leadership Development
+W80,TRUE,TRUE,FALSE,TRUE,Public Utilities
+W90,TRUE,TRUE,FALSE,TRUE,Consumer Protection
+W99,TRUE,TRUE,FALSE,TRUE,"Public, Society Benefit N.E.C."
+X01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+X02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+X03,TRUE,TRUE,TRUE,TRUE,Professional Societies & Associations
+X05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+X11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+X12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+X19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+X20,TRUE,TRUE,TRUE,TRUE,Christianity
+X21,TRUE,TRUE,TRUE,TRUE,Protestant
+X22,TRUE,TRUE,TRUE,TRUE,Roman Catholic
+X30,TRUE,TRUE,TRUE,TRUE,Judaism
+X40,TRUE,TRUE,TRUE,TRUE,Islam
+X50,TRUE,TRUE,TRUE,TRUE,Buddhism
+X70,TRUE,TRUE,TRUE,TRUE,Hinduism
+X80,TRUE,TRUE,TRUE,TRUE,"Religious Media, Communications"
+X81,TRUE,TRUE,TRUE,TRUE,"Religious Film, Video"
+X82,TRUE,TRUE,TRUE,TRUE,Religious Television
+X83,TRUE,TRUE,TRUE,TRUE,"Religious Printing, Publishing"
+X84,TRUE,TRUE,TRUE,TRUE,Religious Radio
+X90,TRUE,TRUE,TRUE,TRUE,Interfaith Coalitions
+X99,TRUE,TRUE,TRUE,TRUE,Religion Related N.E.C.
+Y01,TRUE,TRUE,TRUE,TRUE,Alliance/Advocacy
+Y02,TRUE,TRUE,TRUE,TRUE,Management & Technical Assistance
+Y03,TRUE,TRUE,TRUE,TRUE,"Professional Societies, Associations"
+Y05,TRUE,TRUE,TRUE,TRUE,Research Institutes and Public Policy Analysis
+Y11,TRUE,TRUE,TRUE,TRUE,Single Organization Support
+Y12,TRUE,TRUE,TRUE,TRUE,Fund Raising and Fund Distribution
+Y19,TRUE,TRUE,TRUE,TRUE,Support N.E.C.
+Y20,TRUE,TRUE,TRUE,TRUE,Insurance Providers
+Y22,TRUE,TRUE,TRUE,TRUE,Local Benevolent Life Insurance Associations
+Y23,TRUE,TRUE,TRUE,TRUE,Mutual Insurance Company & Associations
+Y24,TRUE,TRUE,TRUE,TRUE,Supplemental Unemployment Compensation
+Y25,TRUE,TRUE,TRUE,TRUE,State-Sponsored Worker's Compensation Reinsurance Organizations
+Y30,TRUE,TRUE,TRUE,TRUE,Pension and Retirement Funds
+Y33,TRUE,TRUE,TRUE,TRUE,Teachers Retirement Fund Association
+Y34,TRUE,TRUE,TRUE,TRUE,Employee Funded Pension Trusts
+Y35,TRUE,TRUE,TRUE,TRUE,Multi-Employer Pension Plans
+Y40,TRUE,TRUE,TRUE,TRUE,Fraternal Societies
+Y41,TRUE,TRUE,TRUE,TRUE,Fraternal Beneficiary Societies
+Y42,TRUE,TRUE,TRUE,TRUE,Domestic Fraternal Societies
+Y43,TRUE,TRUE,TRUE,TRUE,Voluntary Employees Beneficiary Associations (Non-Government)
+Y44,TRUE,TRUE,TRUE,TRUE,Voluntary Employees Beneficiary Associations (Government)
+Y50,TRUE,TRUE,TRUE,TRUE,Cemeteries
+Y99,TRUE,TRUE,TRUE,TRUE,Mutual/Membership Benefit N.E.C.
+Z99,TRUE,TRUE,TRUE,TRUE,Unknown

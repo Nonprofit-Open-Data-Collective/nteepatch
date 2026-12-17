@@ -1,0 +1,5 @@
+"cohort","n_missing_latest","pct_fillable_panel","pct_had_irs_code_earlier","pct_had_legacy_nccs_code","pct_in_legacy_but_never_coded","pct_unfillable"
+"A: first seen 2023-06+ (IRS era)",23587,0.1,0.1,0,0,99.8
+"B: first seen 2017-2022",31407,1.5,0.1,1.5,98.5,98.3
+"C: first seen 2008-2016",83967,100,0,100,0,0
+"D: first seen before 2008",437311,100,0,100,0,0

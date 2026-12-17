@@ -1,0 +1,20 @@
+"situation","resolution","n_eins","pct"
+"1 never coded","unresolvable: no code, no mission",68675,1.83
+"1 never coded","needs coding: mission available",7638,0.2
+"2 only invalid/ambiguous codes","unresolved: fallback code, no mission",38239,1.02
+"2 only invalid/ambiguous codes","auto, low: padding (no mission)",3565,0.1
+"2 only invalid/ambiguous codes","adjudicate: no evidence, mission available",1273,0.03
+"2 only invalid/ambiguous codes","adjudicate: low confidence, mission available",888,0.02
+"2 only invalid/ambiguous codes","auto: code-level crosswalk (medium)",312,0.01
+"2 only invalid/ambiguous codes","auto: mission review (high)",103,0
+"2 only invalid/ambiguous codes","auto: code-level crosswalk (high)",66,0
+"2 only invalid/ambiguous codes","auto: mission review (medium)",52,0
+"2 only invalid/ambiguous codes","auto, low: group siblings (no mission)",41,0
+"2 only invalid/ambiguous codes","auto: group siblings (medium)",19,0
+"2 only invalid/ambiguous codes","auto: history: legacy code (medium)",3,0
+"2 only invalid/ambiguous codes","auto, low: mission review (no mission)",2,0
+"3 single valid code","auto: single code (high)",2993227,79.83
+"4 conflict, same major","auto: hybrid rule, hierarchical conflict (high)",288949,7.71
+"5 conflict, different majors","auto: hybrid rule (medium)",214919,5.73
+"5 conflict, different majors","auto, low: hybrid rule, no mission",79909,2.13
+"5 conflict, different majors","adjudicate: split rules across majors, mission available",51734,1.38

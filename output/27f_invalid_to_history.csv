@@ -1,0 +1,151 @@
+"src","kind","code","resolved","res_method","n_eins","pct_of_code"
+"legacy","undef3","Z03","Z99","E4 valid legacy code same EIN",473,56.2
+"legacy","undef3","Z03","B99","E4 valid legacy code same EIN",68,8.1
+"legacy","undef3","Z03","L50","E4 valid legacy code same EIN",40,4.8
+"legacy","undef3","Z03","S22","E4 valid legacy code same EIN",25,3
+"legacy","undef3","Z03","E99","E4 valid legacy code same EIN",20,2.4
+"legacy","undef3","Z03","N52","E4 valid legacy code same EIN",13,1.5
+"legacy","undef3","Z03","N50","E4 valid legacy code same EIN",12,1.4
+"legacy","undef3","Z03","X99","E4 valid legacy code same EIN",11,1.3
+"legacy","undef3","Z03","X20","E4 valid legacy code same EIN",10,1.2
+"legacy","undef3","Z03","L50","E3 IRS code same EIN",9,1.1
+"legacy","undef3","Z03","P20","E3 IRS code same EIN",8,1
+"legacy","undef3","Z03","A70","E4 valid legacy code same EIN",8,1
+"legacy","undef3","Z03","A80","E4 valid legacy code same EIN",8,1
+"legacy","undef3","Z03","X21","E4 valid legacy code same EIN",6,0.7
+"legacy","undef3","Z03","B82","E3 IRS code same EIN",5,0.6
+"legacy","undef3","Z03","Z99","E3 IRS code same EIN",4,0.5
+"legacy","undef3","Z03","Y50","E4 valid legacy code same EIN",4,0.5
+"legacy","undef3","Z03","B90","E3 IRS code same EIN",4,0.5
+"legacy","undef3","Z03","T50","E3 IRS code same EIN",4,0.5
+"legacy","undef3","Z03","T70","E4 valid legacy code same EIN",4,0.5
+"legacy","undef3","Z03","S20","E4 valid legacy code same EIN",3,0.4
+"legacy","undef3","Z03","E80","E4 valid legacy code same EIN",3,0.4
+"legacy","undef3","Z03","A99","E4 valid legacy code same EIN",3,0.4
+"legacy","undef3","Z03","P30","E4 valid legacy code same EIN",3,0.4
+"legacy","undef3","Z03","B28","E4 valid legacy code same EIN",3,0.4
+"legacy","undef3","Z03","S20","E3 IRS code same EIN",3,0.4
+"legacy","undef3","Z03","S22","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","A82","E4 valid legacy code same EIN",2,0.2
+"legacy","undef3","Z03","C30","E4 valid legacy code same EIN",2,0.2
+"legacy","undef3","Z03","P99","E4 valid legacy code same EIN",2,0.2
+"legacy","undef3","Z03","A23","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","P84","E4 valid legacy code same EIN",2,0.2
+"legacy","undef3","Z03","B99","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","A03","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","N31","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","D60","E4 valid legacy code same EIN",2,0.2
+"legacy","undef3","Z03","N60","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","P99","E3 IRS code same EIN",2,0.2
+"legacy","undef3","Z03","C30","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","Y40","E2 NTEEFINAL other vintage",1,0.1
+"legacy","undef3","Z03","X40","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","E62","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","X22","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","P28","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","F33","E2 NTEEFINAL other vintage",1,0.1
+"legacy","undef3","Z03","N50","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","G50","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","X22","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","N99","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","X21","E2 NTEEFINAL other vintage",1,0.1
+"legacy","undef3","Z03","X30","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","J40","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","N60","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","M40","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","T99","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","C42","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","I20","E2 NTEEFINAL other vintage",1,0.1
+"legacy","undef3","Z03","H99","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","H03","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","S80","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","U30","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","B01","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","W70","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","P75","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","T30","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","B03","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","A20","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","T300","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","N71","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","S99","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","A84","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","P50","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","Y99","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","N70","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","B12","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","I72","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","S99","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","C42","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","T20","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","X99","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","B94","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","P70","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","I02","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","Y42","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","I60","E2 NTEEFINAL other vintage",1,0.1
+"legacy","undef3","Z03","S80","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","V21","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","B11","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","S21","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","V30","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","M20","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","B43","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","M24","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","T70","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03",,"unresolved",1,0.1
+"legacy","undef3","Z03","W99","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","F22","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","S40","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","N63","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z03","S41","E4 valid legacy code same EIN",1,0.1
+"legacy","undef3","Z03","Y40","E3 IRS code same EIN",1,0.1
+"legacy","undef3","Z01","Z99","E4 valid legacy code same EIN",402,73.5
+"legacy","undef3","Z01","T70","E4 valid legacy code same EIN",11,2
+"legacy","undef3","Z01","N60","E4 valid legacy code same EIN",11,2
+"legacy","undef3","Z01","S41","E4 valid legacy code same EIN",10,1.8
+"legacy","undef3","Z01","W30","E4 valid legacy code same EIN",7,1.3
+"legacy","undef3","Z01","X99","E4 valid legacy code same EIN",6,1.1
+"legacy","undef3","Z01","X20","E4 valid legacy code same EIN",6,1.1
+"legacy","undef3","Z01","N52","E4 valid legacy code same EIN",4,0.7
+"legacy","undef3","Z01","J40","E4 valid legacy code same EIN",4,0.7
+"legacy","undef3","Z01","A70","E4 valid legacy code same EIN",3,0.5
+"legacy","undef3","Z01","Q30","E4 valid legacy code same EIN",3,0.5
+"legacy","undef3","Z01","P99","E4 valid legacy code same EIN",3,0.5
+"legacy","undef3","Z01","P20","E3 IRS code same EIN",3,0.5
+"legacy","undef3","Z01","S22","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","L50","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","I20","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","Z99","E3 IRS code same EIN",2,0.4
+"legacy","undef3","Z01","D30","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","S20","E3 IRS code same EIN",2,0.4
+"legacy","undef3","Z01","B99","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","T50","E3 IRS code same EIN",2,0.4
+"legacy","undef3","Z01","S40","E4 valid legacy code same EIN",2,0.4
+"legacy","undef3","Z01","Y12","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","X20","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","N99","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","N32","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","C99","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","F22","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","T70","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","A80","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","L21","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","R20","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","S30","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","X20","E2 NTEEFINAL other vintage",1,0.2
+"legacy","undef3","Z01","V23","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","W90","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","Q99","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","F20","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","W20","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","D60","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","S80","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","N50","E2 NTEEFINAL other vintage",1,0.2
+"legacy","undef3","Z01","K20","E3 IRS code same EIN",1,0.2
+"legacy","undef3","Z01","B50","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","D20","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","P80","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","Q21","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","S43","E4 valid legacy code same EIN",1,0.2
+"legacy","undef3","Z01","X30","E4 valid legacy code same EIN",1,0.2

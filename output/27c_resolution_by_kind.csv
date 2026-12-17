@@ -1,0 +1,49 @@
+"src","kind","res_method","n_cases","n_rows","pct_of_kind"
+"irs","invalid3","E4 valid legacy code same EIN",420,10792,45.9
+"irs","invalid3","unresolved",349,9225,38.1
+"irs","invalid3","E3 IRS code same EIN",134,1445,14.6
+"irs","invalid3","E2 NTEEFINAL other vintage",13,368,1.4
+"irs","invalid4","E4 valid legacy code same EIN",5687,195099,82.5
+"irs","invalid4","E2 NTEEFINAL other vintage",1100,38093,16
+"irs","invalid4","E3 IRS code same EIN",65,1014,0.9
+"irs","invalid4","unresolved",43,1009,0.6
+"irs","nonalpha","unresolved",17,458,65.4
+"irs","nonalpha","E4 valid legacy code same EIN",8,285,30.8
+"irs","nonalpha","E2 NTEEFINAL other vintage",1,35,3.8
+"irs","spec4","E5 padded + valid",17509,552329,67.1
+"irs","spec4","E2 NTEEFINAL other vintage",4967,170381,19
+"irs","spec4","unresolved",3574,123069,13.7
+"irs","spec4","E3 IRS code same EIN",32,537,0.1
+"irs","stub","E4 valid legacy code same EIN",179,5849,72.2
+"irs","stub","unresolved",54,1596,21.8
+"irs","stub","E2 NTEEFINAL other vintage",9,322,3.6
+"irs","stub","E3 IRS code same EIN",6,61,2.4
+"irs","undef3","E4 valid legacy code same EIN",9,280,50
+"irs","undef3","unresolved",5,87,27.8
+"irs","undef3","E3 IRS code same EIN",2,4,11.1
+"irs","undef3","E2 NTEEFINAL other vintage",2,59,11.1
+"legacy","invalid3","E4 valid legacy code same EIN",392,1172,43.1
+"legacy","invalid3","unresolved",332,866,36.5
+"legacy","invalid3","E3 IRS code same EIN",169,647,18.6
+"legacy","invalid3","E2 NTEEFINAL other vintage",17,59,1.9
+"legacy","invalid4","E4 valid legacy code same EIN",36,50,48.6
+"legacy","invalid4","unresolved",30,93,40.5
+"legacy","invalid4","E3 IRS code same EIN",7,14,9.5
+"legacy","invalid4","E2 NTEEFINAL other vintage",1,24,1.4
+"legacy","nonalpha","E4 valid legacy code same EIN",18,18,41.9
+"legacy","nonalpha","E3 IRS code same EIN",15,17,34.9
+"legacy","nonalpha","E2 NTEEFINAL other vintage",7,7,16.3
+"legacy","nonalpha","unresolved",3,5,7
+"legacy","spec4","E1 same-row NTEEFINAL",103130,3969586,94.8
+"legacy","spec4","E5 padded + valid",5462,10073,5
+"legacy","spec4","unresolved",172,260,0.2
+"legacy","spec4","E3 IRS code same EIN",48,151,0
+"legacy","spec4","E2 NTEEFINAL other vintage",8,21,0
+"legacy","stub","unresolved",57,200,73.1
+"legacy","stub","E3 IRS code same EIN",9,32,11.5
+"legacy","stub","E4 valid legacy code same EIN",9,27,11.5
+"legacy","stub","E2 NTEEFINAL other vintage",3,23,3.8
+"legacy","undef3","E4 valid legacy code same EIN",1778,1785,89.7
+"legacy","undef3","E3 IRS code same EIN",185,200,9.3
+"legacy","undef3","E2 NTEEFINAL other vintage",16,16,0.8
+"legacy","undef3","unresolved",3,6,0.2

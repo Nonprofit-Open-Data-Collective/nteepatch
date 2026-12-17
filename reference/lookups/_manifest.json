@@ -1,0 +1,220 @@
+{
+  "vintage": "2026_12",
+  "built_at": "2026-12-08T19:55:20Z",
+  "git_sha": "76df495",
+  "inputs": [
+    {
+      "uri": "repo://data/lookup/bmf_code_lookup.xlsx",
+      "sha256": "892042f3e3c775ad3fd26afa0a2c29b3a2690cfa04ad34a67132333733b49511"
+    },
+    {
+      "uri": "repo://data/lookup/ntee_legacy_5char_lookup.csv",
+      "sha256": "3d4cbb2ead1488aeeae06fe9e005f1164f85bed089e4de5b04a4309e4cf8abdf"
+    }
+  ],
+  "files": {
+    "status_code.csv": {
+      "file": "status_code.csv",
+      "sha256": "14abb1904b42540470e9d03db92674c0a874e40ec6d546a2424d49dc420fd41d",
+      "bytes": 252,
+      "row_count": 4,
+      "columns": [
+        "status_code",
+        "status_code_definition"
+      ]
+    },
+    "asset_code.csv": {
+      "file": "asset_code.csv",
+      "sha256": "02854f5fc1f30f208b6c1b17a11c52052533f922e78d5287f626f69abc68a472",
+      "bytes": 382,
+      "row_count": 10,
+      "columns": [
+        "asset_code",
+        "asset_code_definition",
+        "asset_code_effective_date"
+      ]
+    },
+    "filing_requirement_code.csv": {
+      "file": "filing_requirement_code.csv",
+      "sha256": "432bb34b22266c3ce5bb6f81419d87817716c0d9efd893085789b8cd9dd31767",
+      "bytes": 615,
+      "row_count": 9,
+      "columns": [
+        "filing_requirement_code",
+        "filing_requirement_code_definition",
+        "filing_requirement_code_effective_date"
+      ]
+    },
+    "income_code.csv": {
+      "file": "income_code.csv",
+      "sha256": "b803989a311d48249bb17f8c950d85a2ca0ff5dcd21a591ada5f29ff5a645d58",
+      "bytes": 385,
+      "row_count": 10,
+      "columns": [
+        "income_code",
+        "income_code_definition",
+        "income_code_effective_date"
+      ]
+    },
+    "pf_filing_requirement_code.csv": {
+      "file": "pf_filing_requirement_code.csv",
+      "sha256": "d5f7cf9289ab1c79685bbac6988fafda57b196fd83d16652889c2a0f1d17869c",
+      "bytes": 418,
+      "row_count": 4,
+      "columns": [
+        "pf_filing_requirement_code",
+        "pf_filing_requirement_code_definition",
+        "pf_filing_requirement_code_description",
+        "pf_filing_requirement_code_effective_date"
+      ]
+    },
+    "ntee_code.csv": {
+      "file": "ntee_code.csv",
+      "sha256": "abe646b6244d587d7e84ab474dd9524689f1c4fc01d6bbe2cb2c6963f0f0c8d9",
+      "bytes": 180869,
+      "row_count": 655,
+      "columns": [
+        "ntee_code",
+        "naics_code",
+        "ntee_code_definition",
+        "ntee_code_description",
+        "effective_date"
+      ]
+    },
+    "ntee_common_code.csv": {
+      "file": "ntee_common_code.csv",
+      "sha256": "8b2d39c3b2756914c455f08a219a2bfcc2954a4814b505a0885d5339b307973a",
+      "bytes": 461,
+      "row_count": 8,
+      "columns": [
+        "ntee_common_code",
+        "ntee_common_code_definition",
+        "effective_date"
+      ]
+    },
+    "ntee_code_major_group.csv": {
+      "file": "ntee_code_major_group.csv",
+      "sha256": "04771720d7fb52522a9af0e55253c938f7cc737640d1fdc53bc94316c41886af",
+      "bytes": 1053,
+      "row_count": 26,
+      "columns": [
+        "ntee_code_first_character",
+        "ntee_code_major_group",
+        "effective_date"
+      ]
+    },
+    "parent_organization.csv": {
+      "file": "parent_organization.csv",
+      "sha256": "8380e7335f97866c2751d1e7ad2f9c9d8a7ae69724f3865799a2d66d90f151da",
+      "bytes": 9318,
+      "row_count": 156,
+      "columns": [
+        "parent_org_name",
+        "abbreviation",
+        "gen"
+      ]
+    },
+    "subsection_classification_code.csv": {
+      "file": "subsection_classification_code.csv",
+      "sha256": "7e4e5b6427c08374a1bfe16c51f70637b34c5dc760472adf58d54b56df6fcc14",
+      "bytes": 4364,
+      "row_count": 61,
+      "columns": [
+        "subsection_code",
+        "classification_code",
+        "classification_description",
+        "exempt_organization_type",
+        "effective_start_date",
+        "effective_end_date"
+      ]
+    },
+    "affiliation_code.csv": {
+      "file": "affiliation_code.csv",
+      "sha256": "7f3f3658b207e3a258b9a2d41817df965641704bca2266cd7db2b4d1e0bbff07",
+      "bytes": 1450,
+      "row_count": 8,
+      "columns": [
+        "affiliation_code",
+        "affiliation_code_definition",
+        "affiliation_code_description"
+      ]
+    },
+    "organization_code.csv": {
+      "file": "organization_code.csv",
+      "sha256": "bf35ac095c7ecb336792bfad24ed61d2d82fe50a3143d02be3c104470ef3b93c",
+      "bytes": 251,
+      "row_count": 7,
+      "columns": [
+        "organization_code",
+        "organization_code_definition",
+        "organization_code_effective_date"
+      ]
+    },
+    "activity_code.csv": {
+      "file": "activity_code.csv",
+      "sha256": "9bb10f1678f99cc430974a42f5379b3e0df94e528f424abd38f77811b692b290",
+      "bytes": 21705,
+      "row_count": 305,
+      "columns": [
+        "activity_code_category",
+        "activity_code",
+        "activity_code_definition",
+        "activity_code_notes"
+      ]
+    },
+    "deductibility_code.csv": {
+      "file": "deductibility_code.csv",
+      "sha256": "2a51625c0bdde8745a24d83cf25c81c4bf524fdcc607cdedc05b5b24f8673304",
+      "bytes": 279,
+      "row_count": 4,
+      "columns": [
+        "deductibility_code",
+        "deductibility_code_definition",
+        "deductibility_code_start_date",
+        "deductibility_code_end_date"
+      ]
+    },
+    "nteev2_subsector.csv": {
+      "file": "nteev2_subsector.csv",
+      "sha256": "529d35a44a2755e7f583292454a4a33f9d665e7c59909fcc20b126cc38a133a6",
+      "bytes": 331,
+      "row_count": 12,
+      "columns": [
+        "nteev2_subsector",
+        "nteev2_subsector_definition"
+      ]
+    },
+    "foundation_code.csv": {
+      "file": "foundation_code.csv",
+      "sha256": "e55435c3d5f86ecac4b1e5afcc6006df62d767a5cb26bf58ece67201242e4c83",
+      "bytes": 1505,
+      "row_count": 21,
+      "columns": [
+        "foundation_code",
+        "foundation_code_definition",
+        "foundation_code_effective_date"
+      ]
+    },
+    "ntee_legacy_5char.csv": {
+      "file": "ntee_legacy_5char.csv",
+      "sha256": "e34c3e0e2cd4bde72a05a6e4c2a2250b4e345f8008cfcf0aad5e4164f1b112ad",
+      "bytes": 803457,
+      "row_count": 1597,
+      "columns": [
+        "NTEE",
+        "NTEE2",
+        "level1",
+        "level2",
+        "level3",
+        "level4",
+        "level5",
+        "level1.label",
+        "level2.label",
+        "level3.label",
+        "level4.label",
+        "level5.label",
+        "keywords"
+      ]
+    }
+  }
+}

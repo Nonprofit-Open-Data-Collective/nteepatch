@@ -1,0 +1,17 @@
+d <- read.csv("D:/BMF_NTEE_AUDIT/output/24_nteev2_fiscal_vs_nccs.csv", colClasses = "character"); d$n <- as.numeric(d$n)
+show <- function(x) print(x, row.names = FALSE)
+cat("industry-only mismatches:\n"); show(d[d$part_mismatch == "industry ", c("source","ntee_code_raw","nccs_nteev2","fiscal_nteev2","n")])
+cat("\nB40/B43/B50/E20/E22/E24 (3-char) in published data:\n")
+s <- d[d$ntee_code_raw %in% c("B40","B43","B50","E20","E22","E24"), ]; show(aggregate(n ~ source + ntee_code_raw + nccs_nteev2, s, sum))
+cat("\n5-char specialty univ/hosp codes in published data:\n")
+s <- d[grepl("^B(0[1-5]|1[129])(4[0-3]|50)$|^E(0[1-5]|1[129])2[0-4]$", d$ntee_code_raw), ]
+show(s[, c("source","ntee_code_raw","nccs_nteev2","fiscal_nteev2","n")])
+lk <- read.csv("D:/BMF_NTEE_AUDIT/reference/lookups/ntee_code.csv", colClasses = "character")$ntee_code
+d$fcode <- vapply(strsplit(d$fiscal_nteev2, "-"), function(z) z[2], "")
+bad <- !(d$fcode %in% c(lk, paste0(LETTERS, "00")))
+cat("\nrows where fiscal emits a code not in NCCS ntee_code lookup:\n"); show(aggregate(n ~ source, d[bad, ], sum))
+b <- d[bad, ]; show(head(b[order(-b$n), c("source","ntee_code_raw","fiscal_nteev2","nccs_nteev2","n")], 15))
+cat("\n4-char codes with digits 2-3 in 01-19 (rows):\n")
+s <- d[nchar(d$ntee_code_raw) == 4 & grepl("^[A-Z](0[1-9]|1[0-9])", d$ntee_code_raw), ]; show(aggregate(n ~ source, s, sum))
+cat("\nNCCS published nteev2 for 4-char specialty codes (code part):\n")
+s$nccs_code <- vapply(strsplit(s$nccs_nteev2, "-"), function(z) z[2], ""); show(aggregate(n ~ substr(nccs_code, 2, 3), s, sum))

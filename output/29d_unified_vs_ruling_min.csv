@@ -1,0 +1,6 @@
+"comparison","n_eins","pct","median_year_diff"
+"unified = min",3242259,86.47,0
+"both missing",290611,7.75,
+"unified = latest (not min)",216153,5.76,14
+"unified missing",488,0.01,
+"other",8,0,9.5

@@ -1,0 +1,7 @@
+"cell","n","ok","best","any_fit","pct_ok","pct_best","pct_any_fit"
+"diff / agree",73,55,39,65,75,53,89
+"diff / split",40,32,31,37,80,78,92
+"diff / split-dominant",37,28,24,33,76,65,89
+"same / agree",74,62,34,69,84,46,93
+"same / split",41,39,16,41,95,39,100
+"same / split-dominant",35,32,20,34,91,57,97

@@ -1,0 +1,13 @@
+"unresolved","kind","n_cases","pct_with_mission"
+TRUE,"spec4",3746,82.5
+TRUE,"invalid3",681,21.9
+TRUE,"stub",111,29.7
+TRUE,"invalid4",73,2.7
+TRUE,"nonalpha",20,0
+TRUE,"undef3",8,12.5
+FALSE,"spec4",131156,45.2
+FALSE,"invalid4",6896,71.8
+FALSE,"undef3",1992,13.6
+FALSE,"invalid3",1145,45.5
+FALSE,"stub",215,38.1
+FALSE,"nonalpha",49,63.3

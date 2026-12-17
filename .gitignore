@@ -1,0 +1,8 @@
+# raw downloads and the database are large and rebuildable from scripts/01_download.sh + 02_load_sources.R
+data/
+*.duckdb
+*.duckdb.wal
+tmp/
+logs/
+# full reviewer bundle (83 MB) is rebuilt by scripts/12_reviewer_bundle.R
+output/reviewer_bundle/reviewer_bundle_*.csv
