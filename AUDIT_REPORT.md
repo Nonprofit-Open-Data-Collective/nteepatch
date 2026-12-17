@@ -15,25 +15,26 @@ Every EIN in the raw BMF panel (3.75M), by situation and proposed resolution (`o
 
 | Lane | EINs | % |
 |---|---|---|
-| **Automatic** | 3,497,650 | 93.3 |
-| · single valid code ever | 2,993,227 | 79.8 |
-| · conflict within one major group, hybrid rule (high) | 288,949 | 7.7 |
-| · conflict across major groups, hybrid rule (medium) | 214,919 | 5.7 |
-| · invalid codes only: crosswalk, history or review | 555 | <0.1 |
-| **Automatic, low confidence** (no mission to check against) | 83,517 | 2.2 |
-| **Adjudication** (mission text available) | 61,533 | 1.6 |
-| · conflict across majors, rules split | 51,734 | 1.4 |
+| **Automatic** | 3,498,955 | 93.3 |
+| · single valid code ever | 2,986,400 | 79.7 |
+| · conflict within one major group, hybrid rule (high) | 297,108 | 7.9 |
+| · conflict across major groups, hybrid rule (medium) | 214,896 | 5.7 |
+| · invalid codes only: crosswalk, history or review | 551 | <0.1 |
+| **Automatic, low confidence** (no mission to check against) | 81,266 | 2.2 |
+| **Adjudication** (mission text available) | 62,479 | 1.7 |
+| · conflict across majors, rules split | 53,556 | 1.4 |
 | · never coded | 7,638 | 0.2 |
-| · invalid codes only, little or no evidence | 2,161 | 0.1 |
+| · invalid codes only, little or no evidence | 1,285 | <0.1 |
 | **Unresolvable** (no usable code, no mission) | 106,914 | 2.9 |
 
-Two caveats:
+Three caveats:
 - "Invalid codes only" here includes orgs whose only valid code is Z99 (unknown).
+- 4-character specialty codes count toward an org's code history: through same-row `NTEEFINAL` in legacy years, and as the padded field (when it's a valid code) in IRS years.
 - Every conflict-class EIN can be resolved automatically. The split between automatic and adjudication only controls which ones get human review.
 
 ## Conflicting codes: which one is right?
 
-**635,511 orgs (17.5%)** have more than one valid field code over their history: 288,949 within one major group and 346,562 across groups. To test rules for choosing among them, a reviewer looked at 300 conflicted orgs (stratified sample) with only the mission statement and the shuffled candidate codes; no years or counts were shown. The reviewer marked every candidate that fit.
+**646,816 orgs (17.8%)** have more than one valid field code over their history: 297,108 within one major group and 349,708 across groups. To test rules for choosing among them, a reviewer looked at 300 conflicted orgs (stratified sample) with only the mission statement and the shuffled candidate codes; no years or counts were shown. The reviewer marked every candidate that fit.
 
 | Rule | Acceptable code | Exact best code |
 |---|---|---|

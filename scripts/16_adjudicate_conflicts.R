@@ -3,7 +3,7 @@
 # computed per EIN, and a stratified sample is exported for blind mission review so each rule
 # can be scored.
 #   field per org-year: one code per year (legacy NTEECC, 4-char specialty via same-row
-#   NTEEFINAL; IRS NTEE_CD), mapped to the 3-char field (common codes -> x00), Z99 dropped.
+#   NTEEFINAL, else padded and validated; IRS NTEE_CD), mapped to the 3-char field (common codes -> x00), Z99 dropped.
 # Rules: mode | recent | stable_recent (latest run >= 3 yrs, else mode) | mode_last10 | longest_run
 # Tables: adj_years, adj_ein. Output: output/adjudication/sample_input.csv
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
@@ -20,6 +20,8 @@ WITH f AS (
   SELECT ein2, substr(vintage_ym,1,4)::INT yr, src,
     CASE WHEN kind IN ('valid3','valid3mod') THEN as_field(code)
          WHEN kind = 'spec4' AND length(final) = 5 AND final LIKE code || '%' AND ntee_valid(spec_field(final)) THEN spec_field(final)
+         -- 4-char specialty without a same-row NTEEFINAL (IRS era): padded field if it is a valid code
+         WHEN kind = 'spec4' AND ntee_valid(spec_field(code)) AND NOT is_spec(spec_field(code)) THEN spec_field(code)
          WHEN kind = 'five' AND is_spec(code) AND ntee_valid(spec_field(code)) THEN spec_field(code)
          WHEN kind = 'five' AND ntee_valid(substr(code,1,3)) THEN as_field(substr(code,1,3)) END fld
   FROM rc_obs)
@@ -52,7 +54,8 @@ x("UPDATE adj_ein SET n_rule_answers = length(list_distinct([r_mode, r_recent, r
 print(q("SELECT conflict_class, count(*) n, round(100*count(*)/sum(count(*)) OVER (),1) pct FROM adj_ein GROUP BY 1 ORDER BY 2 DESC"))
 print(q("SELECT conflict_class, n_rule_answers, count(*) n FROM adj_ein WHERE conflict_class <> 'single' GROUP BY ALL ORDER BY 1, 2"))
 
-# stratified sample of conflicted EINs with a mission: 4 strata x 75
+# stratified sample of conflicted EINs with a mission: 4 strata x 75 (drawn once; reviewed labels key on it)
+if (nrow(q("SELECT 1 FROM information_schema.tables WHERE table_name = 'adj_sample'"))) { cat('adj_sample exists; not redrawn\n'); quit(save = 'no') }
 smp <- q("
 WITH c AS (
   SELECT a.*, m.mission, m.mission_year, n.org_name, n.subsection,

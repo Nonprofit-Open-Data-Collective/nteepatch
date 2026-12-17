@@ -1,19 +1,19 @@
 "inv_kind","persistence","recency","n","pct_same_code","pct_same_major","pct_loses_specialty_type"
-"spec4","persistent (2+ yrs)","invalid is latest",62788,74.6,93.1,100
+"spec4","persistent (2+ yrs)","invalid is latest",62788,85.4,96.6,100
 "spec4","persistent (2+ yrs)","valid is latest",44640,32.4,69.2,100
 "invalid4","persistent (2+ yrs)","invalid is latest",6679,87.5,99,0
-"spec4","one-year blip","valid is latest",1930,12.3,75.2,100
-"spec4","one-year blip","invalid is latest",949,39.8,82.2,100
+"spec4","one-year blip","valid is latest",1930,12.6,75.2,100
+"spec4","one-year blip","invalid is latest",950,41.1,82.5,100
 "undef3","one-year blip","valid is latest",919,95.1,97.2,0
 "invalid3","persistent (2+ yrs)","invalid is latest",526,82.3,94.5,0
-"invalid3","one-year blip","valid is latest",413,78,93.7,0
+"invalid3","one-year blip","valid is latest",413,78.2,93.7,0
 "stub","persistent (2+ yrs)","invalid is latest",177,87.6,97.2,0
 "invalid4","one-year blip","invalid is latest",87,82.8,100,0
 "invalid4","persistent (2+ yrs)","valid is latest",66,34.8,69.7,0
 "invalid3","persistent (2+ yrs)","valid is latest",37,51.4,73,0
 "nonalpha","one-year blip","valid is latest",30,76.7,86.7,0
-"invalid3","one-year blip","invalid is latest",26,80.8,88.5,0
 "invalid4","one-year blip","valid is latest",26,73.1,80.8,0
+"invalid3","one-year blip","invalid is latest",26,80.8,88.5,0
 "stub","one-year blip","valid is latest",12,75,83.3,0
 "undef3","persistent (2+ yrs)","invalid is latest",11,72.7,100,0
 "stub","persistent (2+ yrs)","valid is latest",9,55.6,77.8,0
