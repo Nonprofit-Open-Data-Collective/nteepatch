@@ -1,0 +1,436 @@
+"pair","hybrid_major","chosen_major","Freq"
+"BN","B","N",21
+"EY","E","Y",13
+"BT","T","B",11
+"BS","B","S",11
+"BJ","B","J",10
+"PX","P","none fit",10
+"GP","P","none fit",9
+"EP","P","E",8
+"PS","P","S",8
+"AB","B","A",7
+"BP","B","P",7
+"AS","A","S",7
+"LS","L","S",7
+"BX","X","B",6
+"PS","S","P",6
+"PT","T","P",6
+"PW","W","P",6
+"CS","C","S",6
+"BP","P","B",5
+"BS","S","B",5
+"EF","F","E",5
+"JS","S","J",5
+"LX","X","L",5
+"NO","O","N",5
+"NP","P","N",5
+"NS","S","N",5
+"BP","P","none fit",5
+"WY","Y","W",5
+"AP","P","A",4
+"AW","W","A",4
+"AB","A","B",4
+"BG","G","B",4
+"BN","N","B",4
+"CS","S","C",4
+"NT","T","N",4
+"AB","A","none fit",4
+"BS","S","none fit",4
+"TX","T","X",4
+"SY","S","Y",4
+"AN","N","A",3
+"AO","O","A",3
+"AS","S","A",3
+"DP","P","D",3
+"ET","T","E",3
+"EX","X","E",3
+"BF","B","F",3
+"FP","P","F",3
+"EG","E","G",3
+"AJ","A","J",3
+"KP","P","K",3
+"KN","K","N",3
+"BE","B","none fit",3
+"BL","B","none fit",3
+"BS","B","none fit",3
+"BX","B","none fit",3
+"EP","P","none fit",3
+"PS","S","none fit",3
+"SW","S","none fit",3
+"NT","T","none fit",3
+"NO","N","O",3
+"OP","P","O",3
+"PQ","Q","P",3
+"QT","T","Q",3
+"NS","N","S",3
+"SU","U","S",3
+"SW","W","S",3
+"SY","Y","S",3
+"ST","S","T",3
+"PW","P","W",3
+"LX","L","X",3
+"AT","T","A",2
+"AB","B","B",2
+"BJ","J","B",2
+"BU","U","B",2
+"BC","B","C",2
+"CD","D","C",2
+"EM","M","E",2
+"GH","H","G",2
+"GS","S","G",2
+"IP","P","I",2
+"IT","T","I",2
+"IW","W","I",2
+"CJ","C","J",2
+"JQ","Q","J",2
+"KN","N","K",2
+"LP","P","L",2
+"LT","T","L",2
+"AN","A","N",2
+"CN","C","N",2
+"MN","M","N",2
+"NU","U","N",2
+"AS","A","none fit",2
+"AT","A","none fit",2
+"AX","A","none fit",2
+"BT","B","none fit",2
+"CP","C","none fit",2
+"EP","E","none fit",2
+"ET","E","none fit",2
+"FS","F","none fit",2
+"EG","G","none fit",2
+"GN","G","none fit",2
+"JS","J","none fit",2
+"LS","L","none fit",2
+"AN","N","none fit",2
+"NP","N","none fit",2
+"LP","P","none fit",2
+"PR","P","none fit",2
+"PS","P","none fit",2
+"BQ","Q","none fit",2
+"PQ","Q","none fit",2
+"QT","Q","none fit",2
+"PR","R","none fit",2
+"ST","S","none fit",2
+"SY","S","none fit",2
+"AT","T","none fit",2
+"BCT","T","none fit",2
+"GT","T","none fit",2
+"BW","W","none fit",2
+"SY","Y","none fit",2
+"EP","E","P",2
+"FP","F","P",2
+"GP","G","P",2
+"IP","I","P",2
+"OP","O","P",2
+"PX","X","P",2
+"PQ","P","Q",2
+"QS","Q","S",2
+"AW","A","W",2
+"CW","C","W",2
+"SW","S","W",2
+"AX","A","X",2
+"BX","B","X",2
+"PX","P","X",2
+"AX","X","X",2
+"AY","A","Y",2
+"JY","J","Y",2
+"ABK","B","A",1
+"ABP","B","A",1
+"ABQ","B","A",1
+"AE","E","A",1
+"AF","F","A",1
+"AL","L","A",1
+"AQ","Q","A",1
+"AR","R","A",1
+"ABW","W","A",1
+"BE","E","B",1
+"BEF","F","B",1
+"BH","H","B",1
+"BI","I","B",1
+"BO","O","B",1
+"BOT","O","B",1
+"BQ","Q","B",1
+"BV","V","B",1
+"BRX","X","B",1
+"ACL","A","C",1
+"CN","N","C",1
+"CPW","P","C",1
+"CT","T","C",1
+"AD","A","D",1
+"CD","D","D",1
+"ADS","S","D",1
+"DT","T","D",1
+"AE","A","E",1
+"BE","B","E",1
+"ES","E","E",1
+"EU","E","E",1
+"EX","E","E",1
+"EG","G","E",1
+"EH","H","E",1
+"EJ","J","E",1
+"BEP","P","E",1
+"EQ","Q","E",1
+"ES","S","E",1
+"BFR","B","F",1
+"FH","H","F",1
+"FIO","O","F",1
+"FU","U","F",1
+"FV","V","F",1
+"FW","W","F",1
+"GT","G","G",1
+"GX","G","G",1
+"GJ","J","G",1
+"GL","L","G",1
+"GNS","N","G",1
+"GQ","Q","G",1
+"GU","U","G",1
+"GW","W","G",1
+"GX","X","G",1
+"EGH","E","H",1
+"GH","G","H",1
+"HM","M","H",1
+"HS","S","H",1
+"EI","E","I",1
+"GI","G","I",1
+"IM","M","I",1
+"IO","O","I",1
+"IS","S","I",1
+"IY","Y","I",1
+"EJ","E","J",1
+"IJ","I","J",1
+"JL","L","J",1
+"JM","M","J",1
+"BJT","T","J",1
+"JT","T","J",1
+"JTU","T","J",1
+"JU","U","J",1
+"JW","W","J",1
+"JPY","Y","J",1
+"KS","S","K",1
+"KSW","S","K",1
+"KTW","T","K",1
+"KX","X","K",1
+"CL","C","L",1
+"EL","E","L",1
+"FL","F","L",1
+"IL","I","L",1
+"GL","L","L",1
+"LS","S","L",1
+"LPX","X","L",1
+"BM","B","M",1
+"CM","C","M",1
+"IM","I","M",1
+"MS","S","M",1
+"MT","T","M",1
+"MW","W","M",1
+"DN","D","N",1
+"GN","G","N",1
+"HN","H","N",1
+"LN","L","N",1
+"DN","N","N",1
+"ANP","P","N",1
+"NR","R","N",1
+"NW","W","N",1
+"BNY","Y","N",1
+"ABX","A","none fit",1
+"AC","A","none fit",1
+"AD","A","none fit",1
+"ANX","A","none fit",1
+"AW","A","none fit",1
+"ABY","B","none fit",1
+"BD","B","none fit",1
+"BF","B","none fit",1
+"BG","B","none fit",1
+"BJ","B","none fit",1
+"BMT","B","none fit",1
+"BN","B","none fit",1
+"BP","B","none fit",1
+"BWX","B","none fit",1
+"AC","C","none fit",1
+"BC","C","none fit",1
+"CN","C","none fit",1
+"CQ","C","none fit",1
+"CY","C","none fit",1
+"DS","D","none fit",1
+"CE","E","none fit",1
+"EG","E","none fit",1
+"EI","E","none fit",1
+"EL","E","none fit",1
+"EQ","E","none fit",1
+"ES","E","none fit",1
+"EW","E","none fit",1
+"AF","F","none fit",1
+"EF","F","none fit",1
+"FX","F","none fit",1
+"AG","G","none fit",1
+"BG","G","none fit",1
+"GL","G","none fit",1
+"GT","G","none fit",1
+"GX","G","none fit",1
+"EH","H","none fit",1
+"AI","I","none fit",1
+"BIJ","I","none fit",1
+"IL","I","none fit",1
+"BJ","J","none fit",1
+"EJ","J","none fit",1
+"JT","J","none fit",1
+"JU","J","none fit",1
+"JW","J","none fit",1
+"KP","K","none fit",1
+"KS","K","none fit",1
+"KX","K","none fit",1
+"EL","L","none fit",1
+"FL","L","none fit",1
+"KL","L","none fit",1
+"LM","L","none fit",1
+"LN","L","none fit",1
+"LNS","L","none fit",1
+"LSW","L","none fit",1
+"LT","L","none fit",1
+"LX","L","none fit",1
+"DM","M","none fit",1
+"IM","M","none fit",1
+"MU","M","none fit",1
+"BN","N","none fit",1
+"JN","N","none fit",1
+"NS","N","none fit",1
+"BOU","O","none fit",1
+"LO","O","none fit",1
+"NO","O","none fit",1
+"OP","O","none fit",1
+"OT","O","none fit",1
+"AP","P","none fit",1
+"APX","P","none fit",1
+"BFP","P","none fit",1
+"CP","P","none fit",1
+"DP","P","none fit",1
+"FP","P","none fit",1
+"LPW","P","none fit",1
+"NP","P","none fit",1
+"OP","P","none fit",1
+"PT","P","none fit",1
+"PW","P","none fit",1
+"PY","P","none fit",1
+"EQ","Q","none fit",1
+"GQ","Q","none fit",1
+"QR","Q","none fit",1
+"QSX","Q","none fit",1
+"BPR","R","none fit",1
+"CR","R","none fit",1
+"AES","S","none fit",1
+"AS","S","none fit",1
+"BLS","S","none fit",1
+"EHS","S","none fit",1
+"FS","S","none fit",1
+"HS","S","none fit",1
+"IS","S","none fit",1
+"JS","S","none fit",1
+"KS","S","none fit",1
+"LS","S","none fit",1
+"NS","S","none fit",1
+"PRS","S","none fit",1
+"SU","S","none fit",1
+"SX","S","none fit",1
+"BJT","T","none fit",1
+"BT","T","none fit",1
+"DT","T","none fit",1
+"MT","T","none fit",1
+"TW","T","none fit",1
+"TX","T","none fit",1
+"BU","U","none fit",1
+"EU","U","none fit",1
+"FU","U","none fit",1
+"BTW","W","none fit",1
+"CSW","W","none fit",1
+"EW","W","none fit",1
+"FW","W","none fit",1
+"RW","W","none fit",1
+"SW","W","none fit",1
+"AX","X","none fit",1
+"BX","X","none fit",1
+"EPX","X","none fit",1
+"PX","X","none fit",1
+"RX","X","none fit",1
+"SX","X","none fit",1
+"IY","Y","none fit",1
+"GO","G","O",1
+"NO","O","O",1
+"KOS","S","O",1
+"OS","S","O",1
+"OT","T","O",1
+"AP","A","P",1
+"ABP","B","P",1
+"CP","C","P",1
+"EPS","E","P",1
+"KP","K","P",1
+"ELP","L","P",1
+"LP","L","P",1
+"LPX","L","P",1
+"NP","N","P",1
+"LP","P","P",1
+"PX","P","P",1
+"PST","S","P",1
+"PSW","S","P",1
+"AQ","A","Q",1
+"CQ","C","Q",1
+"GQ","G","Q",1
+"OQ","O","Q",1
+"MQR","R","Q",1
+"QX","X","Q",1
+"QR","Q","R",1
+"RX","X","R",1
+"BST","B","S",1
+"ES","E","S",1
+"IS","I","S",1
+"JS","J","S",1
+"KS","K","S",1
+"JLS","L","S",1
+"MNS","M","S",1
+"IS","S","S",1
+"JS","S","S",1
+"QS","S","S",1
+"ST","T","S",1
+"BSW","W","S",1
+"SX","X","S",1
+"SUY","Y","S",1
+"CT","C","T",1
+"IT","I","T",1
+"OT","O","T",1
+"PT","P","T",1
+"TX","X","T",1
+"QU","Q","U",1
+"NUV","U","V",1
+"BW","B","W",1
+"CWY","C","W",1
+"GW","G","W",1
+"JW","J","W",1
+"CKW","K","W",1
+"KW","K","W",1
+"KWY","K","W",1
+"LW","L","W",1
+"MQW","M","W",1
+"CSW","S","W",1
+"GSW","S","W",1
+"NUW","U","W",1
+"SWX","X","W",1
+"MWY","Y","W",1
+"EGX","E","X",1
+"FX","F","X",1
+"GX","G","X",1
+"PQX","P","X",1
+"QX","Q","X",1
+"UX","U","X",1
+"WX","W","X",1
+"XY","Y","X",1
+"BY","B","Y",1
+"CY","C","Y",1
+"ISY","I","Y",1
+"IY","I","Y",1
+"MY","M","Y",1
+"NTY","N","Y",1
+"NY","N","Y",1
+"QY","Q","Y",1
+"TY","T","Y",1
+"UY","U","Y",1
+"XY","X","Y",1

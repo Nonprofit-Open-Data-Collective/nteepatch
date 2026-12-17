@@ -1,0 +1,13 @@
+"stratum","rule","n","pct_ok","pct_exact","pct_same_major"
+"all","hybrid",1935,59.8,45.9,50
+"all","pair_rule_cv",1935,61.2,49.8,53.9
+"all","subsection",1935,64.8,53.3,57.4
+"all","subsection_then_pair",1935,64.9,54.2,58
+"non-501(c)(3)","hybrid",432,60.2,42.6,46.3
+"non-501(c)(3)","pair_rule_cv",432,66,56.5,60.6
+"non-501(c)(3)","subsection",432,82.2,75.7,79.2
+"non-501(c)(3)","subsection_then_pair",432,82.6,75.9,79.4
+"501(c)(3)","hybrid",1503,59.7,46.9,51.1
+"501(c)(3)","pair_rule_cv",1503,59.8,47.9,51.9
+"501(c)(3)","subsection",1503,59.7,46.9,51.1
+"501(c)(3)","subsection_then_pair",1503,59.8,47.9,51.9

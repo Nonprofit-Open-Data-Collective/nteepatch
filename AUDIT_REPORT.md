@@ -78,6 +78,8 @@ Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 ma
 - **In 7% of conflicted orgs no candidate fits the mission.** Typical cases: labor unions offered no J40, professional societies no x03, VEBAs Y20 instead of Y43.
 - **Rule agreement doesn't predict accuracy across majors:** split cases scored about as well as agreeing ones (80% vs 75%). So the remaining ~20% error in cross-major conflicts is spread evenly. Reviewing more cross-major cases would need a mission-based classifier, not a human queue.
 
+**Update from a 2,000-org pilot** (`output/adjudication/pilot2k/PILOT_SUMMARY.md`): on cross-major conflicts with a mission, the hybrid rule's code is acceptable only **60%** of the time; the 75–80% above came from about 150 cross-major orgs and was too optimistic. At least one historical candidate is acceptable 88% of the time. A subsection rule (e.g. 501(c)(5) → J40, (c)(9) → Y43, (c)(13) → Y50) raises non-501(c)(3)s from 60% to 82%. 501(c)(3)s stay at 60% under every rule, so mission review is the only way to reach the 88% ceiling for them.
+
 ## Invalid and ambiguous codes
 
 - **10,143 orgs have a single code over their history, and it's invalid.** 94% of these are 4-character specialty codes, which are resolvable; about 580 are truly invalid.

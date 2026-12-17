@@ -1,0 +1,29 @@
+"stratum","rule","n","pct_ok","pct_exact","pct_same_major"
+"all","hybrid",1935,59.8,45.9,50
+"all","mode",1935,55.5,42.3,45.5
+"all","recent",1935,57.3,41,45.2
+"all","stable_recent",1935,56.5,40.7,44.9
+"all","mode_last10",1935,55.2,42.4,45.6
+"all","longest_run",1935,56,42.7,46
+"all","pair_rule_cv",1935,61.2,49.8,53.9
+"medium","hybrid",972,62.1,49.2,51.5
+"medium","mode",972,62.1,49.2,51.5
+"medium","recent",972,56.2,38.3,40.9
+"medium","stable_recent",972,55.6,38.7,41.3
+"medium","mode_last10",972,61.8,48.6,51
+"medium","longest_run",972,62.1,49.2,51.5
+"medium","pair_rule_cv",972,64.5,54.8,57.7
+"low","hybrid",963,57.5,42.7,48.5
+"low","mode",963,48.8,35.4,39.4
+"low","recent",963,58.4,43.7,49.4
+"low","stable_recent",963,57.5,42.7,48.5
+"low","mode_last10",963,48.5,36.1,40.2
+"low","longest_run",963,49.8,36.2,40.4
+"low","pair_rule_cv",963,57.8,44.8,49.9
+"reviewer high conf","hybrid",545,52.7,47.2,50.3
+"reviewer high conf","mode",545,51,46.2,49.2
+"reviewer high conf","recent",545,48.1,39.3,42.6
+"reviewer high conf","stable_recent",545,47.5,39.3,42.8
+"reviewer high conf","mode_last10",545,50.5,45.7,48.6
+"reviewer high conf","longest_run",545,51.9,47.3,50.1
+"reviewer high conf","pair_rule_cv",545,60.4,56,58.9

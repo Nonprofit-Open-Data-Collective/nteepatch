@@ -1,0 +1,5 @@
+suppressPackageStartupMessages({ library(DBI); library(duckdb) })
+con <- dbConnect(duckdb(), "D:/BMF_NTEE_AUDIT/bmf_ntee_audit.duckdb", read_only = TRUE)
+print(dbGetQuery(con, "SELECT b.best_ntee, b.org_type, b.method, b.candidates, a.r_mode, a.r_recent, a.r_stable_recent, a.mode_share, b.code_history FROM ntee_best b JOIN adj_ein a USING (ein2) WHERE category LIKE '2%' AND has_mission AND b.conflict_class LIKE '%different%' USING SAMPLE 4 ROWS"))
+print(dbListFields(con, "adj_ein")); print(head(read.csv("D:/BMF_NTEE_AUDIT/output/adjudication/sample_input.csv"), 2)); print(names(read.csv("D:/BMF_NTEE_AUDIT/output/adjudication/sample_reviewed.csv")))
+dbDisconnect(con, shutdown = TRUE)
