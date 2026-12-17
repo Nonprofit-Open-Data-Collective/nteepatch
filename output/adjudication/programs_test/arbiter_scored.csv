@@ -1,0 +1,128 @@
+"ein2","x_is","ans_B","ans_C","confidence_B","confidence_C","ans_A","verdict","better_code","notes","winner","short"
+"EIN-01-0732696","B","P80","","medium","none","","X","","support groups for families of children with mental health needs","B",TRUE
+"EIN-02-0585594","B","F32","F99","medium","low","F99","X","","county base service unit; community mental health services","B",FALSE
+"EIN-03-0437078","C","W24","S20","medium","medium","S20","Y","","civic engagement and voter registration are largest programs","B",FALSE
+"EIN-06-1246250","C","S41","","medium","none","","Y","","501c6 industry trade association","B",TRUE
+"EIN-11-2503856","B","A23","","medium","none","","X","","Greek regional ethnic society celebrations","B",TRUE
+"EIN-11-3448272","B","B82","P30","medium","medium","P30","X","","only program is college scholarships","B",FALSE
+"EIN-13-3234953","C","W05","Q30","low","low","S05","BOTH","","policy research arm; international business development focus","both",FALSE
+"EIN-14-6037154","C","P40","O50","low","low","P40","X","","youth programs are largest","C",TRUE
+"EIN-20-0443243","B","Q39","E70","high","medium","E70","X","","maternal health in Nepal; international","B",FALSE
+"EIN-20-1179912","C","P60","P30","medium","medium","P30","Y","","basic needs supplies for families in poverty","B",FALSE
+"EIN-20-1232903","C","Q30","K30","medium","medium","P20","BOTH","","school meals abroad; food or international development","both",FALSE
+"EIN-20-1326684","B","F32","E99","low","medium","E99","X","","network supporting community mental health centers","B",FALSE
+"EIN-20-1466090","C","X30","X00","low","low","X00","BOTH","","supports Jewish religious institutions; broad X fine","both",FALSE
+"EIN-20-1678924","B","F30","P20","medium","medium","P20","X","","supports behavioral health provider","B",FALSE
+"EIN-20-1913532","C","B21","X21","high","low","X20","Y","","program is a preschool","B",TRUE
+"EIN-20-2870039","B","Q30","","medium","none","","X","","water wells and orphan support in Zambia","B",TRUE
+"EIN-20-4486357","B","G00","P60","low","medium","G00","Y","","financial assistance to families in crisis","C",FALSE
+"EIN-20-5638427","B","O50","N20","medium","medium","N20","X","","youth leadership and work programs; not camps","B",TRUE
+"EIN-22-2137976","C","B82","N50","medium","low","A23","Y","","programs are scholarships","B",TRUE
+"EIN-22-2771060","C","I60","Y42","low","medium","J40","NEITHER","Y41","501c8 fraternal beneficiary society","neither",TRUE
+"EIN-22-3888250","C","B00","W05","medium","high","W05","X","","policy think tank","C",FALSE
+"EIN-22-6103935","C","G41","P80","medium","low","","BOTH","","services for blind; either code fits","both",TRUE
+"EIN-23-2750010","B","S20","S80","low","low","S20","X","","community action on violence; not service club","B",FALSE
+"EIN-23-2887086","B","B99","","low","none","","X","","law student fellowships; education defensible","B",TRUE
+"EIN-23-7181704","B","L21","L25","low","low","L21","X","","HUD assisted rental housing","B",TRUE
+"EIN-23-7399603","C","L20","S20","medium","medium","S20","Y","","low income housing is main program","B",FALSE
+"EIN-25-1698173","C","Q39","T20","medium","medium","T20","BOTH","","grantmaker mostly funding India health","both",FALSE
+"EIN-25-1870139","C","S31","S30","low","medium","S30","BOTH","","industrial site renewal; both economic development","both",TRUE
+"EIN-26-0820203","C","P70","L22","low","medium","P75","BOTH","","assisted living; housing or residential care","both",FALSE
+"EIN-26-2211905","B","K30","P30","high","medium","P30","BOTH","","food for children; both fit","both",FALSE
+"EIN-26-2547541","C","H90","E00","medium","low","H99","Y","","adrenal research; medical research","B",FALSE
+"EIN-26-2587784","B","B28","","high","none","B99","X","","school for students with learning challenges","B",TRUE
+"EIN-26-3342933","C","I43","I40","medium","medium","I40","BOTH","","reentry services for incarcerated people","both",FALSE
+"EIN-26-4323275","B","Q99","Q34","low","medium","Q30","Y","","scholarships for children in Kenya","C",FALSE
+"EIN-26-4463061","B","A20","A25","medium","medium","A25","X","","artist residencies; multipurpose arts","B",FALSE
+"EIN-26-4804487","C","J99","J40","medium","low","J40","Y","","labor management foundation; not a union","B",FALSE
+"EIN-27-0670656","B","S50","","low","none","Q33","X","","management services to nonprofits","B",TRUE
+"EIN-27-0824197","B","P60","P99","high","medium","P99","X","","emergency financial aid largest","B",TRUE
+"EIN-27-1017781","C","S99","W99","low","low","S99","BOTH","","data and outreach support; both vague","both",FALSE
+"EIN-27-1380591","C","","B00","none","low","B00","X","","says educational; broad B00 defensible","C",TRUE
+"EIN-27-2473597","B","K30","X20","medium","low","X20","X","","food and clothing distribution","B",TRUE
+"EIN-27-3320741","C","P81","","medium","none","","Y","","senior outreach and meals; defensible","B",TRUE
+"EIN-27-3650348","C","N60","N67","medium","high","N67","X","","swim instruction","C",FALSE
+"EIN-31-0958507","C","Q22","B00","medium","medium","B00","Y","","international academic exchange","B",TRUE
+"EIN-31-1696612","C","S20","N32","low","medium","N32","X","","community wellness park with playground","C",FALSE
+"EIN-31-1751288","C","F60","E70","medium","medium","E70","X","","health outreach to diverse communities largest","C",TRUE
+"EIN-32-0133339","C","G90","D40","medium","high","D40","X","","equine veterinarians professional association","C",TRUE
+"EIN-33-0519225","B","X30","","high","none","","X","","Jewish campus life center","B",TRUE
+"EIN-34-1106968","C","B21","P33","high","medium","B20","BOTH","","preschool and child care both fit","both",FALSE
+"EIN-34-4429188","C","N00","B11","medium","high","B11","X","","supports public school facilities","C",FALSE
+"EIN-35-1582974","B","N50","N20","low","medium","N20","X","","member campground club; not youth camp","B",FALSE
+"EIN-36-3242648","C","L21","L22","high","high","L22","BOTH","","low income elderly housing; both fit","both",TRUE
+"EIN-36-3761561","B","I00","","low","none","","X","","supports uniform state law body; legal field","B",TRUE
+"EIN-36-6076941","B","E03","E00","medium","low","S41","X","","professional association of dietary managers","B",FALSE
+"EIN-36-7370344","B","B82","B00","medium","medium","B00","X","","scholarship trust","B",FALSE
+"EIN-38-3685603","C","B00","Q33","medium","medium","Q30","Y","","supports arts university abroad; education field; not relief","B",FALSE
+"EIN-39-0787896","B","N50","N60","low","medium","N60","X","","hunting and fishing social club","B",TRUE
+"EIN-39-1512903","C","E99","E32","low","low","E32","Y","","generic health support; no clinic described","B",FALSE
+"EIN-39-1680855","C","L21","L99","high","medium","L99","Y","","HUD subsidized housing for disabled","B",TRUE
+"EIN-39-1788921","C","N69","N60","medium","medium","N69","Y","","horse riding and rodeo activities","B",FALSE
+"EIN-41-1785649","B","P81","P33","medium","low","P70","NEITHER","P70","adult day care program","neither",FALSE
+"EIN-42-0847787","B","E91","P75","high","low","P75","X","","skilled nursing home is core","B",TRUE
+"EIN-42-1522375","C","A82","N31","medium","low","P28","Y","","restoring historic theatre","B",TRUE
+"EIN-43-1554307","C","F05","F30","medium","medium","F99","Y","","supports psychiatry education and research","B",FALSE
+"EIN-43-1598331","B","C30","N32","medium","medium","N30","Y","","multi use recreational trails","C",FALSE
+"EIN-43-1786847","B","P43","P20","high","low","P20","X","","domestic violence shelter largest","B",TRUE
+"EIN-45-1059457","B","B99","O99","medium","medium","O99","X","","classroom STEM curriculum","B",FALSE
+"EIN-45-2121371","C","L25","P20","medium","low","P99","BOTH","","general family support plus home repairs","both",FALSE
+"EIN-45-2576498","B","Q39","E00","medium","medium","E00","X","","medical care in Solomon Islands","B",TRUE
+"EIN-45-2896183","B","O52","K26","medium","medium","O52","X","","youth livestock auctions","B",FALSE
+"EIN-45-4984231","C","Q40","","low","none","","Y","","democracy and peacebuilding in Syria; defensible","B",TRUE
+"EIN-45-5301673","C","G30","P30","low","medium","G30","BOTH","","gifts to children with cancer","both",FALSE
+"EIN-46-1490170","B","M20","P20","medium","low","P20","X","","disaster relief household goods","B",FALSE
+"EIN-46-1773899","B","A20","","medium","none","","X","","author lectures and writing programs","B",TRUE
+"EIN-46-2455282","C","F20","O00","medium","medium","O00","Y","","substance abuse prevention coalition","B",FALSE
+"EIN-46-2751144","C","N60","N61","medium","medium","N61","Y","","shooting competition; not hunting","B",TRUE
+"EIN-46-2837777","C","L24","P82","medium","medium","P82","Y","","independent housing for disabled","B",FALSE
+"EIN-46-3188816","C","P20","P99","low","low","P20","BOTH","","generic goods for needy; both vague","both",TRUE
+"EIN-46-3519895","C","S20","C34","low","medium","C34","Y","","heirs property retention; not conservation","B",TRUE
+"EIN-46-5638591","C","J22","B99","low","medium","B90","BOTH","","coding instruction for young adults","both",FALSE
+"EIN-47-0754771","B","T40","X99","low","low","X99","X","","volunteer service corps","B",FALSE
+"EIN-47-1509301","C","Q32","Q30","medium","medium","B20","X","","school in Cambodia; international broad fits","C",FALSE
+"EIN-47-2856470","B","C05","C99","low","low","C05","BOTH","","green think tank and projects","both",FALSE
+"EIN-47-3532590","B","Q30","Q33","medium","medium","Q33","X","","vocational training and jobs in Haiti","B",FALSE
+"EIN-47-5574330","C","P84","","medium","none","P84","Y","","immigrant and refugee family services","B",TRUE
+"EIN-52-1058306","C","N50","","medium","none","","Y","","501c7 community beach club","B",TRUE
+"EIN-52-1428852","C","S41","W05","low","medium","W20","BOTH","","business supported policy group; 501c6","both",FALSE
+"EIN-52-1583134","C","S43","J20","medium","high","J20","Y","","small business assistance largest","B",FALSE
+"EIN-54-1678996","C","L20","S20","high","medium","S20","Y","","creating low income dwelling units","B",TRUE
+"EIN-54-1857088","C","N60","N00","medium","low","N99","BOTH","","athletic booster; sports field fits","both",TRUE
+"EIN-56-2266999","B","A84","B99","low","low","A84","BOTH","","air show with aviation education","both",FALSE
+"EIN-58-2219199","B","Q33","","medium","none","","X","","supports children ministry in Egypt","B",TRUE
+"EIN-58-2294076","B","P20","L20","medium","medium","L21","BOTH","","financial self sufficiency plus housing","both",FALSE
+"EIN-58-2346046","C","P33","S20","medium","medium","S20","Y","","daycare is main service","B",FALSE
+"EIN-59-3827180","B","C99","S40","low","low","C99","X","","green building promotion","B",FALSE
+"EIN-68-0280223","B","X20","P70","medium","medium","P70","X","","church is largest program","B",FALSE
+"EIN-71-0918291","C","E32","Q33","medium","medium","Q39","X","","heart surgery aid for foreign children","C",TRUE
+"EIN-71-0985640","B","X30","T20","medium","low","T20","X","","aid for Jewish immigration to Israel","B",FALSE
+"EIN-73-1316143","B","K31","","medium","none","","X","","food pantry largest","B",TRUE
+"EIN-74-2339086","C","S47","S80","low","low","S47","X","","title holder for service club","C",TRUE
+"EIN-74-2613666","C","C60","C00","low","low","C60","BOTH","","wild plant encyclopedia; environment field","both",TRUE
+"EIN-75-2569008","B","B99","B90","low","medium","B90","BOTH","","STEM ebooks; education","both",FALSE
+"EIN-75-2627746","B","L20","P40","medium","medium","P42","Y","","transitional housing and family services","C",FALSE
+"EIN-75-2998102","B","N63","N40","high","medium","N40","X","","youth baseball","B",TRUE
+"EIN-75-3059288","C","A23","A80","medium","medium","A80","BOTH","","Latino history museum and cultural center","both",FALSE
+"EIN-80-0078694","C","C60","C34","medium","medium","C34","Y","","farm based environmental education","B",TRUE
+"EIN-81-0350430","B","J22","P20","low","medium","P20","BOTH","","farmworker multiservice; CETA job training","both",FALSE
+"EIN-81-0544744","B","B99","A84","low","medium","A80","Y","","loggers day festival","C",TRUE
+"EIN-81-0622081","B","P40","P20","medium","medium","B90","BOTH","","family services in housing communities","both",FALSE
+"EIN-81-0678615","B","K31","P99","medium","medium","P99","X","","massive food distribution","B",FALSE
+"EIN-81-2834281","B","P00","W30","medium","low","W30","Y","","support for veterans","C",TRUE
+"EIN-81-5335010","C","A82","A00","low","medium","A00","Y","","historic community preservation","B",FALSE
+"EIN-82-0913004","B","P30","","low","none","","X","","afterschool programming","B",TRUE
+"EIN-84-1629609","C","S41","T90","medium","medium","T90","Y","","chamber foundation; named trust wrong","B",FALSE
+"EIN-84-1636308","B","P30","S20","medium","low","S21","NEITHER","F30","school based mental health counseling","neither",FALSE
+"EIN-84-6032226","B","G41","S80","medium","medium","S00","BOTH","","Lions grants for vision and scholarships","both",TRUE
+"EIN-86-1017492","B","W00","B99","low","low","B99","X","","transit advocacy; public benefit field","B",TRUE
+"EIN-88-0393769","C","B82","S41","low","low","S41","X","","chamber foundation; no scholarships described","C",FALSE
+"EIN-90-0441785","C","P40","P99","medium","low","P99","Y","","parenting and family education","B",TRUE
+"EIN-91-1579542","C","L21","F00","medium","medium","L24","BOTH","","housing for mentally ill","both",TRUE
+"EIN-91-1787068","C","P40","S20","medium","low","S20","Y","","parenting programs largest","B",TRUE
+"EIN-93-0849591","C","Y99","N50","medium","medium","N50","X","","501c7 motorcycle social club","C",TRUE
+"EIN-93-0910160","C","A68","","medium","none","","Y","","arts camp; arts code defensible","B",TRUE
+"EIN-94-0375826","B","Y41","X22","medium","high","X22","X","","501c8 fraternal beneficiary society","B",FALSE
+"EIN-94-2840177","B","X20","S99","medium","medium","Y40","X","","Knights of Columbus hall; Catholic support","B",FALSE
+"EIN-94-3211200","B","A23","Q20","low","medium","S99","BOTH","","cross cultural training and education","both",FALSE
+"EIN-95-4755534","B","I01","I60","medium","medium","I60","BOTH","","narcotic officers advocacy; law enforcement","both",FALSE

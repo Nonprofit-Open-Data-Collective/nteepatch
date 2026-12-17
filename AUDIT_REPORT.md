@@ -80,6 +80,8 @@ Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 ma
 
 **Update from a 2,000-org pilot** (`output/adjudication/pilot2k/PILOT_SUMMARY.md`): on cross-major conflicts with a mission, the hybrid rule's code is acceptable only **60%** of the time; the 75–80% above came from about 150 cross-major orgs and was too optimistic. At least one historical candidate is acceptable 88% of the time. A subsection rule (e.g. 501(c)(5) → J40, (c)(9) → Y43, (c)(13) → Y50) raises non-501(c)(3)s from 60% to 82%. 501(c)(3)s stay at 60% under every rule, so mission review is the only way to reach the 88% ceiling for them.
 
+**Program text helps mission review** (`output/adjudication/programs_test/PROGRAMS_TEST_SUMMARY.md`). On 800 of these orgs, adding the Form 990 program service accomplishments (Part III 4a–4c) to the mission put about 7 percentage points more orgs on the right code, as judged by an arbiter. The arbiter backed the program-informed answer in 75 of 127 disagreements and the mission-only answer in 19. Uncoded orgs ("none") fell from 20 to 3. Program text exists for 63% of category 2 orgs with a mission, so later reviews should include it.
+
 ## Invalid and ambiguous codes
 
 - **10,143 orgs have a single code over their history, and it's invalid.** 94% of these are 4-character specialty codes, which are resolvable; about 580 are truly invalid.
