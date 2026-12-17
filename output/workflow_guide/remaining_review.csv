@@ -1,0 +1,23 @@
+"scenario","category","confidence","has_mission","has_programs","n_eins"
+"3 invalid, weaker fix","2 automatic temporary, flagged","low",FALSE,FALSE,10
+"3 invalid, weaker fix","2 automatic temporary, flagged","low",TRUE,FALSE,4
+"3 invalid, weaker fix","2 automatic temporary, flagged","low",TRUE,TRUE,5
+"3 invalid, weaker fix","2 automatic temporary, flagged","medium",FALSE,FALSE,3893
+"3 invalid, weaker fix","2 automatic temporary, flagged","medium",TRUE,FALSE,827
+"3 invalid, weaker fix","2 automatic temporary, flagged","medium",TRUE,TRUE,362
+"4 inconsistent","2 automatic temporary, flagged","low",FALSE,FALSE,72304
+"4 inconsistent","2 automatic temporary, flagged","low",FALSE,TRUE,24
+"4 inconsistent","2 automatic temporary, flagged","low",TRUE,FALSE,19135
+"4 inconsistent","2 automatic temporary, flagged","low",TRUE,TRUE,28261
+"4 inconsistent","2 automatic temporary, flagged","medium",FALSE,FALSE,121466
+"4 inconsistent","2 automatic temporary, flagged","medium",FALSE,TRUE,24
+"4 inconsistent","2 automatic temporary, flagged","medium",TRUE,FALSE,20837
+"4 inconsistent","2 automatic temporary, flagged","medium",TRUE,TRUE,39617
+"5 none","2 automatic temporary, flagged","low",TRUE,FALSE,877
+"5 none","2 automatic temporary, flagged","low",TRUE,TRUE,353
+"5 none","2 automatic temporary, flagged","medium",TRUE,FALSE,2080
+"5 none","2 automatic temporary, flagged","medium",TRUE,TRUE,2144
+"5 none","3 queue: mission, no usable code","none",TRUE,FALSE,241
+"5 none","3 queue: mission, no usable code","none",TRUE,TRUE,49
+"5 none","4 flag: no usable code, no mission","none",FALSE,FALSE,106899
+"5 none","4 flag: no usable code, no mission","none",FALSE,TRUE,15

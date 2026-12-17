@@ -1,0 +1,10 @@
+"scenario","category","n_eins"
+"1 consistent, valid","1 automatic, high confidence",2868035
+"2 invalid, reliable fix","1 automatic, high confidence",113834
+"3 invalid, weaker fix","2 automatic temporary, flagged",5101
+"4 inconsistent","1 automatic, high confidence",345148
+"4 inconsistent","2 automatic temporary, flagged",301668
+"5 none","1 automatic, high confidence",3170
+"5 none","2 automatic temporary, flagged",5454
+"5 none","3 queue: mission, no usable code",290
+"5 none","4 flag: no usable code, no mission",106914

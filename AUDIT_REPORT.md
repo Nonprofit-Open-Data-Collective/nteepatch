@@ -34,7 +34,7 @@ Three caveats:
 
 ## The final product: best code per EIN
 
-`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v1-2026-12-16.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
+`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v2-2026-12-17.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
 
 | Column | Description |
 |---|---|
@@ -50,14 +50,22 @@ Three caveats:
 
 | Category | EINs | % |
 |---|---|---|
-| 1 Automatic, high confidence | 3,286,444 | 87.6 |
-| 2 Automatic temporary fix, flagged for review (medium and low) | 355,966 | 9.5 |
+| 1 Automatic, high confidence | 3,330,187 | 88.8 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 312,223 | 8.3 |
 | 3 Queue: mission available, no usable code | 290 | <0.1 |
 | 4 Flag: no usable code, no mission | 106,914 | 2.9 |
 
 Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`output/mission_review/reviewed_cat3.csv`; scripts `20`–`21`): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code ("see Schedule O", "N/A") remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.
 
-Category 1 is single-code orgs, conflicts within one major group, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups (75–80% acceptable in the blind test); about 60% of them have a mission to check against.
+Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot); about 40% of them have mission or program text to review.
+
+Version 2 (2026-12-17) made three changes:
+
+- **Subsection rule:** applied to all conflicts. It picks the candidate the 501(c) subsection implies, e.g. J40 for a 501(c)(5); it is 94% acceptable when it fires.
+- **Reviewed answers:** loaded for the 2,000 pilot orgs, using mission + programs where available.
+- **Padded-only codes:** orgs whose only code is a padded specialty code moved from high to medium.
+
+**How every step was decided, with the evidence, is in the workflow guide: [`docs/workflow_guide.qmd`](docs/workflow_guide.qmd)** (rendered: `docs/workflow_guide.html`).
 
 Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 matches it 94% on the full code and 99.97% on the major group. A further 488k category-1 orgs that NCCS codes Z99 get a code here from their history.
 

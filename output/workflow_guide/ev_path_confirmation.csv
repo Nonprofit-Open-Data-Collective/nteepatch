@@ -1,0 +1,14 @@
+"scenario","path","n_eins","pct_also_has_valid3"
+"1 consistent, valid","single valid code",2868035,100
+"2 invalid, reliable fix","4th-character modifier dropped",84028,97.4
+"2 invalid, reliable fix","code-level crosswalk",66,0
+"2 invalid, reliable fix","invalid code dropped, valid history used",6617,100
+"2 invalid, reliable fix","mission review of ambiguous code",239,55.2
+"2 invalid, reliable fix","specialty code decoded with NTEEFINAL",20654,63.6
+"2 invalid, reliable fix","specialty code padded, confirmed by a valid code",2230,100
+"3 invalid, weaker fix","code-level crosswalk",312,0
+"3 invalid, weaker fix","group siblings",24,0
+"3 invalid, weaker fix","history: legacy code",3,0
+"3 invalid, weaker fix","mission review",10,0
+"3 invalid, weaker fix","mission review of ambiguous code",274,80.7
+"3 invalid, weaker fix","specialty code padded, no confirmation",4478,0

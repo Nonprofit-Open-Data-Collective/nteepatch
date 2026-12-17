@@ -1,0 +1,33 @@
+"scenario","path","confidence","category","n_eins"
+"1 consistent, valid","single valid code","high","1 automatic, high confidence",2868035
+"2 invalid, reliable fix","4th-character modifier dropped","high","1 automatic, high confidence",84028
+"2 invalid, reliable fix","specialty code decoded with NTEEFINAL","high","1 automatic, high confidence",20654
+"2 invalid, reliable fix","invalid code dropped, valid history used","high","1 automatic, high confidence",6617
+"2 invalid, reliable fix","specialty code padded, confirmed by a valid code","high","1 automatic, high confidence",2230
+"2 invalid, reliable fix","mission review of ambiguous code","high","1 automatic, high confidence",239
+"2 invalid, reliable fix","code-level crosswalk","high","1 automatic, high confidence",66
+"3 invalid, weaker fix","specialty code padded, no confirmation","medium","2 automatic temporary, flagged",4478
+"3 invalid, weaker fix","code-level crosswalk","medium","2 automatic temporary, flagged",312
+"3 invalid, weaker fix","mission review of ambiguous code","medium","2 automatic temporary, flagged",274
+"3 invalid, weaker fix","group siblings","medium","2 automatic temporary, flagged",15
+"3 invalid, weaker fix","mission review","low","2 automatic temporary, flagged",10
+"3 invalid, weaker fix","group siblings","low","2 automatic temporary, flagged",9
+"3 invalid, weaker fix","history: legacy code","medium","2 automatic temporary, flagged",3
+"4 inconsistent","hybrid rule","high","1 automatic, high confidence",266384
+"4 inconsistent","hybrid rule","medium","2 automatic temporary, flagged",175695
+"4 inconsistent","hybrid rule","low","2 automatic temporary, flagged",119473
+"4 inconsistent","subsection rule","high","1 automatic, high confidence",78000
+"4 inconsistent","subsection rule","medium","2 automatic temporary, flagged",4885
+"4 inconsistent","mission review","medium","2 automatic temporary, flagged",913
+"4 inconsistent","mission review","high","1 automatic, high confidence",512
+"4 inconsistent","mission + programs review","medium","2 automatic temporary, flagged",448
+"4 inconsistent","mission + programs review","high","1 automatic, high confidence",252
+"4 inconsistent","mission review","low","2 automatic temporary, flagged",175
+"4 inconsistent","mission + programs review","low","2 automatic temporary, flagged",76
+"4 inconsistent","arbiter code","medium","2 automatic temporary, flagged",3
+"5 none","never coded","none","4 flag: no usable code, no mission",68675
+"5 none","no usable code","none","4 flag: no usable code, no mission",38239
+"5 none","coded from mission","medium","2 automatic temporary, flagged",4224
+"5 none","coded from mission","high","1 automatic, high confidence",3170
+"5 none","coded from mission","low","2 automatic temporary, flagged",1230
+"5 none","mission reviewed: too vague to code","none","3 queue: mission, no usable code",290
