@@ -1,0 +1,5 @@
+suppressPackageStartupMessages({ library(DBI); library(duckdb) })
+con <- dbConnect(duckdb(), "D:/BMF_NTEE_AUDIT/bmf_ntee_audit.duckdb", read_only = TRUE)
+print(dbListFields(con, "efile_mission")); print(dbListFields(con, "rc_names"))
+print(dbGetQuery(con, "SELECT method, count(*) n, avg(length(m.mission)) avg_len, quantile_cont(length(m.mission),0.9) p90 FROM ntee_best b JOIN efile_mission m USING (ein2) WHERE category LIKE '3%' GROUP BY 1"))
+dbDisconnect(con, shutdown = TRUE)

@@ -50,10 +50,12 @@ Three caveats:
 
 | Category | EINs | % |
 |---|---|---|
-| 1 Automatic, high confidence | 3,283,274 | 87.6 |
-| 2 Automatic temporary fix, flagged for review (medium and low) | 350,512 | 9.3 |
-| 3 Queue: mission available, no usable code | 8,914 | 0.2 |
+| 1 Automatic, high confidence | 3,286,444 | 87.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 355,966 | 9.5 |
+| 3 Queue: mission available, no usable code | 290 | <0.1 |
 | 4 Flag: no usable code, no mission | 106,914 | 2.9 |
+
+Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`output/mission_review/reviewed_cat3.csv`; scripts `20`–`21`): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code ("see Schedule O", "N/A") remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.
 
 Category 1 is single-code orgs, conflicts within one major group, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups (75–80% acceptable in the blind test); about 60% of them have a mission to check against.
 

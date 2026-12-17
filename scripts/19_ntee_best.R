@@ -59,6 +59,12 @@ CREATE OR REPLACE TEMP TABLE hist_type AS
 SELECT h.ein2, arg_max(ntee_type(o.code), o.vintage_ym) org_type
 FROM hist h JOIN obs_fld o ON o.ein2 = h.ein2 AND o.fld = h.fld GROUP BY h.ein2")
 
+# category 3 mission reviews (scripts/20-21); empty table if not run yet
+c3f <- file.path(ROOT, "output/mission_review/reviewed_cat3.csv")
+if (file.exists(c3f)) x(sprintf("CREATE OR REPLACE TEMP TABLE c3rev AS SELECT ein2, nullif(proposed_code,'') c3_code, proposed_type c3_type,
+    confidence c3_conf, reviewer c3_reviewer, notes c3_notes FROM read_csv('%s', all_varchar=true)", c3f)) else
+  x("CREATE OR REPLACE TEMP TABLE c3rev (ein2 VARCHAR, c3_code VARCHAR, c3_type VARCHAR, c3_conf VARCHAR, c3_reviewer VARCHAR, c3_notes VARCHAR)")
+
 x("CREATE OR REPLACE TEMP TABLE allein AS
    SELECT ein2, min(vintage_ym) first_seen, max(vintage_ym) last_seen, bool_or(code IS NOT NULL) any_code FROM rc_obs GROUP BY ein2")
 
@@ -67,28 +73,33 @@ CREATE OR REPLACE TABLE ntee_best AS
 WITH j AS (
   SELECT e.ein2, e.first_seen, e.last_seen, e.any_code, m.ein2 IS NOT NULL has_mission,
     h.fld h_fld, h.method h_method, h.confidence h_conf, ht.org_type h_type, h.conflict_class, h.n_fields, h.seq, h.candidates,
-    b.best_guess b_code, b.best_basis b_basis, b.best_confidence b_conf, b.review_type, b.latest_ambiguous_code, b.reviewer
+    b.best_guess b_code, b.best_basis b_basis, b.best_confidence b_conf, b.review_type, b.latest_ambiguous_code, b.reviewer,
+    r.ein2 IS NOT NULL c3_reviewed, r.c3_code, r.c3_type, r.c3_conf, r.c3_reviewer, r.c3_notes
   FROM allein e LEFT JOIN hist h USING (ein2) LEFT JOIN hist_type ht USING (ein2)
-  LEFT JOIN ein_bundle b USING (ein2) LEFT JOIN efile_mission m USING (ein2)),
+  LEFT JOIN ein_bundle b USING (ein2) LEFT JOIN efile_mission m USING (ein2) LEFT JOIN c3rev r USING (ein2)),
 c AS (
   SELECT *,
     CASE WHEN b_basis = 'mission review' AND b_conf IN ('high','medium') THEN 'review'
          WHEN h_fld IS NOT NULL THEN 'history'
          WHEN b_code IS NOT NULL AND b_basis <> 'fallback' AND b_code <> 'Z99' THEN 'bundle'
+         WHEN c3_code IS NOT NULL THEN 'c3'
          ELSE 'none' END src
   FROM j)
 SELECT ein2,
-  CASE src WHEN 'history' THEN h_fld WHEN 'none' THEN NULL ELSE as_field(b_code) END best_ntee,
+  CASE src WHEN 'history' THEN h_fld WHEN 'none' THEN NULL WHEN 'c3' THEN c3_code ELSE as_field(b_code) END best_ntee,
   CASE src WHEN 'history' THEN coalesce(h_type, 'RG')
            WHEN 'none' THEN NULL
+           WHEN 'c3' THEN coalesce(c3_type, 'RG')
            ELSE coalesce(review_type, CASE WHEN is_spec(b_code) THEN ntee_type(b_code) END,
                          CASE WHEN is_spec(latest_ambiguous_code) THEN ntee_type(latest_ambiguous_code) END, 'RG') END org_type,
   CASE src WHEN 'history' THEN h_method
            WHEN 'review' THEN 'mission review (' || coalesce(reviewer, 'claude-subagent') || ')'
            WHEN 'bundle' THEN 'invalid code resolved: ' || b_basis
-           ELSE CASE WHEN any_code THEN 'no usable code (only invalid or Z99)' ELSE 'never coded' END END AS method,
-  CASE src WHEN 'history' THEN h_conf WHEN 'none' THEN 'none' ELSE b_conf END AS confidence,
-  has_mission, first_seen, last_seen, conflict_class, n_fields n_distinct_valid_codes, seq code_history, candidates
+           WHEN 'c3' THEN 'mission review, uncoded org (' || c3_reviewer || ')'
+           WHEN 'none' THEN CASE WHEN c3_reviewed THEN 'mission reviewed: too vague to code'
+                            WHEN any_code THEN 'no usable code (only invalid or Z99)' ELSE 'never coded' END END AS method,
+  CASE src WHEN 'history' THEN h_conf WHEN 'none' THEN 'none' WHEN 'c3' THEN c3_conf ELSE b_conf END AS confidence,
+  has_mission, first_seen, last_seen, conflict_class, n_fields n_distinct_valid_codes, seq code_history, candidates, c3_notes review_notes
 FROM c"))
 
 x("ALTER TABLE ntee_best ADD COLUMN category VARCHAR; ALTER TABLE ntee_best ADD COLUMN nteev2 VARCHAR;
@@ -103,7 +114,8 @@ x(sprintf("UPDATE ntee_best SET
   best_ntee_label = CASE WHEN best_ntee LIKE '_00' THEN best_ntee || ' {' || (SELECT ntee_code_major_group FROM ntee_major m
                           WHERE m.ntee_code_first_character = substr(best_ntee,1,1)) || ' (general, no specific field)}'
                         ELSE ntee_label(best_ntee) END,
-  flag_reason = CASE WHEN best_ntee IS NULL AND has_mission THEN 'code from mission'
+  flag_reason = CASE WHEN best_ntee IS NULL AND has_mission AND method LIKE 'mission reviewed%%' THEN 'mission too vague to code; needs other evidence'
+                     WHEN best_ntee IS NULL AND has_mission THEN 'code from mission'
                      WHEN best_ntee IS NULL THEN 'no code and no mission; wait for new filings'
                      WHEN confidence = 'high' THEN NULL
                      WHEN conflict_class = 'conflict: different majors' THEN 'conflicting codes across major groups' ||
