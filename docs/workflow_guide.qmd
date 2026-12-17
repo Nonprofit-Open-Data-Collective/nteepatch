@@ -9,6 +9,9 @@ format:
     number-sections: true
     embed-resources: true
     df-print: kable
+    include-in-header:
+      text: |
+        <meta name="claude:search" content="A technical workflow guide documenting how a best-guess NTEE classification code was assigned to every nonprofit EIN in the IRS Business Master File. It walks through the inputs, a five-scenario routing flowchart, the evidence and decision rule for each scenario, an experiment comparing mission statements with program descriptions, and a batching plan for remaining reviews. Long-form report with tables and a flowchart.">
 execute:
   echo: false
   warning: false
@@ -482,11 +485,11 @@ names(d) <- c("Wave", "Contents", "EINs", "With programs", "Batches of 400", "Es
 
 **Procedure for each wave:**
 
-0. **Calibrate the model first.**
-   - Review the 800 programs-test orgs with a cheaper model (e.g. Haiku), using the same brief.
-   - Score it against the arbiter-resolved answers in `reviewed_cat2.csv`.
-   - If it is within about 3 points on acceptable codes, use it for W1–W2. That cuts the cost of the roughly 60M Sonnet tokens about threefold.
-   - Otherwise use Sonnet.
+0. **Model calibration (done; use Sonnet).** Haiku reviewed the same 800 programs-test orgs with the same brief (`output/adjudication/calibration/CALIBRATION_SUMMARY.md`).
+   - A blind arbiter on the 121 disagreements backed Sonnet 81 times and Haiku 23, so Haiku is about **7 points worse**. The threshold was 3.
+   - Haiku anchors on the historical candidates: 75 of its 81 losses kept an old code where Sonnet wrote in a better one.
+   - Haiku's high-confidence answers match Sonnet's quality, but a Haiku-first cascade would cut cost only about 16%. The Haiku pass used nearly as many tokens.
+   - So W1–W3 use Sonnet.
 1. **Build inputs** with `Rscript scripts/29_review_plan.R W1 <n>`.
    - Each 400-row batch carries name, subsection, mission (600 characters), programs (900 characters, blank if none) and shuffled candidates with definitions.
    - W1–W2 use `REVIEW_BRIEF_progs.md`. W3 rows for uncoded orgs have no candidates, so W3 uses the category 3 open-coding brief with programs added.

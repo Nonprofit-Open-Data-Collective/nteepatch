@@ -90,6 +90,8 @@ Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 ma
 
 **Program text helps mission review** (`output/adjudication/programs_test/PROGRAMS_TEST_SUMMARY.md`). On 800 of these orgs, adding the Form 990 program service accomplishments (Part III 4a–4c) to the mission put about 7 percentage points more orgs on the right code, as judged by an arbiter. The arbiter backed the program-informed answer in 75 of 127 disagreements and the mission-only answer in 19. Uncoded orgs ("none") fell from 20 to 3. Program text exists for 63% of category 2 orgs with a mission, so later reviews should include it.
 
+**A cheaper model doesn't work for coding** (`output/adjudication/calibration/CALIBRATION_SUMMARY.md`). On the same 800 orgs, Haiku was about 7 points worse than Sonnet: a blind arbiter backed Sonnet in 81 of 121 disagreements and Haiku in 23. Haiku mostly kept an org's historical code where a better code existed outside the candidates. Remaining reviews use Sonnet.
+
 ## Invalid and ambiguous codes
 
 - **10,143 orgs have a single code over their history, and it's invalid.** 94% of these are 4-character specialty codes, which are resolvable; about 580 are truly invalid.

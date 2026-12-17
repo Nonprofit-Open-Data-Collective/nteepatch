@@ -5059,6 +5059,7 @@ pointer-events: none;
 z-index: 1000;
 }
 </style>
+<meta name="claude:search" content="A technical workflow guide documenting how a best-guess NTEE classification code was assigned to every nonprofit EIN in the IRS Business Master File. It walks through the inputs, a five-scenario routing flowchart, the evidence and decision rule for each scenario, an experiment comparing mission statements with program descriptions, and a batching plan for remaining reviews. Long-form report with tables and a flowchart.">
 
 
 </head>
@@ -6835,12 +6836,12 @@ Note
 </ul>
 <p><strong>Procedure for each wave:</strong></p>
 <ol start="0" type="1">
-<li><strong>Calibrate the model first.</strong>
+<li><strong>Model calibration (done; use Sonnet).</strong> Haiku reviewed the same 800 programs-test orgs with the same brief (<code>output/adjudication/calibration/CALIBRATION_SUMMARY.md</code>).
 <ul>
-<li>Review the 800 programs-test orgs with a cheaper model (e.g. Haiku), using the same brief.</li>
-<li>Score it against the arbiter-resolved answers in <code>reviewed_cat2.csv</code>.</li>
-<li>If it is within about 3 points on acceptable codes, use it for W1–W2. That cuts the cost of the roughly 60M Sonnet tokens about threefold.</li>
-<li>Otherwise use Sonnet.</li>
+<li>A blind arbiter on the 121 disagreements backed Sonnet 81 times and Haiku 23, so Haiku is about <strong>7 points worse</strong>. The threshold was 3.</li>
+<li>Haiku anchors on the historical candidates: 75 of its 81 losses kept an old code where Sonnet wrote in a better one.</li>
+<li>Haiku’s high-confidence answers match Sonnet’s quality, but a Haiku-first cascade would cut cost only about 16%. The Haiku pass used nearly as many tokens.</li>
+<li>So W1–W3 use Sonnet.</li>
 </ul></li>
 <li><strong>Build inputs</strong> with <code>Rscript scripts/29_review_plan.R W1 &lt;n&gt;</code>.
 <ul>
