@@ -1,4 +1,4 @@
-# 28_workflow_guide_tables.R: tables for docs/workflow_guide.qmd.
+# 28_workflow_guide_tables.R: tables for analysis/guide/workflow_guide.qmd.
 # Routes every EIN in ntee_best to one of five scenarios (first match wins):
 #   5 none            no usable code anywhere (never coded, or only Z99 / unresolvable codes)
 #   4 inconsistent    two or more valid field codes over the org's history

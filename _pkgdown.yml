@@ -1,0 +1,78 @@
+url: https://nonprofit-open-data-collective.github.io/nteepatch/
+destination: docs
+
+# The NODC site style (colours, fonts, navbar, light/dark switch) comes from
+# the pkgstyle template package. Do not add bslib settings or
+# pkgdown/extra.css here unless this site needs to differ.
+template:
+  package: pkgstyle
+
+home:
+  title: "nteepatch: a patch for missing, invalid and conflicting NTEE codes"
+
+navbar:
+  structure:
+    left: [intro, guides, method, reference, news]
+  components:
+    guides:
+      text: Guides
+      menu:
+      - text: Deliverables and results
+        href: articles/deliverables.html
+    method:
+      text: Method
+      menu:
+      - text: Workflow guide (decision rules and evidence)
+        href: workflow_guide.html
+      - text: The pipeline (sources to one code per EIN)
+        href: articles/pipeline.html
+      - text: Audit findings
+        href: articles/audit.html
+
+articles:
+- title: Using the package
+  navbar: ~
+  contents:
+  - nteepatch
+  - articles/deliverables
+- title: How it was built
+  contents:
+  - articles/pipeline
+  - articles/audit
+
+reference:
+- title: Look up organizations
+  desc: One best code per EIN, with its method and confidence.
+  contents:
+  - ntee_lookup
+  - ntee_best
+  - ntee_best_counts
+- title: Convert raw codes to NTEE-V2
+  desc: Observation-level conversion of legacy NCCS and IRS NTEE codes.
+  contents:
+  - nteev2_clean
+  - nteev2_subsector
+  - ntee_standardize
+  - ntee_kind
+- title: EIN helpers
+  contents:
+  - ein_int
+  - ein_format
+- title: Evidence and labeled data
+  desc: Why each rule gets its confidence, and labeled sets for scoring your own rules.
+  contents:
+  - ntee_patch_rules
+  - ntee_labels
+- title: Crosswalks and lookups
+  desc: Reusable fixes and reference tables.
+  contents:
+  - ntee_code_xwalk
+  - ntee_ein_xwalk
+  - ntee_subsection_rule
+  - ntee_codes
+  - nteev2_subsectors
+  - ntee_legacy_5char
+- title: Versions and prompts
+  contents:
+  - nteepatch_version
+  - nteepatch_prompt

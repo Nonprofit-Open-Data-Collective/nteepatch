@@ -1,0 +1,36 @@
+Package: nteepatch
+Title: A Patch for Missing, Invalid and Conflicting NTEE Codes in the IRS Business Master File
+Version: 0.1.0
+Authors@R:
+    person(given = "Jesse",
+           family = "Lecy",
+           role = c("aut", "cre"),
+           email = "jdlecy@gmail.com",
+           comment = c(ORCID = "0000-0003-4974-0782"))
+Description: One NTEE code per organization for every EIN seen in IRS and NCCS
+    Business Master Files since 1989, with the method used to choose it and a
+    confidence level backed by validation against mission and program text.
+    Also provides an NTEE to NTEE-V2 converter that resolves invalid and
+    specialty codes, reusable crosswalks, labeled review sets for scoring
+    coding rules, and the prompts used for LLM adjudication.
+URL: https://github.com/Nonprofit-Open-Data-Collective/nteepatch,
+    https://nonprofit-open-data-collective.github.io/nteepatch/
+BugReports: https://github.com/Nonprofit-Open-Data-Collective/nteepatch/issues
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
+Depends: R (>= 4.1.0)
+Imports: stats, utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+DataVintage: 2026-12
+BuildVersion: v3-2026-12-17
+SourceManifest: cedd923308638f0b70af36a6dd259168b69fd8fb251f00faf5994f1ecba40cec
+Config/Needs/website: Nonprofit-Open-Data-Collective/pkgstyle

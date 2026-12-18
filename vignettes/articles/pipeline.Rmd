@@ -1,0 +1,13 @@
+---
+title: "The pipeline"
+---
+
+<!-- Page body is PIPELINE.md from the repository. Edit that file, not this one. -->
+
+```{r, echo = FALSE, results = "asis"}
+x <- readLines("../../PIPELINE.md", encoding = "UTF-8")[-1]
+x <- gsub("\\]\\((analysis/guide/)?workflow_guide\\.(qmd|html)\\)", "](../workflow_guide.html)", x)
+x <- gsub("\\]\\((?!https?:|#|\\.\\./)([^)]+)\\)",
+          "](https://github.com/Nonprofit-Open-Data-Collective/nteepatch/blob/main/\\1)", x, perl = TRUE)
+cat(x, sep = "\n")
+```

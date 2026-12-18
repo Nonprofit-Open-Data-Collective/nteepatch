@@ -3,7 +3,7 @@
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
 con <- dbConnect(duckdb())
 for (v in c("2005-07", "2015-07", "2022-08")) {
-  f <- sprintf("D:/BMF_NTEE_AUDIT/data/raw_nccs_legacy/BMF-%s-501CX-NONPROFIT-PX.csv", v)
+  f <- sprintf("D:/BMF_NTEE_AUDIT/raw/raw_nccs_legacy/BMF-%s-501CX-NONPROFIT-PX.csv", v)
   cat("\n=====", v, "\n")
   print(dbGetQuery(con, sprintf("
   WITH r AS (SELECT upper(trim(NTEECC)) cc, upper(trim(NTEEFINAL)) fin FROM read_csv('%s', all_varchar=true, strict_mode=false, null_padding=true)

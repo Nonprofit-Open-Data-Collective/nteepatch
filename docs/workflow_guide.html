@@ -7156,7 +7156,7 @@ Note
 </section>
 <section id="sec-plan" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="sec-plan"><span class="header-section-number">12</span> Review waves W1–W3: how they were run</h2>
-<p>The remaining orgs that need judgment were sent to LLM review <strong>by problem, then by EIN</strong>. <code>scripts/29_review_plan.R</code> gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in <a href="../prompts/README.md"><code>prompts/</code></a>.</p>
+<p>The remaining orgs that need judgment were sent to LLM review <strong>by problem, then by EIN</strong>. <code>scripts/29_review_plan.R</code> gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in <a href="../prompts/README.md"><code>inst/prompts/</code></a>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -7260,7 +7260,7 @@ Note
 </section>
 <section id="sec-reproduce" class="level2" data-number="13">
 <h2 data-number="13" class="anchored" data-anchor-id="sec-reproduce"><span class="header-section-number">13</span> Reproducing and versions</h2>
-<p>The full pipeline is in <a href="../PIPELINE.md"><code>PIPELINE.md</code></a>, stage by stage: sources, database, audit, EIN profile, routing, crosswalks, solution, deliverables. Each stage lists its scripts, inputs and outputs. <code>Rscript run_pipeline.R &lt;stage&gt;</code> runs one stage. The raw downloads (168 GB) and the DuckDB database (88 GB) are not in the repository.</p>
+<p>The full pipeline is in <a href="https://github.com/Nonprofit-Open-Data-Collective/nteepatch/blob/main/PIPELINE.md"><code>PIPELINE.md</code></a>, stage by stage: sources, database, audit, EIN profile, routing, crosswalks, solution, deliverables. Each stage lists its scripts, inputs and outputs. <code>Rscript run_pipeline.R &lt;stage&gt;</code> runs one stage. The raw downloads (168 GB) and the DuckDB database (88 GB) are not in the repository.</p>
 <p><strong>Sources.</strong> <code>sources/source_manifest.csv</code> lists every input file with its URL, size, SHA-256 and update policy:</p>
 <ul>
 <li><strong>Frozen:</strong> NCCS legacy extracts, never re-downloaded. A changed hash is an error.</li>
@@ -7274,8 +7274,8 @@ Note
 <li><strong>Build version</strong> (v3-2026-12-17): one run of <code>19_ntee_best.R</code>. It is stored in every row of <code>ntee_best</code>.</li>
 <li><strong>Source manifest hash</strong> (cedd92330863…): a SHA-256 of every input file’s hash.</li>
 </ul>
-<p>The R package <code>nteefix</code> carries all three in its <code>DESCRIPTION</code>; <code>nteefix::nteefix_version()</code> returns them. A new data vintage, or a rule change that alters codes, is a minor version bump.</p>
-<p><strong>LLM steps.</strong> Review is the only step that a rerun can’t reproduce exactly. The reviewed files are committed (<code>output/review_plan/W*/reviewed_*.csv</code>, <code>output/adjudication/</code>, <code>output/mission_review/</code>), so a rebuild reuses them. Only orgs not yet reviewed go to new waves. The briefs are in <code>prompts/</code>.</p>
+<p>The R package <code>nteepatch</code> carries all three in its <code>DESCRIPTION</code>; <code>nteepatch::nteepatch_version()</code> returns them. A new data vintage, or a rule change that alters codes, is a minor version bump.</p>
+<p><strong>LLM steps.</strong> Review is the only step that a rerun can’t reproduce exactly. The reviewed files are committed (<code>output/review_plan/W*/reviewed_*.csv</code>, <code>output/adjudication/</code>, <code>output/mission_review/</code>), so a rebuild reuses them. Only orgs not yet reviewed go to new waves. The briefs are in <code>inst/prompts/</code>.</p>
 </section>
 
 </main>

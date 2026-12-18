@@ -11,7 +11,7 @@ ROOT <- "D:/BMF_NTEE_AUDIT"; OUT <- file.path(ROOT, "output", "mission_review");
 K_UNRESOLVED <- 10; K_CHECK <- 25; MIN_EINS <- 5
 con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"))
 on.exit(dbDisconnect(con, shutdown = TRUE))
-EF <- file.path(ROOT, "data", "efile_v3_1")
+EF <- file.path(ROOT, "raw", "efile_v3_1")
 
 # latest mission / EZ program text per EIN (all tax years)
 dbExecute(con, sprintf("

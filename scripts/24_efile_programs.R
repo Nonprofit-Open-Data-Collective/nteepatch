@@ -3,7 +3,7 @@
 # Keeps the latest tax year with any program text; programs ordered 4a, 4b, 4c with expense.
 # Writes table efile_programs (ein2, prog_year, programs, n_prog, prog_exp_total).
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
-ROOT <- "D:/BMF_NTEE_AUDIT"; EF <- file.path(ROOT, "data", "efile_v3_1")
+ROOT <- "D:/BMF_NTEE_AUDIT"; EF <- file.path(ROOT, "raw", "efile_v3_1")
 con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"))
 on.exit(dbDisconnect(con, shutdown = TRUE))
 part <- function(t, k) sprintf("

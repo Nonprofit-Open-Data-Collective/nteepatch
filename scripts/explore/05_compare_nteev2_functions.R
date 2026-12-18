@@ -3,7 +3,7 @@
 suppressPackageStartupMessages({ library(DBI); library(duckdb); library(dplyr); library(stringr) })
 source("C:/Users/jlecy/Dropbox/00 - URBAN/00-GITHUB/fiscal/R/panel-nteev2.R")
 con <- dbConnect(duckdb())   # in-memory; reads CSVs directly
-D <- "D:/BMF_NTEE_AUDIT/data"
+D <- "D:/BMF_NTEE_AUDIT/raw"
 files <- c(processed_current_2026_07 = file.path(D, "nccs_processed_current/bmf_2026_07_processed.csv"),
            processed_legacy_2022_08  = file.path(D, "nccs_processed_legacy/bmf_legacy_2022_08_processed.csv"),
            processed_legacy_2010_01  = file.path(D, "nccs_processed_legacy/bmf_legacy_2010_01_processed.csv"),

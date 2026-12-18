@@ -30,7 +30,7 @@ extra <- data.frame(
   family = c("ntee_resolved_crosswalk"), vintage = "2026-09", http_status = "200", bytes = NA,
   url = "https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.parquet")
 inv <- rbind(inv, extra)
-inv$file <- file.path(ROOT, "data", inv$family, basename(inv$url))
+inv$file <- file.path(ROOT, "raw", inv$family, basename(inv$url))
 
 make_id <- function(family, vintage, url) {
   base <- tools::file_path_sans_ext(basename(url))

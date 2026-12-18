@@ -9,7 +9,7 @@ con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"))
 on.exit(dbDisconnect(con, shutdown = TRUE))
 
 h <- read.table(file.path(ROOT, "inventory", "sha256_all.txt"), col.names = c("sha256", "rel"), colClasses = "character")
-h$local_file <- file.path(ROOT, "data", sub("^\\*", "", h$rel))
+h$local_file <- file.path(ROOT, "raw", sub("^\\*", "", h$rel))
 dbWriteTable(con, "tmp_hash", h[, c("sha256", "local_file")], temporary = TRUE, overwrite = TRUE)
 for (col in c("sha256 VARCHAR", "duplicate_of VARCHAR")) try(dbExecute(con, paste("ALTER TABLE sources ADD COLUMN", col)), silent = TRUE)
 dbExecute(con, "UPDATE sources SET sha256 = t.sha256 FROM tmp_hash t WHERE sources.local_file = t.local_file")

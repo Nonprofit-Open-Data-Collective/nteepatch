@@ -34,7 +34,7 @@ Three caveats:
 
 ## The final product: best code per EIN
 
-`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v2-2026-12-17.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
+`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v3-2026-12-17.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
 
 | Column | Description |
 |---|---|
@@ -59,7 +59,7 @@ Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`ou
 
 Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot).
 
-**Version 3 (2026-12-17): review waves W1–W3.** Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (`prompts/`). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer's write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with **no** text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: [DELIVERABLES.md](DELIVERABLES.md).
+**Version 3 (2026-12-17): review waves W1–W3.** Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (`inst/prompts/`). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer's write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with **no** text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: [DELIVERABLES.md](DELIVERABLES.md).
 
 Version 2 (2026-12-17) made three changes:
 
@@ -67,7 +67,7 @@ Version 2 (2026-12-17) made three changes:
 - **Reviewed answers:** loaded for the 2,000 pilot orgs, using mission + programs where available.
 - **Padded-only codes:** orgs whose only code is a padded specialty code moved from high to medium.
 
-**How every step was decided, with the evidence, is in the workflow guide: [`docs/workflow_guide.qmd`](docs/workflow_guide.qmd)** (rendered: `docs/workflow_guide.html`).
+**How every step was decided, with the evidence, is in the workflow guide: [`analysis/guide/workflow_guide.qmd`](analysis/guide/workflow_guide.qmd)** (rendered: `analysis/guide/workflow_guide.html`).
 
 Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 matches it 94% on the full code and 99.97% on the major group. A further 488k category-1 orgs that NCCS codes Z99 get a code here from their history.
 
@@ -145,4 +145,4 @@ Where NCCS published a real code (not Z99) in its 2026-07 NTEE-V2, category 1 ma
 | `reference/xwalk/` | Code-level and org-level crosswalks |
 | `output/nteev2_edge_case_rules.md` | NCCS vs fiscal NTEE-V2 rule differences |
 
-Not committed: `data/` (downloads), `bmf_ntee_audit.duckdb` (54 GB), `tmp/`, `logs/`.
+Not committed: `raw/` (downloads), `bmf_ntee_audit.duckdb` (54 GB), `tmp/`, `logs/`.

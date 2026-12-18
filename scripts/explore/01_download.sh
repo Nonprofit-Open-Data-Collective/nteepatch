@@ -1,6 +1,6 @@
 #!/bin/sh
 # Download every BMF source listed in inventory/source_inventory.csv (HTTP 200 only)
-# into data/<family>/. Resumable: skips files whose size already matches.
+# into raw/<family>/. Resumable: skips files whose size already matches.
 ROOT=/d/BMF_NTEE_AUDIT
 INV=$ROOT/inventory/source_inventory.csv
 LOG=$ROOT/logs/download.log
@@ -12,7 +12,7 @@ LOG=$ROOT/logs/download.log
 } | while IFS=, read fam bytes url; do echo "$fam|$bytes|$url"; done | \
 xargs -P 6 -I{} sh -c '
   line="{}"; fam=${line%%|*}; rest=${line#*|}; bytes=${rest%%|*}; url=${rest#*|}
-  dir='"$ROOT"'/data/$fam; mkdir -p "$dir"; f="$dir/$(basename "$url")"
+  dir='"$ROOT"'/raw/$fam; mkdir -p "$dir"; f="$dir/$(basename "$url")"
   if [ -n "$bytes" ] && [ -f "$f" ] && [ "$(stat -c %s "$f")" = "$bytes" ]; then echo "SKIP $f"; exit 0; fi
   if curl -sSL --retry 5 --retry-delay 10 -C - -o "$f" "$url"; then echo "OK $(stat -c %s "$f") $f"; else echo "FAIL $url"; fi
 ' >> "$LOG" 2>&1

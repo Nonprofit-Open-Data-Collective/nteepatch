@@ -20,7 +20,7 @@ MODE <- if (length(commandArgs(TRUE))) commandArgs(TRUE)[1] else "check"
 stopifnot(MODE %in% c("check", "download"))
 suppressPackageStartupMessages(library(digest))
 m <- read.csv(file.path(ROOT, "sources/source_manifest.csv"), colClasses = "character")
-m$local_file <- file.path(ROOT, "data", m$rel)
+m$local_file <- file.path(ROOT, "raw", m$rel)
 today <- Sys.Date()
 
 head_info <- function(url) {
@@ -48,7 +48,7 @@ for (y in seq(ey + 1, as.integer(format(today, "%Y")))) if (y > ey) for (t in ta
   new <- rbind(new, data.frame(family = "efile_v3_1", vintage = as.character(y), policy = "append_only",
     url = sprintf("https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/%s-%d.parquet", t, y)))
 if (!is.null(new)) { new$rel <- file.path(new$family, basename(new$url)); new$bytes <- ""; new$sha256 <- ""
-  new$retrieved <- ""; new$note <- "new vintage"; new$local_file <- file.path(ROOT, "data", new$rel) }
+  new$retrieved <- ""; new$note <- "new vintage"; new$local_file <- file.path(ROOT, "raw", new$rel) }
 
 # ---- which rows to look at ----
 latest_efile <- m$family == "efile_v3_1" & m$vintage == lastv("efile_v3_1")

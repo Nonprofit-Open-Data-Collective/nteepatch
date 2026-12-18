@@ -2,7 +2,7 @@
 
 This file is the map. Each stage lists its scripts in run order, what they read, what they write, and whether the stage can be rerun without human or LLM input. Everything runs from the repository root with `Rscript` (R ≥ 4.3; packages: DBI, duckdb, arrow, data.table, digest, knitr/quarto for the guide). `Rscript run_pipeline.R <stage>` runs one stage; `Rscript run_pipeline.R all` runs the automatic stages A–F and H.
 
-The method behind each decision is in [docs/workflow_guide.qmd](docs/workflow_guide.qmd). The findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). The LLM briefs are in [prompts/](prompts/).
+The method behind each decision is in [analysis/guide/workflow_guide.qmd](analysis/guide/workflow_guide.qmd). The findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). The LLM briefs are in [inst/prompts/](inst/prompts/).
 
 ```
 A sources ─► B database ─► C audit ─► D EIN profile ─► E routing ─► F crosswalks ─► G solution ─► H deliverables
@@ -16,7 +16,7 @@ A sources ─► B database ─► C audit ─► D EIN profile ─► E routing
 |---|---|---|
 | `scripts/00_source_manifest.R` | Lists every source file with URL, size, SHA-256 and update policy | `sources/source_manifest.csv`, `sources/source_manifest.sha256` |
 | `scripts/01_fetch_sources.R check` | HEAD request for each file that can change, plus probes for new vintages | `sources/fetch_log/fetch_<date>_check.csv` |
-| `scripts/01_fetch_sources.R download` | Downloads missing, new and changed files; hashes them; keeps superseded copies | `data/<family>/…`, `sources/fetch_log/fetch_<date>_download.csv` |
+| `scripts/01_fetch_sources.R download` | Downloads missing, new and changed files; hashes them; keeps superseded copies | `raw/<family>/…`, `sources/fetch_log/fetch_<date>_download.csv` |
 | `scripts/00_parse_ntee_reference.R`, `00b_ntee_reference_union.R` | Parses the 2005 NTEE-CC list and unions the code lists | `reference/ntee_cc_2005.csv`, `reference/ntee_code_versions.csv` |
 
 Source families and what a refresh means for each:
@@ -102,7 +102,7 @@ Each row records its method, evidence, confidence and reviewer. `scripts/nteev2_
    - resolved invalid codes (crosswalks, NTEEFINAL, validated padding).
 4. Otherwise, **flagged** with no code.
 
-**How it is run.** The rules are automatic and run for all EINs at once. LLM review is **batched by problem, then by EIN**. Each wave is one problem type with one brief, split into random 400-EIN batches. Each wave is tested on one batch with a spot-check before it is launched (see [prompts/README.md](prompts/README.md)).
+**How it is run.** The rules are automatic and run for all EINs at once. LLM review is **batched by problem, then by EIN**. Each wave is one problem type with one brief, split into random 400-EIN batches. Each wave is tested on one batch with a spot-check before it is launched (see [inst/prompts/README.md](inst/prompts/README.md)).
 
 **What is needed.** The database (stages B–E), the briefs, and a reviewer model. We used Claude Code subagents on Sonnet; any LLM API with the same brief works. Reviewed files are merged by `27_cat2_review_merge.R` (waves) or `21_cat3_merge.R` (category 3, first round). Then `19_ntee_best.R` is rerun.
 
@@ -123,17 +123,31 @@ Validation scripts, rerun when the rules change:
 | `output/ntee_best/ntee_best_compact_<version>.parquet` | The 10 columns most users need. |
 | `output/ntee_best/ntee_best_counts*.csv` | Counts by category and method. |
 | `reference/xwalk/*.csv` | The two crosswalks (F). |
-| `nteefix/` | R package: `nteev2_clean()`, lookups, crosswalks, labeled review sets, rule scores, and a loader for `ntee_best`. |
-| `docs/workflow_guide.html` | Method documentation. |
+| `R/`, `data/`, `man/`, `inst/`, `tests/`, `vignettes/` | The `nteepatch` R package, at the repository root: `ntee_best`, `ntee_lookup()`, `nteev2_clean()`, crosswalks, labeled review sets, rule scores, prompts. `data-raw/build_data.R` builds `data/` (stage H). |
+| `docs/` | The pkgdown site, served by GitHub Pages. |
+| `analysis/guide/workflow_guide.html` | Method documentation. |
 | [DELIVERABLES.md](DELIVERABLES.md) | What was delivered and how well the fixes work. |
 
 ## Versions
 
 - **Data vintage** (`2026-12`): the month of the latest source file. It is set by the sources, not the code.
-- **Build version** (`v2-2026-12-17`): one run of `19_ntee_best.R`. It is stored in every row's `version` column and in the file name.
-- **Package version** (`nteefix` 0.1.0): semantic versioning for the code and its bundled data. A new data vintage is a minor bump (0.2.0). A rule change that alters codes is a minor bump. Bug fixes with no data change are a patch.
+- **Build version** (`v3-2026-12-17`): one run of `19_ntee_best.R`. It is stored in every row's `version` column and in the file name.
+- **Package version** (`nteepatch` 0.1.0): semantic versioning for the code and its bundled data. A new data vintage is a minor bump (0.2.0). A rule change that alters codes is a minor bump. A bug-fix release with no data change bumps the last number (0.1.1).
 
-`DESCRIPTION` carries `DataVintage`, `BuildVersion` and `SourceManifest` fields. `nteefix::nteefix_version()` returns all three, so any result can be traced to its inputs.
+`DESCRIPTION` carries `DataVintage`, `BuildVersion` and `SourceManifest` fields. `nteepatch::nteepatch_version()` returns all three, so any result can be traced to its inputs.
+
+## Building the package and site
+
+The package lives at the repository root, next to `raw/` (168 GB of downloads) and the 88 GB database, which are not in git. `R CMD build`, `devtools::check()` and `devtools::install()` copy the whole folder before they apply `.Rbuildignore`, so **never build, check or install from the working folder**. Export the tracked files and work there:
+
+```sh
+git checkout-index -a --prefix=/tmp/nteepatch/   # tracked and staged files only
+R CMD INSTALL /tmp/nteepatch
+Rscript -e 'rcmdcheck::rcmdcheck("/tmp/nteepatch")'
+Rscript -e 'pkgdown::build_site("/tmp/nteepatch", devel = TRUE)'   # then copy its docs/ back
+```
+
+`roxygen2::roxygenise()` and `pkgload::load_all()` are safe in place. A fresh clone from GitHub has no `raw/` folder or database, so this applies only to the machine that runs the pipeline.
 
 ## Not in the pipeline
 

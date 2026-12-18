@@ -1,6 +1,6 @@
 # 31_score_best_vs_alt.R
 # When a reviewer filled both `best` (a candidate) and `none_fit_alternative`, which is the better answer?
-# An arbiter (prompts/E_arbiter.md, blind, random order) judged 60 W1 rows. Decides the merge rule in 27.
+# An arbiter (inst/prompts/E_arbiter.md, blind, random order) judged 60 W1 rows. Decides the merge rule in 27.
 O <- "D:/BMF_NTEE_AUDIT/output/adjudication/best_vs_alt"
 k <- read.csv(file.path(O, "arbiter_key.csv"), colClasses = "character")
 a <- read.csv(file.path(O, "arbiter_reviewed.csv"), colClasses = "character")

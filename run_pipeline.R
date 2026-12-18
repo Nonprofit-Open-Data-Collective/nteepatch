@@ -1,6 +1,6 @@
 # run_pipeline.R: run one stage of the pipeline, or all automatic stages, in order.
 #   Rscript run_pipeline.R A        # sources: manifest + check for new or changed files
-#   Rscript run_pipeline.R all      # A-F and H (G's LLM review waves are run separately; see prompts/README.md)
+#   Rscript run_pipeline.R all      # A-F and H (G's LLM review waves are run separately; see inst/prompts/README.md)
 # Stages and scripts are documented in PIPELINE.md.
 STAGES <- list(
   A = c("00_source_manifest.R", "01_fetch_sources.R check", "00_parse_ntee_reference.R", "00b_ntee_reference_union.R"),
@@ -11,7 +11,7 @@ STAGES <- list(
   E = c("21_cat3_merge.R", "27_cat2_review_merge.R", "19_ntee_best.R", "28_workflow_guide_tables.R", "29_review_plan.R"),
   V = c("10_confidence_by_fix.R", "17_score_rules_workflow.R", "18_mixed_valid_invalid.R", "23_score_pilot.R",
         "26_score_programs_test.R", "30_score_calibration.R", "31_score_best_vs_alt.R"),
-  H = c("../nteefix/data-raw/build_data.R", "32_deliverables_report.R"))
+  H = c("../data-raw/build_data.R", "32_deliverables_report.R"))
 ORDER <- c("A", "B", "C", "D", "F", "E", "V", "H")
 arg <- if (length(commandArgs(TRUE))) toupper(commandArgs(TRUE)[1]) else stop("give a stage: ", paste(ORDER, collapse = " "), " or all")
 run <- if (arg == "ALL") ORDER else arg

@@ -1,5 +1,5 @@
 # raw downloads and the database are large and rebuildable: scripts/01_fetch_sources.R download + run_pipeline.R B
-data/
+/raw/
 *.duckdb
 *.duckdb.wal
 tmp/
@@ -10,4 +10,7 @@ output/reviewer_bundle/reviewer_bundle_*.csv
 output/ntee_best/ntee_best_v*-*.parquet
 output/review_plan/manifest.csv
 output/review_plan/W*/progs_batch_*.csv
-docs/*_files/
+analysis/guide/*_files/
+analysis/guide/workflow_guide_files/
+.Rproj.user/
+.Rhistory

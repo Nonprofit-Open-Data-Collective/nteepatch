@@ -27,12 +27,12 @@ inv <- read.csv(file.path(ROOT, "inventory/source_inventory.csv"), colClasses = 
 inv <- unique(inv[inv$http_status == "200", c("family", "vintage", "url")])
 extra <- data.frame(family = "ntee_resolved_crosswalk", vintage = "",
   url = "https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.parquet")
-ef <- list.files(file.path(ROOT, "data/efile_v3_1"), pattern = "parquet$")
+ef <- list.files(file.path(ROOT, "raw/efile_v3_1"), pattern = "parquet$")
 efd <- data.frame(family = "efile_v3_1", vintage = sub(".*-([0-9]{4})\\.parquet$", "\\1", ef),
   url = paste0("https://nccs-efile.s3.us-east-1.amazonaws.com/public/efile_v3_1/", ef))
 m <- rbind(inv, extra, efd)
 m$rel <- file.path(m$family, basename(m$url))
-m$local_file <- file.path(ROOT, "data", m$rel)
+m$local_file <- file.path(ROOT, "raw", m$rel)
 
 h <- read.table(file.path(ROOT, "inventory/sha256_all.txt"), col.names = c("sha256", "rel"), colClasses = "character")
 h$rel <- sub("^\\*", "", h$rel)
