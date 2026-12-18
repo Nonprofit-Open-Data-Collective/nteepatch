@@ -51,9 +51,14 @@ for (wd in Sys.glob(file.path(ROOT, "output/review_plan/W*"))) {
   fx2 <- sprintf("%02d", suppressWarnings(as.integer(w$subsection))) == "08" & w$ans == "Y42"
   w$ans[fx2] <- "Y41"
   cat(basename(wd), ": answers", nrow(w), "| credit union fixes", sum(fx1), "| 501(c)(8) Y42->Y41", sum(fx2), "\n")
-  w <- w[!w$ein2 %in% out$ein2, ]
+  # a later wave (W5 Schedule O, W6 name only; scripts/33) replaces an earlier answer only where that was empty
+  lk0 <- read.csv(file.path(ROOT, "reference/lookups/ntee_code.csv"), colClasses = "character")$ntee_code
+  empty_before <- out$ein2[out$code == "" | out$confidence == "none" | !(out$code %in% lk0 | grepl("^[A-Z]00$", out$code))]
+  w <- w[!w$ein2 %in% out$ein2 | (w$ein2 %in% empty_before & w$ans != "" & w$confidence != "none"), ]
+  out <- out[!out$ein2 %in% w$ein2, ]
+  what <- switch(basename(wd), W5 = "mission + programs + Schedule O review", W6 = "name review", "mission + programs review")
   out <- rbind(out, data.frame(ein2 = w$ein2, code = w$ans, org_type = w$best_type, confidence = w$confidence,
-    source = paste0("mission + programs review, wave ", basename(wd)), notes = w$notes,
+    source = paste0(what, ", wave ", basename(wd)), notes = w$notes,
     reviewer = sprintf("claude-subagent %s 2026-12-17", basename(wd))))
 }
 out$org_type[!out$org_type %in% c("RG","MS","MM","PA","AA","NS","MT","RP")] <- "RG"

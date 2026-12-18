@@ -1,6 +1,6 @@
 Package: nteepatch
 Title: A Patch for Missing, Invalid and Conflicting NTEE Codes in the IRS Business Master File
-Version: 0.1.0
+Version: 0.2.0
 Authors@R:
     person(given = "Jesse",
            family = "Lecy",
@@ -31,6 +31,6 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 DataVintage: 2026-12
-BuildVersion: v3-2026-12-17
+BuildVersion: v4-2026-12-17
 SourceManifest: cedd923308638f0b70af36a6dd259168b69fd8fb251f00faf5994f1ecba40cec
 Config/Needs/website: Nonprofit-Open-Data-Collective/pkgstyle

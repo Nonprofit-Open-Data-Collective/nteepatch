@@ -88,7 +88,7 @@ Automatic.
 |----|----|----|
 | `19_ntee_best.R` | Applies the decision rules (G) and assigns each EIN a category 1–4 | `ntee_best` |
 | `28_workflow_guide_tables.R` | Routes each EIN to one of five scenarios: consistent and valid; invalid with a reliable fix; invalid with an unreliable fix; inconsistent; none | `output/workflow_guide/*.csv` |
-| `29_review_plan.R` | Assigns every EIN still needing judgment to a review wave (W1–W4) | `output/review_plan/manifest.csv`, `plan_summary.csv` |
+| `29_review_plan.R` | Assigns every EIN still needing judgment to a review wave (W1–W4; W4 = no usable text) | `output/review_plan/manifest.csv`, `plan_summary.csv` |
 
 Automatic.
 
@@ -111,8 +111,11 @@ can be converted with the same fixes.
 that applies wins:
 
 1.  **Mission + programs review**
-    (`output/adjudication/reviewed_cat2.csv`, waves W1–W3), where one
-    exists.
+    (`output/adjudication/reviewed_cat2.csv`, waves W1–W3), or for orgs
+    those waves could not code, the **Schedule O review** (W5) or the
+    **name review** (W6), where one exists. `33_leftover_waves.R` builds
+    the W5 and W6 inputs; `34_name_test.R` is the test that justified
+    W6.
 2.  **Earlier mission review** at high or medium confidence
     (`output/mission_review/reviewed_*.csv`).
 3.  **History rules**:
@@ -160,9 +163,9 @@ Sonnet. - `14_test_nteev2_clean.R`: converter unit tests.
 
 - **Data vintage** (`2026-12`): the month of the latest source file. It
   is set by the sources, not the code.
-- **Build version** (`v3-2026-12-17`): one run of `19_ntee_best.R`. It
+- **Build version** (`v4-2026-12-17`): one run of `19_ntee_best.R`. It
   is stored in every row’s `version` column and in the file name.
-- **Package version** (`nteepatch` 0.1.0): semantic versioning for the
+- **Package version** (`nteepatch` 0.2.0): semantic versioning for the
   code and its bundled data. A new data vintage is a minor bump (0.2.0).
   A rule change that alters codes is a minor bump. A bug-fix release
   with no data change bumps the last number (0.1.1).

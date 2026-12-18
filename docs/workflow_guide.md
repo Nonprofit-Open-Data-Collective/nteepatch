@@ -3,7 +3,7 @@
 # Best-guess NTEE codes for every EIN: workflow guide
 
 Inputs, decision rules, evidence and results for `ntee_best`
-(v3-2026-12-17)
+(v4-2026-12-17)
 
 Published
 
@@ -43,9 +43,9 @@ human review before production use.
 
 | Category                           |      EINs |     % |
 |:-----------------------------------|----------:|------:|
-| 1 automatic, high confidence       | 3,359,047 | 89.58 |
-| 2 automatic temporary, flagged     |   283,400 |  7.56 |
-| 3 queue: mission, no usable code   |       253 |  0.01 |
+| 1 automatic, high confidence       | 3,359,121 | 89.59 |
+| 2 automatic temporary, flagged     |   283,327 |  7.56 |
+| 3 queue: mission, no usable code   |       252 |  0.01 |
 | 4 flag: no usable code, no mission |   106,914 |  2.85 |
 
 - **Category 1** codes are used as is.
@@ -188,17 +188,17 @@ review), and scenario 3 otherwise.
 |:------------------------|----------:|:-------|
 | 1 consistent, valid     | 2,868,035 | 76.49% |
 | 2 invalid, reliable fix |   114,033 | 3.04%  |
-| 3 invalid, weaker fix   |     4,785 | 0.13%  |
+| 3 invalid, weaker fix   |     4,783 | 0.13%  |
 | 4 inconsistent          |   646,816 | 17.25% |
-| 5 none                  |   115,945 | 3.09%  |
+| 5 none                  |   115,947 | 3.09%  |
 
 | Scenario                | Category 1 | Category 2 | Category 3 | Category 4 |
 |:------------------------|-----------:|-----------:|-----------:|-----------:|
 | 1 consistent, valid     |  2,868,035 |          0 |          0 |          0 |
 | 2 invalid, reliable fix |    113,851 |        182 |          0 |          0 |
-| 3 invalid, weaker fix   |         27 |      4,758 |          0 |          0 |
-| 4 inconsistent          |    373,570 |    273,246 |          0 |          0 |
-| 5 none                  |      3,564 |      5,214 |        253 |    106,914 |
+| 3 invalid, weaker fix   |         27 |      4,756 |          0 |          0 |
+| 4 inconsistent          |    373,644 |    273,172 |          0 |          0 |
+| 5 none                  |      3,564 |      5,217 |        252 |    106,914 |
 
 Scenario describes the state of an org’s code history; category
 describes what happens next. The cross-tab above shows how they relate.
@@ -342,7 +342,7 @@ substitution for all orgs carrying it:
 ## 7 Scenario 3: invalid codes, weaker fix
 
 **Definition.** The org’s code rests on a fix that a spot-check found
-less reliable: 4,785 EINs. Examples are a padded specialty code with
+less reliable: 4,783 EINs. Examples are a padded specialty code with
 nothing to confirm it, or an invalid-only org fixed by a medium
 crosswalk, group siblings, history or mission review.
 
@@ -380,7 +380,7 @@ against their missions (`output/28_confidence_by_fix.csv`):
   org whose padded field misses the specific field it supports.
 - **Rule.** Use the padded field, with type from the common code, at
   **medium** confidence. This moves the org to category 2. Before v2
-  these 3,640 orgs were wrongly counted as high confidence.
+  these 3,601 orgs were wrongly counted as high confidence.
 
 ### 7.2 Medium-confidence crosswalk codes
 
@@ -404,13 +404,15 @@ Each is kept at the confidence its spot-check supported.
 
 | Path                                   | Confidence | Category |  EINs |
 |:---------------------------------------|:-----------|:---------|------:|
-| specialty code padded, no confirmation | medium     | 2        | 3,640 |
+| specialty code padded, no confirmation | medium     | 2        | 3,601 |
 | mission + programs review              | low        | 2        |   586 |
-| code-level crosswalk                   | medium     | 2        |   253 |
+| code-level crosswalk                   | medium     | 2        |   251 |
 | mission + programs review              | medium     | 2        |   225 |
 | mission + programs review              | high       | 1        |    27 |
+| coded from name                        | medium     | 2        |    26 |
 | mission review of ambiguous code       | medium     | 2        |    25 |
 | group siblings                         | medium     | 2        |    15 |
+| coded from name                        | low        | 2        |    13 |
 | group siblings                         | low        | 2        |     8 |
 | history: legacy code                   | medium     | 2        |     3 |
 | mission review                         | low        | 2        |     3 |
@@ -529,38 +531,43 @@ programs added; see [Section 10](#sec-experiment).
 The subsection rule also applies within a major group: it picks Y41 over
 Y42 for a 501(c)(8).
 
-**Result.** The subsection rule picks the code for 81,230 conflicted
+**Result.** The subsection rule picks the code for 81,221 conflicted
 orgs; reviewed answers take precedence for the rest of the orgs it
 matched. It changed the hybrid pick for 33,712 cross-major and 17,230
 same-major conflicts.
 
-| Path                               | Confidence | Category |    EINs |
-|:-----------------------------------|:-----------|:---------|--------:|
-| hybrid rule                        | high       | 1        | 266,387 |
-| hybrid rule                        | medium     | 2        | 119,104 |
-| subsection rule                    | high       | 1        |  77,995 |
-| hybrid rule                        | low        | 2        |  73,113 |
-| mission + programs review, wave W2 | medium     | 2        |  35,728 |
-| mission + programs review, wave W1 | medium     | 2        |  28,469 |
-| mission + programs review, wave W2 | high       | 1        |  16,790 |
-| mission + programs review, wave W1 | high       | 1        |  11,604 |
-| mission + programs review, wave W1 | low        | 2        |   6,288 |
-| mission + programs review, wave W2 | low        | 2        |   5,739 |
-| subsection rule                    | medium     | 2        |   3,235 |
-| mission review                     | medium     | 2        |     701 |
-| mission review                     | high       | 1        |     512 |
-| mission + programs review          | medium     | 2        |     448 |
-| mission + programs review          | high       | 1        |     252 |
-| mission review                     | low        | 2        |     175 |
-| mission + programs review, wave W3 | medium     | 2        |     165 |
-| mission + programs review          | low        | 2        |      76 |
-| mission + programs review, wave W3 | high       | 1        |      30 |
-| arbiter code                       | medium     | 2        |       3 |
-| mission + programs review, wave W3 | low        | 2        |       2 |
+| Path                                            | Confidence | Category |    EINs |
+|:------------------------------------------------|:-----------|:---------|--------:|
+| hybrid rule                                     | high       | 1        | 266,386 |
+| hybrid rule                                     | medium     | 2        | 118,724 |
+| subsection rule                                 | high       | 1        |  77,997 |
+| hybrid rule                                     | low        | 2        |  72,719 |
+| mission + programs review, wave W2              | medium     | 2        |  35,732 |
+| mission + programs review, wave W1              | medium     | 2        |  28,470 |
+| mission + programs review, wave W2              | high       | 1        |  16,791 |
+| mission + programs review, wave W1              | high       | 1        |  11,606 |
+| mission + programs review, wave W1              | low        | 2        |   6,296 |
+| mission + programs review, wave W2              | low        | 2        |   5,742 |
+| subsection rule                                 | medium     | 2        |   3,224 |
+| mission review                                  | medium     | 2        |     701 |
+| mission review                                  | high       | 1        |     512 |
+| mission + programs review                       | medium     | 2        |     448 |
+| coded from name                                 | low        | 2        |     330 |
+| mission + programs review                       | high       | 1        |     252 |
+| mission + programs + Schedule O review, wave W5 | medium     | 2        |     216 |
+| mission review                                  | low        | 2        |     175 |
+| mission + programs review, wave W3              | medium     | 2        |     165 |
+| coded from name                                 | medium     | 2        |      87 |
+| mission + programs review                       | low        | 2        |      76 |
+| mission + programs + Schedule O review, wave W5 | high       | 1        |      70 |
+| mission + programs + Schedule O review, wave W5 | low        | 2        |      62 |
+| mission + programs review, wave W3              | high       | 1        |      30 |
+| arbiter code                                    | medium     | 2        |       3 |
+| mission + programs review, wave W3              | low        | 2        |       2 |
 
 ## 9 Scenario 5: no usable code
 
-**Definition.** The org has no usable code in its history: 115,945 EINs.
+**Definition.** The org has no usable code in its history: 115,947 EINs.
 
 - **Never coded:** 68,675. These are almost all orgs that first appeared
   after 2017.
@@ -584,11 +591,12 @@ lookup and recorded a confidence.
 | no usable code                      | none       | 4        | 38,239 |
 | coded from mission                  | high       | 1        |  3,170 |
 | coded from mission                  | medium     | 2        |  2,086 |
-| coded from mission + programs       | medium     | 2        |  1,892 |
+| coded from mission + programs       | medium     | 2        |  1,893 |
 | coded from mission                  | low        | 2        |    888 |
 | coded from mission + programs       | high       | 1        |    394 |
-| coded from mission + programs       | low        | 2        |    348 |
-| mission reviewed: too vague to code | none       | 3        |    253 |
+| coded from mission + programs       | low        | 2        |    349 |
+| mission reviewed: too vague to code | none       | 3        |    252 |
+| coded from name                     | low        | 2        |      1 |
 
 - **Category 4:** the 106,914 orgs with neither a code nor a mission
   have no evidence at all. They stay flagged until a filing arrives.
@@ -797,24 +805,43 @@ modifier, the converter matches NCCS’s published NTEE-V2 on **100.0%**
 of 3,065,169 rows (legacy 2022-08 and IRS 2026-07 files). Every
 difference is one of the cases in the table above, by design.
 
-## 12 Review waves W1–W3: how they were run
+## 12 Review waves W1–W6: how they were run
 
 The remaining orgs that need judgment were sent to LLM review **by
 problem, then by EIN**. `scripts/29_review_plan.R` gives every flagged
 org a wave, by the problem it has. Each wave is then split into batches
 of 400 EINs, in hash order, so every batch is a random draw from its
 wave. The briefs and run instructions are in
-[`inst/prompts/`](https://nonprofit-open-data-collective.github.io/prompts/README.md).
+[`inst/prompts/`](https://github.com/Nonprofit-Open-Data-Collective/nteepatch/blob/main/inst/prompts/README.md).
 
 | Wave | Contents | EINs still to review | With programs |
 |:---|:---|---:|---:|
-| W1 | Cross-major conflicts, hybrid rule at low confidence, with text (brief C) | 808 | 108 |
-| W2 | Cross-major conflicts, hybrid rule at medium confidence, with text (brief C) | 881 | 152 |
-| W3 | Everything else flagged that has text: mission-only codes, the 290 uncoded, same-major conflicts, weaker invalid-code fixes (brief D) | 73 | 29 |
-| W4 | No mission or program text: no review possible | 307,786 | 15 |
+| W4 | No usable text: no mission or programs, or text that W1-W3, W5 and W6 all found uninformative | 308,721 | 153 |
 
-The table counts only EINs **not yet reviewed**, so after a full run
-W1–W3 are near zero.
+The table counts only EINs **not yet reviewed**. After W1–W6, only W4 is
+left.
+
+**The leftovers: W5 and W6.** W1–W3 rated 1,762 orgs `none` because
+their text said “N/A”, “none” or “see Schedule O”. Rerunning the same
+brief would not help, so two passes used other evidence
+(`scripts/33_leftover_waves.R`):
+
+- **W5, Schedule O (402 orgs, brief G).** Schedule O holds the
+  statements a filer refers to with “see Schedule O”. It was read from
+  the NCCS e-file bucket for these EINs only
+  (`output/review_plan/schedule_o_leftovers.csv`). 357 were coded; a
+  spot-check found 30 of 30 acceptable.
+- **W6, name only (1,360 orgs, brief H).** Many names state the
+  activity: a church, a fire department, a booster club. Before running
+  it, brief H was tested on 120 labeled pilot orgs with their text
+  removed (`scripts/34_name_test.R`). The reviewer declined 26; on the
+  other 94, its code was acceptable 74% of the time, against 50% for the
+  hybrid rule on the same orgs (83% vs 49% at medium confidence). W6
+  coded 465 orgs at medium or low confidence, never high; a spot-check
+  found 29 of 30 acceptable.
+
+The 936 orgs neither pass could code keep their rule-based code and join
+W4.
 
 **Procedure for each wave:**
 
@@ -841,11 +868,13 @@ W1–W3 are near zero.
 5.  **Rebuild** `ntee_best`. Reviewed answers outrank both the rules and
     the earlier mission-only reviews.
 
-| Wave | Rows re-judged | Acceptable | Rate  |
-|:-----|---------------:|-----------:|:------|
-| W1   |            236 |        225 | 95.3% |
-| W2   |            324 |        314 | 96.9% |
-| W3   |             48 |         47 | 97.9% |
+| Wave | Rows re-judged | Acceptable | Rate   |
+|:-----|---------------:|-----------:|:-------|
+| W1   |            236 |        225 | 95.3%  |
+| W2   |            324 |        314 | 96.9%  |
+| W3   |             48 |         47 | 97.9%  |
+| W5   |             30 |         30 | 100.0% |
+| W6   |             30 |         29 | 96.7%  |
 
 Spot-check problems are listed in
 `output/review_plan/spot_check_problems.csv`. The recurring ones:
@@ -882,7 +911,7 @@ in `sources/fetch_log/`.
 **Versions.** Three labels tie a result to its inputs:
 
 - **Data vintage** (2026-12): the month of the latest source file.
-- **Build version** (v3-2026-12-17): one run of `19_ntee_best.R`. It is
+- **Build version** (v4-2026-12-17): one run of `19_ntee_best.R`. It is
   stored in every row of `ntee_best`.
 - **Source manifest hash** (cedd92330863…): a SHA-256 of every input
   file’s hash.

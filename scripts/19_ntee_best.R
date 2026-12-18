@@ -15,7 +15,7 @@
 # Writes table ntee_best and output/ntee_best/ (parquet + summary CSVs).
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
 ROOT <- "D:/BMF_NTEE_AUDIT"; OUT <- file.path(ROOT, "output/ntee_best"); dir.create(OUT, showWarnings = FALSE)
-VERSION <- "v3-2026-12-17"
+VERSION <- "v4-2026-12-17"
 con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"))
 on.exit(dbDisconnect(con, shutdown = TRUE))
 dbExecute(con, sprintf("SET temp_directory='%s'", file.path(ROOT, "tmp"))); dbExecute(con, "SET memory_limit='24GB'")

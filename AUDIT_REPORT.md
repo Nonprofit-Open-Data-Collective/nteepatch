@@ -34,7 +34,7 @@ Three caveats:
 
 ## The final product: best code per EIN
 
-`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v3-2026-12-17.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
+`scripts/19_ntee_best.R` builds table `ntee_best`: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file `output/ntee_best/ntee_best_compact_v4-2026-12-17.parquet` (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.
 
 | Column | Description |
 |---|---|
@@ -50,14 +50,16 @@ Three caveats:
 
 | Category | EINs | % |
 |---|---|---|
-| 1 Automatic, high confidence | 3,359,047 | 89.6 |
-| 2 Automatic temporary fix, flagged for review (medium and low) | 283,400 | 7.6 |
-| 3 Queue: mission available, no usable code | 253 | <0.1 |
+| 1 Automatic, high confidence | 3,359,121 | 89.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 283,327 | 7.6 |
+| 3 Queue: mission available, no usable code | 252 | <0.1 |
 | 4 Flag: no usable code, no mission | 106,914 | 2.9 |
 
 Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`output/mission_review/reviewed_cat3.csv`; scripts `20`–`21`): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code ("see Schedule O", "N/A") remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.
 
 Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot).
+
+**Version 4 (2026-12-17): the leftovers.** 1,762 orgs went through W1–W3 without a code because their text said "N/A", "none" or "see Schedule O". Two more passes finished them. **W5** re-reviewed the 402 whose Schedule O statements describe their mission or programs: 357 coded (spot-check 30 of 30). **W6** coded the other 1,360 from the name and subsection alone, capped at medium confidence, after a test on 120 labeled pilot orgs found name-only codes acceptable 74% of the time against 50% for the hybrid rule on the same orgs: 465 coded (spot-check 29 of 30). The 936 that neither pass could code keep their rule-based code and join W4, the orgs with no usable text.
 
 **Version 3 (2026-12-17): review waves W1–W3.** Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (`inst/prompts/`). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer's write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with **no** text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: [DELIVERABLES.md](DELIVERABLES.md).
 

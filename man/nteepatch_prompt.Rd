@@ -9,7 +9,7 @@ nteepatch_prompt(name = NULL)
 \arguments{
 \item{name}{One of \code{"README"}, \code{"A_uncoded_mission_only"}, \code{"B_conflict_mission_only"},
 \code{"C_conflict_mission_programs"}, \code{"D_uncoded_mission_programs"}, \code{"E_arbiter"},
-\code{"F_spot_check"}. With no argument, lists them.}
+\code{"F_spot_check"}, \code{"G_schedule_o"}, \code{"H_name_only"}. With no argument, lists them.}
 }
 \value{
 A file path, or the available names.

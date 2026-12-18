@@ -52,24 +52,26 @@ confidence.
 
 ``` r
 ntee_patch_rules[, c("rule", "confidence", "n_checked", "pct_acceptable")]
-#>                                                rule           confidence
-#> 1                            single code in history                 high
-#> 2                    4th-character modifier dropped                 high
-#> 3          invalid code dropped; valid history used                 high
-#> 4        specialty code decoded with NTEEFINAL (E1)                 high
-#> 5               NTEEFINAL from another vintage (E2)                 high
-#> 6  specialty code padded; confirmed by a valid code                 high
-#> 7       specialty code padded; no confirmation (E5)               medium
-#> 8      code-level crosswalk: typo or chapter family                 high
-#> 9       code-level crosswalk: undocumented IRS code               medium
-#> 10                                      stub padded                 high
-#> 11                     undefined common code -> x00                  low
-#> 12                                   group siblings                  low
-#> 13                 hybrid rule: same-major conflict                 high
-#> 14                hybrid rule: cross-major conflict         medium / low
-#> 15                                  subsection rule    high (07: medium)
-#> 16                    mission review (mission only) as rated by reviewer
-#> 17                        mission + programs review as rated by reviewer
+#>                                                rule                confidence
+#> 1                            single code in history                      high
+#> 2                    4th-character modifier dropped                      high
+#> 3          invalid code dropped; valid history used                      high
+#> 4        specialty code decoded with NTEEFINAL (E1)                      high
+#> 5               NTEEFINAL from another vintage (E2)                      high
+#> 6  specialty code padded; confirmed by a valid code                      high
+#> 7       specialty code padded; no confirmation (E5)                    medium
+#> 8      code-level crosswalk: typo or chapter family                      high
+#> 9       code-level crosswalk: undocumented IRS code                    medium
+#> 10                                      stub padded                      high
+#> 11                     undefined common code -> x00                       low
+#> 12                                   group siblings                       low
+#> 13                 hybrid rule: same-major conflict                      high
+#> 14                hybrid rule: cross-major conflict              medium / low
+#> 15                                  subsection rule         high (07: medium)
+#> 16                    mission review (mission only)      as rated by reviewer
+#> 17                        mission + programs review      as rated by reviewer
+#> 18                      Schedule O review (wave W5)      as rated by reviewer
+#> 19                            name review (wave W6) medium / low (never high)
 #>    n_checked pct_acceptable
 #> 1         NA             NA
 #> 2      84028           97.4
@@ -88,6 +90,8 @@ ntee_patch_rules[, c("rule", "confidence", "n_checked", "pct_acceptable")]
 #> 15       308           94.0
 #> 16       800             NA
 #> 17       608           96.4
+#> 18        30          100.0
+#> 19       120           74.0
 ```
 
 `ntee_best_counts` shows how many EINs each category and confidence
@@ -96,10 +100,10 @@ level covers.
 ``` r
 aggregate(n_eins ~ category + confidence, data = ntee_best_counts, FUN = sum)
 #>                             category confidence  n_eins
-#> 1       1 automatic, high confidence       high 3359047
-#> 2     2 automatic temporary, flagged        low   87244
-#> 3     2 automatic temporary, flagged     medium  196156
-#> 4   3 queue: mission, no usable code       none     253
+#> 1       1 automatic, high confidence       high 3359121
+#> 2     2 automatic temporary, flagged        low   87268
+#> 3     2 automatic temporary, flagged     medium  196059
+#> 4   3 queue: mission, no usable code       none     252
 #> 5 4 flag: no usable code, no mission       none  106914
 ```
 
@@ -177,16 +181,16 @@ human coders. Treat them as a strong reference rather than certainty.
 ``` r
 nteepatch_version()
 #> $package
-#> [1] "0.1.0"
+#> [1] "0.2.0"
 #> 
 #> $data_vintage
 #> [1] "2026-12"
 #> 
 #> $build_version
-#> [1] "v3-2026-12-17"
+#> [1] "v4-2026-12-17"
 #> 
 #> $build_version_data
-#> [1] "v3-2026-12-17"
+#> [1] "v4-2026-12-17"
 #> 
 #> $source_manifest
 #> [1] "cedd923308638f0b70af36a6dd259168b69fd8fb251f00faf5994f1ecba40cec"

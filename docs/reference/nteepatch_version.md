@@ -21,16 +21,16 @@ A named list.
 ``` r
 nteepatch_version()
 #> $package
-#> [1] "0.1.0"
+#> [1] "0.2.0"
 #> 
 #> $data_vintage
 #> [1] "2026-12"
 #> 
 #> $build_version
-#> [1] "v3-2026-12-17"
+#> [1] "v4-2026-12-17"
 #> 
 #> $build_version_data
-#> [1] "v3-2026-12-17"
+#> [1] "v4-2026-12-17"
 #> 
 #> $source_manifest
 #> [1] "cedd923308638f0b70af36a6dd259168b69fd8fb251f00faf5994f1ecba40cec"

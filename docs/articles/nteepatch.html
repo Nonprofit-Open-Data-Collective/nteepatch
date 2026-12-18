@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nteepatch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -129,24 +129,26 @@ it. <code>ntee_patch_rules</code> lists every rule with the evidence
 behind its confidence.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ntee_patch_rules</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rule"</span>, <span class="st">"confidence"</span>, <span class="st">"n_checked"</span>, <span class="st">"pct_acceptable"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;                                                rule           confidence</span></span>
-<span><span class="co">#&gt; 1                            single code in history                 high</span></span>
-<span><span class="co">#&gt; 2                    4th-character modifier dropped                 high</span></span>
-<span><span class="co">#&gt; 3          invalid code dropped; valid history used                 high</span></span>
-<span><span class="co">#&gt; 4        specialty code decoded with NTEEFINAL (E1)                 high</span></span>
-<span><span class="co">#&gt; 5               NTEEFINAL from another vintage (E2)                 high</span></span>
-<span><span class="co">#&gt; 6  specialty code padded; confirmed by a valid code                 high</span></span>
-<span><span class="co">#&gt; 7       specialty code padded; no confirmation (E5)               medium</span></span>
-<span><span class="co">#&gt; 8      code-level crosswalk: typo or chapter family                 high</span></span>
-<span><span class="co">#&gt; 9       code-level crosswalk: undocumented IRS code               medium</span></span>
-<span><span class="co">#&gt; 10                                      stub padded                 high</span></span>
-<span><span class="co">#&gt; 11                     undefined common code -&gt; x00                  low</span></span>
-<span><span class="co">#&gt; 12                                   group siblings                  low</span></span>
-<span><span class="co">#&gt; 13                 hybrid rule: same-major conflict                 high</span></span>
-<span><span class="co">#&gt; 14                hybrid rule: cross-major conflict         medium / low</span></span>
-<span><span class="co">#&gt; 15                                  subsection rule    high (07: medium)</span></span>
-<span><span class="co">#&gt; 16                    mission review (mission only) as rated by reviewer</span></span>
-<span><span class="co">#&gt; 17                        mission + programs review as rated by reviewer</span></span>
+<span><span class="co">#&gt;                                                rule                confidence</span></span>
+<span><span class="co">#&gt; 1                            single code in history                      high</span></span>
+<span><span class="co">#&gt; 2                    4th-character modifier dropped                      high</span></span>
+<span><span class="co">#&gt; 3          invalid code dropped; valid history used                      high</span></span>
+<span><span class="co">#&gt; 4        specialty code decoded with NTEEFINAL (E1)                      high</span></span>
+<span><span class="co">#&gt; 5               NTEEFINAL from another vintage (E2)                      high</span></span>
+<span><span class="co">#&gt; 6  specialty code padded; confirmed by a valid code                      high</span></span>
+<span><span class="co">#&gt; 7       specialty code padded; no confirmation (E5)                    medium</span></span>
+<span><span class="co">#&gt; 8      code-level crosswalk: typo or chapter family                      high</span></span>
+<span><span class="co">#&gt; 9       code-level crosswalk: undocumented IRS code                    medium</span></span>
+<span><span class="co">#&gt; 10                                      stub padded                      high</span></span>
+<span><span class="co">#&gt; 11                     undefined common code -&gt; x00                       low</span></span>
+<span><span class="co">#&gt; 12                                   group siblings                       low</span></span>
+<span><span class="co">#&gt; 13                 hybrid rule: same-major conflict                      high</span></span>
+<span><span class="co">#&gt; 14                hybrid rule: cross-major conflict              medium / low</span></span>
+<span><span class="co">#&gt; 15                                  subsection rule         high (07: medium)</span></span>
+<span><span class="co">#&gt; 16                    mission review (mission only)      as rated by reviewer</span></span>
+<span><span class="co">#&gt; 17                        mission + programs review      as rated by reviewer</span></span>
+<span><span class="co">#&gt; 18                      Schedule O review (wave W5)      as rated by reviewer</span></span>
+<span><span class="co">#&gt; 19                            name review (wave W6) medium / low (never high)</span></span>
 <span><span class="co">#&gt;    n_checked pct_acceptable</span></span>
 <span><span class="co">#&gt; 1         NA             NA</span></span>
 <span><span class="co">#&gt; 2      84028           97.4</span></span>
@@ -164,16 +166,18 @@ behind its confidence.</p>
 <span><span class="co">#&gt; 14      1935           59.8</span></span>
 <span><span class="co">#&gt; 15       308           94.0</span></span>
 <span><span class="co">#&gt; 16       800             NA</span></span>
-<span><span class="co">#&gt; 17       608           96.4</span></span></code></pre></div>
+<span><span class="co">#&gt; 17       608           96.4</span></span>
+<span><span class="co">#&gt; 18        30          100.0</span></span>
+<span><span class="co">#&gt; 19       120           74.0</span></span></code></pre></div>
 <p><code>ntee_best_counts</code> shows how many EINs each category and
 confidence level covers.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">n_eins</span> <span class="op">~</span> <span class="va">category</span> <span class="op">+</span> <span class="va">confidence</span>, data <span class="op">=</span> <span class="va">ntee_best_counts</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                             category confidence  n_eins</span></span>
-<span><span class="co">#&gt; 1       1 automatic, high confidence       high 3359047</span></span>
-<span><span class="co">#&gt; 2     2 automatic temporary, flagged        low   87244</span></span>
-<span><span class="co">#&gt; 3     2 automatic temporary, flagged     medium  196156</span></span>
-<span><span class="co">#&gt; 4   3 queue: mission, no usable code       none     253</span></span>
+<span><span class="co">#&gt; 1       1 automatic, high confidence       high 3359121</span></span>
+<span><span class="co">#&gt; 2     2 automatic temporary, flagged        low   87268</span></span>
+<span><span class="co">#&gt; 3     2 automatic temporary, flagged     medium  196059</span></span>
+<span><span class="co">#&gt; 4   3 queue: mission, no usable code       none     252</span></span>
 <span><span class="co">#&gt; 5 4 flag: no usable code, no mission       none  106914</span></span></code></pre></div>
 <p>Category 1 is mostly organizations whose codes agree across sources.
 Those codes were not reviewed against mission text, so “high” means
@@ -245,16 +249,16 @@ certainty.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/nteepatch_version.html">nteepatch_version</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $package</span></span>
-<span><span class="co">#&gt; [1] "0.1.0"</span></span>
+<span><span class="co">#&gt; [1] "0.2.0"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $data_vintage</span></span>
 <span><span class="co">#&gt; [1] "2026-12"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $build_version</span></span>
-<span><span class="co">#&gt; [1] "v3-2026-12-17"</span></span>
+<span><span class="co">#&gt; [1] "v4-2026-12-17"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $build_version_data</span></span>
-<span><span class="co">#&gt; [1] "v3-2026-12-17"</span></span>
+<span><span class="co">#&gt; [1] "v4-2026-12-17"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $source_manifest</span></span>
 <span><span class="co">#&gt; [1] "cedd923308638f0b70af36a6dd259168b69fd8fb251f00faf5994f1ecba40cec"</span></span></code></pre></div>

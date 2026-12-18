@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">nteepatch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,7 +109,7 @@
 </div>
 <div class="section level2">
 <h2 id="the-final-product-best-code-per-ein">The final product: best code per EIN<a class="anchor" aria-label="anchor" href="#the-final-product-best-code-per-ein"></a></h2>
-<p><code>scripts/19_ntee_best.R</code> builds table <code>ntee_best</code>: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file <code>output/ntee_best/ntee_best_compact_v3-2026-12-17.parquet</code> (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.</p>
+<p><code>scripts/19_ntee_best.R</code> builds table <code>ntee_best</code>: one row for each of the 3,749,614 EINs in the BMF panel. The repo has the compact file <code>output/ntee_best/ntee_best_compact_v4-2026-12-17.parquet</code> (25 MB). The full file adds labels, code history and candidates (60 MB) and is rebuilt by the script.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Column</th>
 <th>Description</th>
 </tr></thead><tbody><tr><td><code>category</code></td>
@@ -140,19 +140,20 @@
 <th>EINs</th>
 <th>%</th>
 </tr></thead><tbody><tr><td>1 Automatic, high confidence</td>
-<td>3,359,047</td>
+<td>3,359,121</td>
 <td>89.6</td>
 </tr><tr><td>2 Automatic temporary fix, flagged for review (medium and low)</td>
-<td>283,400</td>
+<td>283,327</td>
 <td>7.6</td>
 </tr><tr><td>3 Queue: mission available, no usable code</td>
-<td>253</td>
+<td>252</td>
 <td>&lt;0.1</td>
 </tr><tr><td>4 Flag: no usable code, no mission</td>
 <td>106,914</td>
 <td>2.9</td>
 </tr></tbody></table><p>Category 3 started at 8,914 orgs. Each one’s mission was reviewed and coded (<code>output/mission_review/reviewed_cat3.csv</code>; scripts <code>20</code>–<code>21</code>): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code (“see Schedule O”, “N/A”) remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.</p>
 <p>Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn’t settle (about 60% acceptable in the 2,000-org pilot).</p>
+<p><strong>Version 4 (2026-12-17): the leftovers.</strong> 1,762 orgs went through W1–W3 without a code because their text said “N/A”, “none” or “see Schedule O”. Two more passes finished them. <strong>W5</strong> re-reviewed the 402 whose Schedule O statements describe their mission or programs: 357 coded (spot-check 30 of 30). <strong>W6</strong> coded the other 1,360 from the name and subsection alone, capped at medium confidence, after a test on 120 labeled pilot orgs found name-only codes acceptable 74% of the time against 50% for the hybrid rule on the same orgs: 465 coded (spot-check 29 of 30). The 936 that neither pass could code keep their rule-based code and join W4, the orgs with no usable text.</p>
 <p><strong>Version 3 (2026-12-17): review waves W1–W3.</strong> Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (<code>inst/prompts/</code>). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer’s write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with <strong>no</strong> text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: <a href="DELIVERABLES.html">DELIVERABLES.md</a>.</p>
 <p>Version 2 (2026-12-17) made three changes:</p>
 <ul><li>

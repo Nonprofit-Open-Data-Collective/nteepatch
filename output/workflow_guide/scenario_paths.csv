@@ -9,34 +9,41 @@
 "2 invalid, reliable fix","code-level crosswalk","high","1 automatic, high confidence",66
 "2 invalid, reliable fix","mission + programs review","low","2 automatic temporary, flagged",18
 "2 invalid, reliable fix","mission + programs review","high","1 automatic, high confidence",17
-"3 invalid, weaker fix","specialty code padded, no confirmation","medium","2 automatic temporary, flagged",3640
+"3 invalid, weaker fix","specialty code padded, no confirmation","medium","2 automatic temporary, flagged",3601
 "3 invalid, weaker fix","mission + programs review","low","2 automatic temporary, flagged",586
-"3 invalid, weaker fix","code-level crosswalk","medium","2 automatic temporary, flagged",253
+"3 invalid, weaker fix","code-level crosswalk","medium","2 automatic temporary, flagged",251
 "3 invalid, weaker fix","mission + programs review","medium","2 automatic temporary, flagged",225
 "3 invalid, weaker fix","mission + programs review","high","1 automatic, high confidence",27
+"3 invalid, weaker fix","coded from name","medium","2 automatic temporary, flagged",26
 "3 invalid, weaker fix","mission review of ambiguous code","medium","2 automatic temporary, flagged",25
 "3 invalid, weaker fix","group siblings","medium","2 automatic temporary, flagged",15
+"3 invalid, weaker fix","coded from name","low","2 automatic temporary, flagged",13
 "3 invalid, weaker fix","group siblings","low","2 automatic temporary, flagged",8
 "3 invalid, weaker fix","history: legacy code","medium","2 automatic temporary, flagged",3
 "3 invalid, weaker fix","mission review","low","2 automatic temporary, flagged",3
-"4 inconsistent","hybrid rule","high","1 automatic, high confidence",266387
-"4 inconsistent","hybrid rule","medium","2 automatic temporary, flagged",119104
-"4 inconsistent","subsection rule","high","1 automatic, high confidence",77995
-"4 inconsistent","hybrid rule","low","2 automatic temporary, flagged",73113
-"4 inconsistent","mission + programs review, wave W2","medium","2 automatic temporary, flagged",35728
-"4 inconsistent","mission + programs review, wave W1","medium","2 automatic temporary, flagged",28469
-"4 inconsistent","mission + programs review, wave W2","high","1 automatic, high confidence",16790
-"4 inconsistent","mission + programs review, wave W1","high","1 automatic, high confidence",11604
-"4 inconsistent","mission + programs review, wave W1","low","2 automatic temporary, flagged",6288
-"4 inconsistent","mission + programs review, wave W2","low","2 automatic temporary, flagged",5739
-"4 inconsistent","subsection rule","medium","2 automatic temporary, flagged",3235
+"4 inconsistent","hybrid rule","high","1 automatic, high confidence",266386
+"4 inconsistent","hybrid rule","medium","2 automatic temporary, flagged",118724
+"4 inconsistent","subsection rule","high","1 automatic, high confidence",77997
+"4 inconsistent","hybrid rule","low","2 automatic temporary, flagged",72719
+"4 inconsistent","mission + programs review, wave W2","medium","2 automatic temporary, flagged",35732
+"4 inconsistent","mission + programs review, wave W1","medium","2 automatic temporary, flagged",28470
+"4 inconsistent","mission + programs review, wave W2","high","1 automatic, high confidence",16791
+"4 inconsistent","mission + programs review, wave W1","high","1 automatic, high confidence",11606
+"4 inconsistent","mission + programs review, wave W1","low","2 automatic temporary, flagged",6296
+"4 inconsistent","mission + programs review, wave W2","low","2 automatic temporary, flagged",5742
+"4 inconsistent","subsection rule","medium","2 automatic temporary, flagged",3224
 "4 inconsistent","mission review","medium","2 automatic temporary, flagged",701
 "4 inconsistent","mission review","high","1 automatic, high confidence",512
 "4 inconsistent","mission + programs review","medium","2 automatic temporary, flagged",448
+"4 inconsistent","coded from name","low","2 automatic temporary, flagged",330
 "4 inconsistent","mission + programs review","high","1 automatic, high confidence",252
+"4 inconsistent","mission + programs + Schedule O review, wave W5","medium","2 automatic temporary, flagged",216
 "4 inconsistent","mission review","low","2 automatic temporary, flagged",175
 "4 inconsistent","mission + programs review, wave W3","medium","2 automatic temporary, flagged",165
+"4 inconsistent","coded from name","medium","2 automatic temporary, flagged",87
 "4 inconsistent","mission + programs review","low","2 automatic temporary, flagged",76
+"4 inconsistent","mission + programs + Schedule O review, wave W5","high","1 automatic, high confidence",70
+"4 inconsistent","mission + programs + Schedule O review, wave W5","low","2 automatic temporary, flagged",62
 "4 inconsistent","mission + programs review, wave W3","high","1 automatic, high confidence",30
 "4 inconsistent","arbiter code","medium","2 automatic temporary, flagged",3
 "4 inconsistent","mission + programs review, wave W3","low","2 automatic temporary, flagged",2
@@ -44,8 +51,9 @@
 "5 none","no usable code","none","4 flag: no usable code, no mission",38239
 "5 none","coded from mission","high","1 automatic, high confidence",3170
 "5 none","coded from mission","medium","2 automatic temporary, flagged",2086
-"5 none","coded from mission + programs","medium","2 automatic temporary, flagged",1892
+"5 none","coded from mission + programs","medium","2 automatic temporary, flagged",1893
 "5 none","coded from mission","low","2 automatic temporary, flagged",888
 "5 none","coded from mission + programs","high","1 automatic, high confidence",394
-"5 none","coded from mission + programs","low","2 automatic temporary, flagged",348
-"5 none","mission reviewed: too vague to code","none","3 queue: mission, no usable code",253
+"5 none","coded from mission + programs","low","2 automatic temporary, flagged",349
+"5 none","mission reviewed: too vague to code","none","3 queue: mission, no usable code",252
+"5 none","coded from name","low","2 automatic temporary, flagged",1

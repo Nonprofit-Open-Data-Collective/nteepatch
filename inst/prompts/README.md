@@ -8,6 +8,8 @@ Every LLM step in the pipeline is a **batch review**. A script writes CSV batche
 | [B_conflict_mission_only.md](B_conflict_mission_only.md) | Orgs whose history holds conflicting valid codes: the 2,000-org pilot | `ein2, org_name, subsection, mission, candidate_list` | `ein2, best, best_type, acceptable, none_fit_alternative, confidence, notes` | `22_cat2_pilot_input.R` / `23_score_pilot.R`, `27_cat2_review_merge.R` |
 | [C_conflict_mission_programs.md](C_conflict_mission_programs.md) | The same task with Form 990 program text added. **Current brief for waves W1 and W2.** | as B, plus `programs` | as B | `29_review_plan.R W1|W2` / `27_cat2_review_merge.R` |
 | [D_uncoded_mission_programs.md](D_uncoded_mission_programs.md) | Orgs with weak or no codes, mission + programs, candidate list often empty. **Current brief for wave W3.** | as C | as B | `29_review_plan.R W3` / `27_cat2_review_merge.R` |
+| [G_schedule_o.md](G_schedule_o.md) | Orgs W1–W3 rated uninformative, re-reviewed with their Schedule O statements. **Wave W5.** | as C, plus `schedule_o` | as B | `33_leftover_waves.R` / `27_cat2_review_merge.R` |
+| [H_name_only.md](H_name_only.md) | Orgs with no usable text anywhere: code from the name and subsection, never high confidence. **Wave W6.** | as C (text mostly empty) | as B | `33_leftover_waves.R` / `27_cat2_review_merge.R`; tested by `34_name_test.R` |
 | [E_arbiter.md](E_arbiter.md) | Two reviewers disagree: pick the better answer | `ein2, org_name, subsection, mission, programs, X, Y` | `ein2, verdict, better_code, notes` | `26_score_programs_test.R`, `30_score_calibration.R` |
 | [F_spot_check.md](F_spot_check.md) | Quality check of 30 rows per group of reviewed batches | a reviewed batch and its input | counts + problem rows | workflow script (below) |
 
@@ -20,7 +22,9 @@ Every LLM step in the pipeline is a **batch review**. A script writes CSV batche
 | W1 | valid codes from different major groups, hybrid rule at low confidence, has mission or program text | C | 47,169 |
 | W2 | valid codes from different major groups, hybrid rule at medium confidence, has text | C | 59,136 |
 | W3 | everything else flagged that has text: orgs coded from the mission alone, the 290 never coded, same-major conflicts and weaker invalid-code fixes (padding only, medium crosswalk, group siblings) | D | 3,941 |
-| W4 | no code and no text | none: left flagged | 307,785 |
+| W5 | W1–W3 orgs rated uninformative whose Schedule O describes their mission or programs | G | 402 |
+| W6 | W1–W3 orgs rated uninformative with no Schedule O description: name only | H | 1,360 |
+| W4 | no usable text: no mission or programs, or text W1–W3, W5 and W6 all found uninformative | none: left flagged | 308,721 |
 
 Orgs inside a wave are ordered by `hash(ein2 || 'plan')`, so each batch is a random draw from the wave, and any batch is a fair sample for a test run. Grouping by problem keeps one brief per wave and lets each wave be tested and scored on its own; within a wave the EIN batches are independent and run in parallel.
 

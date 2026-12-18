@@ -7,7 +7,8 @@
 #   W2 conflicts across major groups, medium confidence, with text (hybrid ~62%)
 #   W3 re-reviews with program text: orgs coded from mission only at medium/low (category 3 review), the 290 still
 #      uncoded, and weaker invalid-code fixes (padding only, code crosswalk medium, group siblings) that have text
-#   W4 no text: no review possible; keep the rule-based code, re-check when new filings arrive
+#   W4 no usable text: no mission or programs, or text that W1-W3, W5 (Schedule O) and W6 (name) all found
+#      uninformative (scripts/33); keep the rule-based code, re-check when new filings arrive
 # Excludes orgs already reviewed (output/adjudication/reviewed_cat2.csv). Batches are 400 rows in hash order.
 # Each row carries mission and, where present, program text; reviewers use REVIEW_BRIEF_progs.md.
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
@@ -16,6 +17,9 @@ args <- commandArgs(trailingOnly = TRUE); BATCH <- 400
 con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"), read_only = TRUE)
 on.exit(dbDisconnect(con, shutdown = TRUE))
 q <- function(s) dbGetQuery(con, s)
+exhausted <- unlist(lapply(Sys.glob(file.path(OUT, "W[56]/reviewed_progs_batch_*.csv")), function(f) {
+  r <- read.csv(f, colClasses = "character"); r$ein2[tolower(trimws(r$confidence)) == "none"] }))
+dbWriteTable(con, "exhausted", data.frame(ein2 = as.character(exhausted)), temporary = TRUE, overwrite = TRUE)
 m <- q(sprintf("
 WITH b AS (
   SELECT b.ein2, b.category, b.confidence, b.method, b.conflict_class, b.candidates, b.best_ntee,
@@ -23,6 +27,7 @@ WITH b AS (
   FROM ntee_best b LEFT JOIN efile_mission m USING (ein2) LEFT JOIN efile_programs p USING (ein2)
   WHERE b.ein2 NOT IN (SELECT ein2 FROM read_csv('%s/output/adjudication/reviewed_cat2.csv', all_varchar = true)))
 SELECT *, hash(ein2 || 'plan') h, CASE
+    WHEN ein2 IN (SELECT ein2 FROM exhausted) THEN 'W4'
     WHEN category LIKE '2%%' AND conflict_class = 'conflict: different majors' AND (has_mission OR has_programs)
       THEN CASE confidence WHEN 'low' THEN 'W1' ELSE 'W2' END
     WHEN category LIKE '3%%' AND has_programs THEN 'W3'

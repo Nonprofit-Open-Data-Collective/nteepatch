@@ -1,6 +1,6 @@
 ---
 title: "Best-guess NTEE codes for every EIN: workflow guide"
-subtitle: "Inputs, decision rules, evidence and results for `ntee_best` (v3-2026-12-17)"
+subtitle: "Inputs, decision rules, evidence and results for `ntee_best` (v4-2026-12-17)"
 date: 2026-12-17
 format:
   html:
@@ -547,21 +547,28 @@ v <- m[m$resolution_method %in% c("valid code", "common code -> x00", "4th chara
 
 Wherever the input is a valid code, a common code or a valid code with a modifier, the converter matches NCCS's published NTEE-V2 on **`r p(sum(v$agree_nccs) / sum(v$nccs_present))`** of `r f(sum(v$nccs_present))` rows (legacy 2022-08 and IRS 2026-07 files). Every difference is one of the cases in the table above, by design.
 
-## Review waves W1–W3: how they were run {#sec-plan}
+## Review waves W1–W6: how they were run {#sec-plan}
 
-The remaining orgs that need judgment were sent to LLM review **by problem, then by EIN**. `scripts/29_review_plan.R` gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in [`inst/prompts/`](../prompts/README.md).
+The remaining orgs that need judgment were sent to LLM review **by problem, then by EIN**. `scripts/29_review_plan.R` gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in [`inst/prompts/`](https://github.com/Nonprofit-Open-Data-Collective/nteepatch/blob/main/inst/prompts/README.md).
 
 ```{r}
 s <- read.csv("../../output/review_plan/plan_summary.csv")
 s$what <- c(W1 = "Cross-major conflicts, hybrid rule at low confidence, with text (brief C)",
             W2 = "Cross-major conflicts, hybrid rule at medium confidence, with text (brief C)",
             W3 = "Everything else flagged that has text: mission-only codes, the 290 uncoded, same-major conflicts, weaker invalid-code fixes (brief D)",
-            W4 = "No mission or program text: no review possible")[s$wave]
+            W4 = "No usable text: no mission or programs, or text that W1-W3, W5 and W6 all found uninformative")[s$wave]
 d <- s[, c("wave", "what", "n_eins", "with_programs")]
 names(d) <- c("Wave", "Contents", "EINs still to review", "With programs"); kt(d)
 ```
 
-The table counts only EINs **not yet reviewed**, so after a full run W1–W3 are near zero.
+The table counts only EINs **not yet reviewed**. After W1–W6, only W4 is left.
+
+**The leftovers: W5 and W6.** W1–W3 rated 1,762 orgs `none` because their text said "N/A", "none" or "see Schedule O". Rerunning the same brief would not help, so two passes used other evidence (`scripts/33_leftover_waves.R`):
+
+- **W5, Schedule O (402 orgs, brief G).** Schedule O holds the statements a filer refers to with "see Schedule O". It was read from the NCCS e-file bucket for these EINs only (`output/review_plan/schedule_o_leftovers.csv`). 357 were coded; a spot-check found 30 of 30 acceptable.
+- **W6, name only (1,360 orgs, brief H).** Many names state the activity: a church, a fire department, a booster club. Before running it, brief H was tested on 120 labeled pilot orgs with their text removed (`scripts/34_name_test.R`). The reviewer declined 26; on the other 94, its code was acceptable 74% of the time, against 50% for the hybrid rule on the same orgs (83% vs 49% at medium confidence). W6 coded 465 orgs at medium or low confidence, never high; a spot-check found 29 of 30 acceptable.
+
+The 936 orgs neither pass could code keep their rule-based code and join W4.
 
 **Procedure for each wave:**
 

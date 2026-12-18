@@ -7,10 +7,11 @@
 "2 invalid, reliable fix","mission review of ambiguous code",239,55.2
 "2 invalid, reliable fix","specialty code decoded with NTEEFINAL",20654,63.6
 "2 invalid, reliable fix","specialty code padded, confirmed by a valid code",2230,100
-"3 invalid, weaker fix","code-level crosswalk",253,0
+"3 invalid, weaker fix","code-level crosswalk",251,0
+"3 invalid, weaker fix","coded from name",39,0
 "3 invalid, weaker fix","group siblings",23,0
 "3 invalid, weaker fix","history: legacy code",3,0
 "3 invalid, weaker fix","mission + programs review",838,0
 "3 invalid, weaker fix","mission review",3,0
 "3 invalid, weaker fix","mission review of ambiguous code",25,92
-"3 invalid, weaker fix","specialty code padded, no confirmation",3640,0
+"3 invalid, weaker fix","specialty code padded, no confirmation",3601,0

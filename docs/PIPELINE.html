@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">nteepatch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -209,7 +209,7 @@
 <td>Routes each EIN to one of five scenarios: consistent and valid; invalid with a reliable fix; invalid with an unreliable fix; inconsistent; none</td>
 <td><code>output/workflow_guide/*.csv</code></td>
 </tr><tr><td><code>29_review_plan.R</code></td>
-<td>Assigns every EIN still needing judgment to a review wave (W1–W4)</td>
+<td>Assigns every EIN still needing judgment to a review wave (W1–W4; W4 = no usable text)</td>
 <td>
 <code>output/review_plan/manifest.csv</code>, <code>plan_summary.csv</code>
 </td>
@@ -244,7 +244,7 @@
 <h2 id="g-solution-one-decision-per-ein">G. Solution: one decision per EIN<a class="anchor" aria-label="anchor" href="#g-solution-one-decision-per-ein"></a></h2>
 <p><code>19_ntee_best.R</code> makes the decision for every known EIN. The first rule that applies wins:</p>
 <ol style="list-style-type: decimal"><li>
-<strong>Mission + programs review</strong> (<code>output/adjudication/reviewed_cat2.csv</code>, waves W1–W3), where one exists.</li>
+<strong>Mission + programs review</strong> (<code>output/adjudication/reviewed_cat2.csv</code>, waves W1–W3), or for orgs those waves could not code, the <strong>Schedule O review</strong> (W5) or the <strong>name review</strong> (W6), where one exists. <code>33_leftover_waves.R</code> builds the W5 and W6 inputs; <code>34_name_test.R</code> is the test that justified W6.</li>
 <li>
 <strong>Earlier mission review</strong> at high or medium confidence (<code>output/mission_review/reviewed_*.csv</code>).</li>
 <li>
@@ -287,9 +287,9 @@
 <ul><li>
 <strong>Data vintage</strong> (<code>2026-12</code>): the month of the latest source file. It is set by the sources, not the code.</li>
 <li>
-<strong>Build version</strong> (<code>v3-2026-12-17</code>): one run of <code>19_ntee_best.R</code>. It is stored in every row’s <code>version</code> column and in the file name.</li>
+<strong>Build version</strong> (<code>v4-2026-12-17</code>): one run of <code>19_ntee_best.R</code>. It is stored in every row’s <code>version</code> column and in the file name.</li>
 <li>
-<strong>Package version</strong> (<code>nteepatch</code> 0.1.0): semantic versioning for the code and its bundled data. A new data vintage is a minor bump (0.2.0). A rule change that alters codes is a minor bump. A bug-fix release with no data change bumps the last number (0.1.1).</li>
+<strong>Package version</strong> (<code>nteepatch</code> 0.2.0): semantic versioning for the code and its bundled data. A new data vintage is a minor bump (0.2.0). A rule change that alters codes is a minor bump. A bug-fix release with no data change bumps the last number (0.1.1).</li>
 </ul><p><code>DESCRIPTION</code> carries <code>DataVintage</code>, <code>BuildVersion</code> and <code>SourceManifest</code> fields. <code><a href="reference/nteepatch_version.html">nteepatch::nteepatch_version()</a></code> returns all three, so any result can be traced to its inputs.</p>
 </div>
 <div class="section level2">

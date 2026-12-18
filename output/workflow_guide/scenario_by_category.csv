@@ -3,10 +3,10 @@
 "2 invalid, reliable fix","1 automatic, high confidence",113851
 "2 invalid, reliable fix","2 automatic temporary, flagged",182
 "3 invalid, weaker fix","1 automatic, high confidence",27
-"3 invalid, weaker fix","2 automatic temporary, flagged",4758
-"4 inconsistent","1 automatic, high confidence",373570
-"4 inconsistent","2 automatic temporary, flagged",273246
+"3 invalid, weaker fix","2 automatic temporary, flagged",4756
+"4 inconsistent","1 automatic, high confidence",373644
+"4 inconsistent","2 automatic temporary, flagged",273172
 "5 none","1 automatic, high confidence",3564
-"5 none","2 automatic temporary, flagged",5214
-"5 none","3 queue: mission, no usable code",253
+"5 none","2 automatic temporary, flagged",5217
+"5 none","3 queue: mission, no usable code",252
 "5 none","4 flag: no usable code, no mission",106914

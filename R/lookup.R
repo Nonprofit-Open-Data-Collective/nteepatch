@@ -74,7 +74,7 @@ nteepatch_version <- function() {
 #' same folder for how batches are built, run and merged.
 #' @param name One of `"README"`, `"A_uncoded_mission_only"`, `"B_conflict_mission_only"`,
 #'   `"C_conflict_mission_programs"`, `"D_uncoded_mission_programs"`, `"E_arbiter"`,
-#'   `"F_spot_check"`. With no argument, lists them.
+#'   `"F_spot_check"`, `"G_schedule_o"`, `"H_name_only"`. With no argument, lists them.
 #' @return A file path, or the available names.
 #' @examples
 #' nteepatch_prompt()

@@ -46,6 +46,7 @@ SELECT b.ein2, b.category, b.confidence, b.method, b.conflict_class, b.has_missi
     ELSE '3 invalid, weaker fix' END scenario,
   CASE
     WHEN b.best_ntee IS NULL THEN regexp_replace(b.method, ' \\(.*$', '')
+    WHEN b.method LIKE 'name review%' THEN 'coded from name'
     WHEN b.method LIKE 'mission review, uncoded org%' THEN 'coded from mission'
     WHEN b.conflict_class IS NULL AND b.method LIKE '%, wave W%' THEN 'coded from mission + programs'
     WHEN b.conflict_class LIKE 'conflict%' THEN

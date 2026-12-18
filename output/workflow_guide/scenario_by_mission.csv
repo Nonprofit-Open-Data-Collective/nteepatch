@@ -4,8 +4,8 @@
 "2 invalid, reliable fix",FALSE,44435
 "2 invalid, reliable fix",TRUE,69598
 "3 invalid, weaker fix",FALSE,3903
-"3 invalid, weaker fix",TRUE,882
+"3 invalid, weaker fix",TRUE,880
 "4 inconsistent",FALSE,417422
 "4 inconsistent",TRUE,229394
 "5 none",FALSE,106914
-"5 none",TRUE,9031
+"5 none",TRUE,9033

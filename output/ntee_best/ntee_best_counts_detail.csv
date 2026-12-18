@@ -1,39 +1,48 @@
 "category","method_group","confidence","n_eins","pct"
 "1 automatic, high confidence","single code in history","high",2981564,79.52
-"1 automatic, high confidence","hybrid rule (conflict: same major)","high",266387,7.1
-"1 automatic, high confidence","subsection rule (conflict: different majors)","high",47662,1.27
-"1 automatic, high confidence","subsection rule (conflict: same major)","high",30333,0.81
-"1 automatic, high confidence","mission + programs review, conflicting codes","high",28663,0.76
+"1 automatic, high confidence","hybrid rule (conflict: same major)","high",266386,7.1
+"1 automatic, high confidence","subsection rule (conflict: different majors)","high",47663,1.27
+"1 automatic, high confidence","subsection rule (conflict: same major)","high",30334,0.81
+"1 automatic, high confidence","mission + programs review, conflicting codes","high",28666,0.76
 "1 automatic, high confidence","mission review, uncoded org","high",3170,0.08
 "1 automatic, high confidence","mission review","high",446,0.01
 "1 automatic, high confidence","mission + programs review","high",438,0.01
 "1 automatic, high confidence","mission review, conflicting codes","high",301,0.01
+"1 automatic, high confidence","mission + programs + Schedule O review, conflicting codes","high",70,0
 "1 automatic, high confidence","invalid code resolved: code-level crosswalk","high",66,0
 "1 automatic, high confidence","mission + programs review; arbiter preferred, conflicting codes","high",13,0
 "1 automatic, high confidence","mission review; arbiter preferred over mission + programs, conflicting codes","high",4,0
-"2 automatic temporary, flagged","hybrid rule (conflict: different majors)","medium",119104,3.18
-"2 automatic temporary, flagged","hybrid rule (conflict: different majors)","low",73113,1.95
-"2 automatic temporary, flagged","mission + programs review, conflicting codes","medium",64749,1.73
-"2 automatic temporary, flagged","mission + programs review, conflicting codes","low",12074,0.32
-"2 automatic temporary, flagged","single code in history","medium",3640,0.1
-"2 automatic temporary, flagged","subsection rule (conflict: different majors)","medium",3235,0.09
+"2 automatic temporary, flagged","hybrid rule (conflict: different majors)","medium",118724,3.17
+"2 automatic temporary, flagged","hybrid rule (conflict: different majors)","low",72719,1.94
+"2 automatic temporary, flagged","mission + programs review, conflicting codes","medium",64754,1.73
+"2 automatic temporary, flagged","mission + programs review, conflicting codes","low",12085,0.32
+"2 automatic temporary, flagged","single code in history","medium",3601,0.1
+"2 automatic temporary, flagged","subsection rule (conflict: different majors)","medium",3224,0.09
 "2 automatic temporary, flagged","mission + programs review","medium",2281,0.06
 "2 automatic temporary, flagged","mission review, uncoded org","medium",2086,0.06
 "2 automatic temporary, flagged","mission + programs review","low",952,0.03
 "2 automatic temporary, flagged","mission review, uncoded org","low",888,0.02
 "2 automatic temporary, flagged","mission review, conflicting codes","medium",683,0.02
-"2 automatic temporary, flagged","invalid code resolved: code-level crosswalk","medium",253,0.01
+"2 automatic temporary, flagged","name review, conflicting codes","low",330,0.01
+"2 automatic temporary, flagged","invalid code resolved: code-level crosswalk","medium",251,0.01
+"2 automatic temporary, flagged","mission + programs + Schedule O review, conflicting codes","medium",216,0.01
 "2 automatic temporary, flagged","mission review, conflicting codes","low",170,0
+"2 automatic temporary, flagged","name review, conflicting codes","medium",87,0
+"2 automatic temporary, flagged","mission + programs + Schedule O review, conflicting codes","low",62,0
 "2 automatic temporary, flagged","mission + programs review; arbiter preferred, conflicting codes","medium",61,0
 "2 automatic temporary, flagged","mission review","medium",33,0
 "2 automatic temporary, flagged","mission + programs review; arbiter preferred, conflicting codes","low",31,0
+"2 automatic temporary, flagged","name review","medium",26,0
 "2 automatic temporary, flagged","invalid code resolved: group siblings","medium",15,0
+"2 automatic temporary, flagged","name review","low",14,0
 "2 automatic temporary, flagged","mission review; arbiter preferred over mission + programs, conflicting codes","medium",10,0
 "2 automatic temporary, flagged","invalid code resolved: group siblings","low",8,0
 "2 automatic temporary, flagged","mission review; arbiter preferred over mission + programs, conflicting codes","low",5,0
-"2 automatic temporary, flagged","invalid code resolved: history: legacy code","medium",3,0
-"2 automatic temporary, flagged","arbiter code","medium",3,0
 "2 automatic temporary, flagged","invalid code resolved: mission review","low",3,0
-"3 queue: mission, no usable code","mission reviewed: too vague to code","none",253,0.01
+"2 automatic temporary, flagged","arbiter code","medium",3,0
+"2 automatic temporary, flagged","invalid code resolved: history: legacy code","medium",3,0
+"2 automatic temporary, flagged","mission + programs + Schedule O review","medium",1,0
+"2 automatic temporary, flagged","mission + programs + Schedule O review","low",1,0
+"3 queue: mission, no usable code","mission reviewed: too vague to code","none",252,0.01
 "4 flag: no usable code, no mission","never coded","none",68675,1.83
 "4 flag: no usable code, no mission","no usable code","none",38239,1.02

@@ -83,7 +83,7 @@ o <- c("# Deliverables and how well the fixes work", "",
   "Problems found are listed in `output/review_plan/spot_check_problems.csv`. The most common: trade associations given an industry code instead of S41; church-run services coded X20 instead of the service; support orgs coded to philanthropy (T) instead of the field they serve.", "",
   "## Limits", "",
   "- **No human review yet.** All reviews, arbiters and spot-checks are LLM judgments (Claude subagents). The labels are a strong reference, not ground truth in the strict sense.",
-  { ps <- rd("output/review_plan/plan_summary.csv"); sprintf("- **Orgs with no text** (wave W4: %s flagged EINs with no mission or program text) keep their rule-based code, or none. They should be re-queued when a new filing adds text.", num(ps$n_eins[ps$wave == "W4"])) },
+  { ps <- rd("output/review_plan/plan_summary.csv"); sprintf("- **Orgs with no usable text** (wave W4: %s flagged EINs) keep their rule-based code, or none. Most have no mission or program text at all; about 900 have text so thin that the Schedule O and name passes (W5, W6) could not code them either. They should be re-queued when a new filing adds text.", num(ps$n_eins[ps$wave == "W4"])) },
   "- **Spot-check rates are small samples** (30 rows per group); read them as about ±5 points.",
   "- **Single-code orgs are not re-checked.** About 80% of EINs have only ever held one valid code. That code is taken as given.")
 writeLines(o, file.path(ROOT, "DELIVERABLES.md"))

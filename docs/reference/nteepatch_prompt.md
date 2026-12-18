@@ -16,8 +16,8 @@ nteepatch_prompt(name = NULL)
 
   One of `"README"`, `"A_uncoded_mission_only"`,
   `"B_conflict_mission_only"`, `"C_conflict_mission_programs"`,
-  `"D_uncoded_mission_programs"`, `"E_arbiter"`, `"F_spot_check"`. With
-  no argument, lists them.
+  `"D_uncoded_mission_programs"`, `"E_arbiter"`, `"F_spot_check"`,
+  `"G_schedule_o"`, `"H_name_only"`. With no argument, lists them.
 
 ## Value
 
@@ -30,7 +30,8 @@ nteepatch_prompt()
 #> [1] "A_uncoded_mission_only"      "B_conflict_mission_only"    
 #> [3] "C_conflict_mission_programs" "D_uncoded_mission_programs" 
 #> [5] "E_arbiter"                   "F_spot_check"               
-#> [7] "README"                     
+#> [7] "G_schedule_o"                "H_name_only"                
+#> [9] "README"                     
 readLines(nteepatch_prompt("C_conflict_mission_programs"), n = 5)
 #> [1] "# Pilot review brief: conflicting NTEE codes"                                                                                                                                                                                                                                                                                                                                                                                                               
 #> [2] ""                                                                                                                                                                                                                                                                                                                                                                                                                                                           

@@ -1,16 +1,16 @@
 "subsection","conflict_class","confidence","n_eins"
 "05","conflict: different majors","high",12284
 "05","conflict: same major","high",435
-"06","conflict: different majors","high",12746
-"06","conflict: same major","high",8181
-"07","conflict: different majors","medium",3235
+"06","conflict: different majors","high",12747
+"06","conflict: same major","high",8182
+"07","conflict: different majors","medium",3224
 "07","conflict: same major","high",5492
 "08","conflict: different majors","high",10193
-"08","conflict: same major","high",11178
+"08","conflict: same major","high",11179
 "09","conflict: different majors","high",2621
 "09","conflict: same major","high",2181
 "10","conflict: different majors","high",2165
-"10","conflict: same major","high",2372
+"10","conflict: same major","high",2371
 "12","conflict: different majors","high",4112
 "12","conflict: same major","high",96
 "13","conflict: different majors","high",1361

@@ -64,9 +64,9 @@ nteev2_clean("S034", "legacy_nteecc", companion = "S0341")   # PSB-S41-PA, not S
 
 ```r
 nteepatch_version()
-#> $package          "0.1.0"
+#> $package          "0.2.0"
 #> $data_vintage     "2026-12"         month of the latest source file
-#> $build_version    "v3-2026-12-17"   the pipeline run that produced ntee_best
+#> $build_version    "v4-2026-12-17"   the pipeline run that produced ntee_best
 #> $source_manifest  "cedd9233..."     SHA-256 of the list of every input file and its hash
 ```
 
