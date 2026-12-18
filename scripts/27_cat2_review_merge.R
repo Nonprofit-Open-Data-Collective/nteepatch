@@ -10,7 +10,8 @@ rd <- function(pat) {
   x <- do.call(rbind, lapply(Sys.glob(pat), read.csv, colClasses = "character", strip.white = TRUE))
   x <- x[!duplicated(x$ein2), ]
   x$best <- toupper(trimws(x$best)); x$alt <- toupper(trimws(x$none_fit_alternative)); x$confidence <- tolower(trimws(x$confidence))
-  x$ans <- ifelse(x$confidence == "none", "", ifelse(x$best != "", x$best, x$alt))
+  # when both are filled the alternative wins: arbiter on 60 W1 rows found alt better 49, both fine 11, best better 0 (31_score_best_vs_alt.R)
+  x$ans <- ifelse(x$confidence == "none", "", ifelse(x$alt != "", x$alt, x$best))
   x$best_type <- toupper(trimws(x$best_type)); x }
 A <- rd(file.path(AD, "pilot2k/reviewed_batch_*.csv"))
 B <- rd(file.path(AD, "programs_test/reviewed_progs_batch_*.csv"))
@@ -36,6 +37,25 @@ for (i in which(out$ein2 %in% k$ein2)) {
 a <- A[!A$ein2 %in% out$ein2, ]
 out <- rbind(out, data.frame(ein2 = a$ein2, code = a$ans, org_type = a$best_type, confidence = a$confidence,
                              source = "mission review", notes = a$notes))
+out$reviewer <- "claude-subagent cat2-pilot 2026-12-17"
+
+# ---- review waves (scripts/29_review_plan.R): output/review_plan/W*/reviewed_progs_batch_NNN.csv
+for (wd in Sys.glob(file.path(ROOT, "output/review_plan/W*"))) {
+  rf <- Sys.glob(file.path(wd, "reviewed_progs_batch_*.csv")); if (!length(rf)) next
+  w <- rd(file.path(wd, "reviewed_progs_batch_*.csv"))
+  inp <- do.call(rbind, lapply(Sys.glob(file.path(wd, "progs_batch_*.csv")), read.csv, colClasses = "character"))
+  w <- merge(w, inp[, c("ein2", "org_name", "subsection")], by = "ein2")
+  # known fixes from earlier reviews
+  fx1 <- grepl("CREDIT UNION", toupper(w$org_name)) & w$ans != "W61" & substr(w$ans, 1, 1) %in% c("Q", "W")
+  w$ans[fx1] <- "W61"
+  fx2 <- sprintf("%02d", suppressWarnings(as.integer(w$subsection))) == "08" & w$ans == "Y42"
+  w$ans[fx2] <- "Y41"
+  cat(basename(wd), ": answers", nrow(w), "| credit union fixes", sum(fx1), "| 501(c)(8) Y42->Y41", sum(fx2), "\n")
+  w <- w[!w$ein2 %in% out$ein2, ]
+  out <- rbind(out, data.frame(ein2 = w$ein2, code = w$ans, org_type = w$best_type, confidence = w$confidence,
+    source = paste0("mission + programs review, wave ", basename(wd)), notes = w$notes,
+    reviewer = sprintf("claude-subagent %s 2026-12-17", basename(wd))))
+}
 out$org_type[!out$org_type %in% c("RG","MS","MM","PA","AA","NS","MT","RP")] <- "RG"
 
 lk <- read.csv(file.path(ROOT, "reference/lookups/ntee_code.csv"), colClasses = "character")$ntee_code
@@ -43,6 +63,5 @@ valid <- out$code %in% lk | grepl("^[A-Z]00$", out$code)
 cat("answers", nrow(out), "| empty", sum(out$code == ""), "| invalid", sum(out$code != "" & !valid), "\n")
 if (any(out$code != "" & !valid)) print(out[out$code != "" & !valid, c("ein2", "code", "source")])
 out <- out[out$code != "" & valid & out$confidence %in% c("high", "medium", "low"), ]
-out$reviewer <- "claude-subagent cat2-pilot 2026-12-17"
 print(table(out$source, out$confidence))
 write.csv(out, file.path(AD, "reviewed_cat2.csv"), row.names = FALSE, na = "")

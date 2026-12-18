@@ -1,4 +1,4 @@
-# raw downloads and the database are large and rebuildable from scripts/01_download.sh + 02_load_sources.R
+# raw downloads and the database are large and rebuildable: scripts/01_fetch_sources.R download + run_pipeline.R B
 data/
 *.duckdb
 *.duckdb.wal
@@ -9,5 +9,5 @@ output/reviewer_bundle/reviewer_bundle_*.csv
 # full best-code file (60 MB) is rebuilt by scripts/19_ntee_best.R; the compact file is committed
 output/ntee_best/ntee_best_v*-*.parquet
 output/review_plan/manifest.csv
-output/review_plan/W*/
+output/review_plan/W*/progs_batch_*.csv
 docs/*_files/

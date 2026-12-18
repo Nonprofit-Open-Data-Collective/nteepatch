@@ -6,12 +6,19 @@ The full findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). In short:
 
 - **Missing codes are a new gap.** Legacy NCCS BMF files have a code for nearly every organization. The raw IRS BMF (2023 onward) is 30–33% missing.
 - **History fills most of it.** 90.6% of orgs missing a code today have one in a legacy NCCS file.
-- **About 93% of EINs can be coded automatically,** from a single valid code, a hybrid rule for conflicting codes, or crosswalks. About 1.7% are candidates for adjudication against their mission statements. About 2.9% have no usable code and no mission.
+- **89.6% of EINs get a high-confidence code and 7.6% a flagged (medium or low) code.** Codes come from a single valid code, crosswalks, the subsection and hybrid rules, and LLM review of mission and Form 990 program text for every conflicted or weakly coded org that has text. 2.9% have no usable code and no text.
 
 ## What's here
 
 | Path | Contents |
 |---|---|
+| [`PIPELINE.md`](PIPELINE.md) | **The pipeline map**: sources → database → audit → EIN profile → routing → crosswalks → solution → deliverables, with scripts, inputs and outputs per stage |
+| [`DELIVERABLES.md`](DELIVERABLES.md) | What the pipeline delivers and how well each fix works |
+| [`nteefix/`](nteefix/) | **R package**: `ntee_best` for every EIN, `ntee_lookup()`, `nteev2_clean()`, crosswalks, labeled review sets, rule evidence, prompts |
+| [`docs/workflow_guide.qmd`](docs/workflow_guide.qmd) | Method guide: routing into five scenarios, evidence and decision rule for each |
+| [`prompts/`](prompts/) | LLM adjudication briefs and how review waves are batched, run and merged |
+| `sources/` | Source manifest: every input file with URL, update policy and SHA-256; fetch logs |
+| `run_pipeline.R` | Runs one pipeline stage, or all automatic stages |
 | `AUDIT_REPORT.md` | Findings, workflow counts, conflict-rule test |
 | `scripts/nteev2_clean.R` | **The converter**: raw NTEE (legacy NTEECC, NTEEFINAL or IRS NTEE_CD) to NTEE-V2, with resolution method and confidence |
 | `reference/xwalk/ntee_code_xwalk.csv` | Code-level crosswalk: raw code to NTEE (typos, an undocumented IRS code, chapter families) |
@@ -42,14 +49,16 @@ The full findings are in [AUDIT_REPORT.md](AUDIT_REPORT.md). In short:
 
 | Category | EINs | % |
 |---|---|---|
-| 1 Automatic, high confidence | 3,330,187 | 88.8 |
-| 2 Automatic temporary fix, flagged for review (medium and low) | 312,223 | 8.3 |
-| 3 Queue: mission available, no usable code | 290 | <0.1 |
+| 1 Automatic, high confidence | 3,359,047 | 89.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 283,400 | 7.6 |
+| 3 Queue: mission available, no usable code | 253 | <0.1 |
 | 4 Flag: no usable code, no mission | 106,914 | 2.9 |
 
 Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`output/mission_review/reviewed_cat3.csv`; scripts `20`–`21`): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code ("see Schedule O", "N/A") remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.
 
-Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot); about 40% of them have mission or program text to review.
+Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot).
+
+**Version 3 (2026-12-17): review waves W1–W3.** Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (`prompts/`). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer's write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with **no** text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: [DELIVERABLES.md](DELIVERABLES.md).
 
 Version 2 (2026-12-17) made three changes:
 
@@ -124,23 +133,16 @@ In a blind mission review of 300 conflicted orgs, the hybrid rule gave an accept
 
 ## Rebuilding
 
-The raw data (about 168 GB) and the DuckDB database (about 54 GB) are not in the repo. Requirements: R 4.5+ with `DBI`, `duckdb` and `openxlsx`, plus `curl`. Paths are set to `D:/BMF_NTEE_AUDIT`; edit `ROOT` in each script to relocate.
+See [PIPELINE.md](PIPELINE.md). In short, from the repository root, with R 4.3+ and `DBI`, `duckdb`, `arrow`, `data.table`, `digest`:
 
-1. `scripts/01_download.sh` downloads every source in `inventory/source_inventory.csv`.
-2. `scripts/02_load_sources.R` loads one DuckDB table per file into the `src` schema.
-3. `scripts/02b_hashes.R` flags byte-identical monthly files as duplicates. It reads `inventory/sha256_all.txt`.
-4. `scripts/03_build_long.R` builds the harmonized long table `bmf_long`, keeping original NTEE values.
-5. `scripts/04_audit.R` produces the missingness, gap-fill and code-change tables (`output/01`–`23`).
-6. `scripts/07`–`11` build the evidence ladder for invalid codes and the mission-review samples. Mission text comes from NCCS e-file tables `F9-P03-T00-MISSION` and `F9-P03-T02-PROGRAMS-EZ` (efile_v3_1, 2009–2025).
-7. `scripts/12_reviewer_bundle.R` builds the reviewer bundle.
-8. `scripts/13_build_xwalks.R` writes the crosswalks.
-9. `scripts/15_ruling_year.R` builds the ruling-date history; ruling year = earliest date on record.
-10. `scripts/16`–`18` run the conflict-rule test, the workflow counts and the mixed valid/invalid check.
-11. `scripts/20`–`27` run the mission reviews, the cross-major pilot, the programs test and the merge of reviewed answers.
-12. `scripts/19_ntee_best.R` builds the final per-EIN table.
-13. `scripts/28_workflow_guide_tables.R` and `29_review_plan.R` produce the workflow guide's tables and the batch plan for remaining reviews. Render the guide with `quarto render docs/workflow_guide.qmd`.
+```
+Rscript scripts/01_fetch_sources.R check     # what is new or changed since the manifest
+Rscript scripts/01_fetch_sources.R download  # fetch it; hashes logged in sources/fetch_log/
+Rscript scripts/00_source_manifest.R         # refresh the manifest
+Rscript run_pipeline.R all                   # stages A-F, validation, package data
+```
 
-Scripts `00*`, `05*`, `06*`, `profile_ntee.R` and `check_*.R` are exploratory or supporting.
+LLM review waves are run separately ([prompts/README.md](prompts/README.md)). Paths are set to `D:/BMF_NTEE_AUDIT`; edit `ROOT` in each script to relocate. Exploratory and one-off scripts are in `scripts/explore/`.
 
 ## Status
 

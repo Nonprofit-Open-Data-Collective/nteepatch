@@ -5119,8 +5119,16 @@ z-index: 1000;
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">10.2</span> Results</a></li>
   <li><a href="#how-reviewed-answers-enter-ntee_best" id="toc-how-reviewed-answers-enter-ntee_best" class="nav-link" data-scroll-target="#how-reviewed-answers-enter-ntee_best"><span class="header-section-number">10.3</span> How reviewed answers enter <code>ntee_best</code></a></li>
   </ul></li>
-  <li><a href="#sec-plan" id="toc-sec-plan" class="nav-link" data-scroll-target="#sec-plan"><span class="header-section-number">11</span> Remaining review: batching plan</a></li>
-  <li><a href="#reproducing" id="toc-reproducing" class="nav-link" data-scroll-target="#reproducing"><span class="header-section-number">12</span> Reproducing</a></li>
+  <li><a href="#sec-nteev2" id="toc-sec-nteev2" class="nav-link" data-scroll-target="#sec-nteev2"><span class="header-section-number">11</span> NTEE-V2 conversion: what changed and where it applies</a>
+  <ul class="collapse">
+  <li><a href="#two-places-ntee-v2-is-produced" id="toc-two-places-ntee-v2-is-produced" class="nav-link" data-scroll-target="#two-places-ntee-v2-is-produced"><span class="header-section-number">11.1</span> Two places NTEE-V2 is produced</a></li>
+  <li><a href="#rules-that-depend-on-the-input-source" id="toc-rules-that-depend-on-the-input-source" class="nav-link" data-scroll-target="#rules-that-depend-on-the-input-source"><span class="header-section-number">11.2</span> Rules that depend on the input source</a></li>
+  <li><a href="#rule-order-in-nteev2_clean" id="toc-rule-order-in-nteev2_clean" class="nav-link" data-scroll-target="#rule-order-in-nteev2_clean"><span class="header-section-number">11.3</span> Rule order in <code>nteev2_clean()</code></a></li>
+  <li><a href="#changes-from-the-nccs-and-fiscal-functions" id="toc-changes-from-the-nccs-and-fiscal-functions" class="nav-link" data-scroll-target="#changes-from-the-nccs-and-fiscal-functions"><span class="header-section-number">11.4</span> Changes from the NCCS and fiscal functions</a></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation"><span class="header-section-number">11.5</span> Validation</a></li>
+  </ul></li>
+  <li><a href="#sec-plan" id="toc-sec-plan" class="nav-link" data-scroll-target="#sec-plan"><span class="header-section-number">12</span> Review waves W1–W3: how they were run</a></li>
+  <li><a href="#sec-reproduce" id="toc-sec-reproduce" class="nav-link" data-scroll-target="#sec-reproduce"><span class="header-section-number">13</span> Reproducing and versions</a></li>
   </ul>
 </nav>
 </div>
@@ -5129,7 +5137,7 @@ z-index: 1000;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Best-guess NTEE codes for every EIN: workflow guide</h1>
-<p class="subtitle lead">Inputs, decision rules, evidence and results for <code>ntee_best</code> (v2-2026-12-17)</p>
+<p class="subtitle lead">Inputs, decision rules, evidence and results for <code>ntee_best</code> (v3-2026-12-17)</p>
 </div>
 
 
@@ -5167,7 +5175,7 @@ z-index: 1000;
 <li><strong>Routing</strong>: how each EIN is sent to one of five scenarios, according to the state of its code history.</li>
 <li><strong>Decision rules by scenario</strong>: for each scenario, the evidence used and the rule that follows from it, with results.</li>
 </ol>
-<p>The final section is the plan for reviewing the orgs that are still flagged.</p>
+<p>The last sections cover the NTEE-V2 converter, how the LLM review waves were run and checked, and how to reproduce the build.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -5196,17 +5204,17 @@ Note
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1 automatic, high confidence</td>
-<td style="text-align: right;">3,330,187</td>
-<td style="text-align: right;">88.81</td>
+<td style="text-align: right;">3,359,047</td>
+<td style="text-align: right;">89.58</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 automatic temporary, flagged</td>
-<td style="text-align: right;">312,223</td>
-<td style="text-align: right;">8.33</td>
+<td style="text-align: right;">283,400</td>
+<td style="text-align: right;">7.56</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3 queue: mission, no usable code</td>
-<td style="text-align: right;">290</td>
+<td style="text-align: right;">253</td>
 <td style="text-align: right;">0.01</td>
 </tr>
 <tr class="even">
@@ -5554,13 +5562,13 @@ Note
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 invalid, reliable fix</td>
-<td style="text-align: right;">113,834</td>
+<td style="text-align: right;">114,033</td>
 <td style="text-align: left;">3.04%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3 invalid, weaker fix</td>
-<td style="text-align: right;">5,101</td>
-<td style="text-align: left;">0.14%</td>
+<td style="text-align: right;">4,785</td>
+<td style="text-align: left;">0.13%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4 inconsistent</td>
@@ -5569,7 +5577,7 @@ Note
 </tr>
 <tr class="odd">
 <td style="text-align: left;">5 none</td>
-<td style="text-align: right;">115,828</td>
+<td style="text-align: right;">115,945</td>
 <td style="text-align: left;">3.09%</td>
 </tr>
 </tbody>
@@ -5603,30 +5611,30 @@ Note
 </tr>
 <tr class="even">
 <td style="text-align: left;">2 invalid, reliable fix</td>
-<td style="text-align: right;">113,834</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">113,851</td>
+<td style="text-align: right;">182</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3 invalid, weaker fix</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">5,101</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">4,758</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4 inconsistent</td>
-<td style="text-align: right;">345,148</td>
-<td style="text-align: right;">301,668</td>
+<td style="text-align: right;">373,570</td>
+<td style="text-align: right;">273,246</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">5 none</td>
-<td style="text-align: right;">3,170</td>
-<td style="text-align: right;">5,454</td>
-<td style="text-align: right;">290</td>
+<td style="text-align: right;">3,564</td>
+<td style="text-align: right;">5,214</td>
+<td style="text-align: right;">253</td>
 <td style="text-align: right;">106,914</td>
 </tr>
 </tbody>
@@ -5649,7 +5657,7 @@ Note
 </section>
 <section id="sec-s2" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="sec-s2"><span class="header-section-number">6</span> Scenario 2: invalid codes, reliable fix</h2>
-<p><strong>Definition.</strong> The org has one field, but some observed codes were not standard 3-character codes. They were decoded by a deterministic rule, or the field is confirmed by a valid code: 113,834 EINs.</p>
+<p><strong>Definition.</strong> The org has one field, but some observed codes were not standard 3-character codes. They were decoded by a deterministic rule, or the field is confirmed by a valid code: 114,033 EINs.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -5682,16 +5690,21 @@ Note
 <td style="text-align: right;">100.0</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">99.5</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">mission review of ambiguous code</td>
 <td style="text-align: right;">239</td>
 <td style="text-align: right;">55.2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">specialty code decoded with NTEEFINAL</td>
 <td style="text-align: right;">20,654</td>
 <td style="text-align: right;">63.6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">specialty code padded, confirmed by a valid code</td>
 <td style="text-align: right;">2,230</td>
 <td style="text-align: right;">100.0</td>
@@ -5843,7 +5856,8 @@ Note
 </div>
 </div>
 <ul>
-<li><strong>Letter O keyed as zero</strong> (<code>052</code> → O52). All 14 orgs coded <code>052</code> are Ohio State University 4-H clubs, and 3,279 sibling EINs in the same group carry O52. The same pattern covers the few other <code>0xx</code> codes (26 EINs in all): read the leading zero as the letter O. These orgs rarely have other codes to confirm the fix, so the evidence is the mission check, not history.</li>
+<li><strong>Zero keyed for the letter O</strong> (<code>052</code> → O52). All 14 orgs coded <code>052</code> are Ohio State University 4-H clubs, and 3,279 sibling EINs in the same group carry O52, so this crosswalk row substitutes O52 for all of them. The evidence is the mission check, not history: these orgs have no other codes. The substitution is <strong>not</strong> applied to other leading-zero codes. The other <code>0xx</code> codes (12 EINs) are too few and too mixed to support a rule, so they are dropped from the history like other invalid codes.</li>
+<li><strong>Letter O keyed for zero</strong> is a separate rule in the converter (<a href="#sec-nteev2" class="quarto-xref">Section 11</a>): a letter O inside the digit positions (<code>O5O</code>, <code>B3O</code>) is read as 0, if the result is a valid code. It applies to only a handful of rows.</li>
 <li><strong>High-confidence rows</strong> cover typos with 100% mission agreement (X26, beekeepers, 20/20), chapter families (N5XC doll clubs, 62/62) and truncated stubs (X2, B2, O5). They are applied to all orgs and land in category 1. The <code>invalid code resolved</code> paths in scenario 2 come from these rows plus mission reviews rated high.</li>
 </ul>
 <p><strong>Result.</strong> All scenario 2 orgs are category 1, high confidence.</p>
@@ -5896,10 +5910,28 @@ Note
 <td style="text-align: right;">239</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">164</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">code-level crosswalk</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">66</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">17</td>
 </tr>
 </tbody>
 </table>
@@ -5909,7 +5941,7 @@ Note
 </section>
 <section id="sec-s3" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="sec-s3"><span class="header-section-number">7</span> Scenario 3: invalid codes, weaker fix</h2>
-<p><strong>Definition.</strong> The org’s code rests on a fix that a spot-check found less reliable: 5,101 EINs. Examples are a padded specialty code with nothing to confirm it, or an invalid-only org fixed by a medium crosswalk, group siblings, history or mission review.</p>
+<p><strong>Definition.</strong> The org’s code rests on a fix that a spot-check found less reliable: 4,785 EINs. Examples are a padded specialty code with nothing to confirm it, or an invalid-only org fixed by a medium crosswalk, group siblings, history or mission review.</p>
 <p><strong>Evidence: confidence by fix.</strong> For each kind of odd code and each evidence source, 25 orgs (fewer where the cell is small) were checked against their missions (<code>output/28_confidence_by_fix.csv</code>):</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -6114,7 +6146,7 @@ Note
 <h3 data-number="7.1" class="anchored" data-anchor-id="padded-specialty-code-with-no-confirmation-b117-b70-irs-era-no-nteefinal"><span class="header-section-number">7.1</span> Padded specialty code with no confirmation: <code>B117</code> → B70 (IRS era, no <code>NTEEFINAL</code>)</h3>
 <ul>
 <li><strong>Evidence.</strong> In the mission check, padding was acceptable 88% of the time but exact only 44%. Where <code>NTEEFINAL</code> exists to compare against, padding matches it 62–67% of the time. The common failure is a support org whose padded field misses the specific field it supports.</li>
-<li><strong>Rule.</strong> Use the padded field, with type from the common code, at <strong>medium</strong> confidence. This moves the org to category 2. Before v2 these 4,478 orgs were wrongly counted as high confidence.</li>
+<li><strong>Rule.</strong> Use the padded field, with type from the common code, at <strong>medium</strong> confidence. This moves the org to category 2. Before v2 these 3,640 orgs were wrongly counted as high confidence.</li>
 </ul>
 </section>
 <section id="medium-confidence-crosswalk-codes" class="level3" data-number="7.2">
@@ -6149,41 +6181,59 @@ Note
 <td style="text-align: left;">specialty code padded, no confirmation</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">4,478</td>
+<td style="text-align: right;">3,640</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">586</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">code-level crosswalk</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">312</td>
+<td style="text-align: right;">253</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">225</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">mission + programs review</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">mission review of ambiguous code</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">274</td>
+<td style="text-align: right;">25</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">group siblings</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">15</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">mission review</td>
-<td style="text-align: left;">low</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: right;">10</td>
-</tr>
 <tr class="even">
 <td style="text-align: left;">group siblings</td>
 <td style="text-align: left;">low</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">history: legacy code</td>
 <td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission review</td>
+<td style="text-align: left;">low</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">3</td>
 </tr>
@@ -6449,7 +6499,7 @@ Note
 </ol></li>
 </ol>
 <p>The subsection rule also applies within a major group: it picks Y41 over Y42 for a 501(c)(8).</p>
-<p><strong>Result.</strong> The subsection rule picks the code for 82,885 conflicted orgs; reviewed answers take precedence for the rest of the orgs it matched. It changed the hybrid pick for 33,712 cross-major and 17,230 same-major conflicts.</p>
+<p><strong>Result.</strong> The subsection rule picks the code for 81,230 conflicted orgs; reviewed answers take precedence for the rest of the orgs it matched. It changed the hybrid pick for 33,712 cross-major and 17,230 same-major conflicts.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -6466,37 +6516,73 @@ Note
 <td style="text-align: left;">hybrid rule</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">266,384</td>
+<td style="text-align: right;">266,387</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">hybrid rule</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">175,695</td>
+<td style="text-align: right;">119,104</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">hybrid rule</td>
-<td style="text-align: left;">low</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: right;">119,473</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">subsection rule</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">78,000</td>
+<td style="text-align: right;">77,995</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hybrid rule</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">73,113</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W2</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">35,728</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission + programs review, wave W1</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">28,469</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W2</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">16,790</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission + programs review, wave W1</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">11,604</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W1</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">6,288</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mission + programs review, wave W2</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">5,739</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">subsection rule</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">4,885</td>
+<td style="text-align: right;">3,235</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">mission review</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">913</td>
+<td style="text-align: right;">701</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mission review</td>
@@ -6523,16 +6609,34 @@ Note
 <td style="text-align: right;">175</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W3</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">165</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">mission + programs review</td>
 <td style="text-align: left;">low</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W3</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">30</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">arbiter code</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mission + programs review, wave W3</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
@@ -6542,7 +6646,7 @@ Note
 </section>
 <section id="sec-s5" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="sec-s5"><span class="header-section-number">9</span> Scenario 5: no usable code</h2>
-<p><strong>Definition.</strong> The org has no usable code in its history: 115,828 EINs.</p>
+<p><strong>Definition.</strong> The org has no usable code in its history: 115,945 EINs.</p>
 <ul>
 <li><strong>Never coded:</strong> 68,675. These are almost all orgs that first appeared after 2017.</li>
 <li><strong>Only invalid codes or Z99, with no evidence to fix them:</strong> 38,239.</li>
@@ -6583,27 +6687,45 @@ Note
 </tr>
 <tr class="odd">
 <td style="text-align: left;">coded from mission</td>
-<td style="text-align: left;">medium</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: right;">4,224</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">coded from mission</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">3,170</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">coded from mission</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">2,086</td>
+</tr>
 <tr class="odd">
+<td style="text-align: left;">coded from mission + programs</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">1,892</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">coded from mission</td>
 <td style="text-align: left;">low</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">1,230</td>
+<td style="text-align: right;">888</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">coded from mission + programs</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">394</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">coded from mission + programs</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">348</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">mission reviewed: too vague to code</td>
 <td style="text-align: left;">none</td>
 <td style="text-align: left;">3</td>
-<td style="text-align: right;">290</td>
+<td style="text-align: right;">253</td>
 </tr>
 </tbody>
 </table>
@@ -6762,165 +6884,398 @@ Note
 <li><strong>The other 1,200:</strong> take the mission-only pilot answer.</li>
 <li><strong>Uninformative text</strong> (rated <code>none</code>; 48 orgs): no reviewed answer; the rule-based code stays.</li>
 </ol>
-<p>An answer is the reviewer’s best candidate, or its write-in code when no candidate fit, with the reviewer’s type and confidence. High-confidence answers go to category 1; medium and low stay in category 2.</p>
+<p>An answer is the reviewer’s write-in code (<code>none_fit_alternative</code>) when one is filled, and otherwise its best candidate, with the reviewer’s type and confidence (see <a href="#sec-plan" class="quarto-xref">Section 12</a> for why the write-in wins). High-confidence answers go to category 1; medium and low stay in category 2. In <code>ntee_best</code>, a mission + programs answer (pilot or wave) outranks an earlier mission-only review of the same org, and both outrank the rules.</p>
 <p><strong>Implication:</strong> program text should accompany every further review. It exists for 63% of category 2 orgs with a mission. It also exists for 2,497 orgs already coded from mission alone (category 3 reviews at medium or low) and for 49 of the 290 still uncoded.</p>
 </section>
 </section>
-<section id="sec-plan" class="level2" data-number="11">
-<h2 data-number="11" class="anchored" data-anchor-id="sec-plan"><span class="header-section-number">11</span> Remaining review: batching plan</h2>
-<p>Built by <code>scripts/29_review_plan.R</code>, which writes <code>output/review_plan/manifest.csv</code>: one row per EIN with its wave and batch. Orgs already reviewed are excluded.</p>
+<section id="sec-nteev2" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="sec-nteev2"><span class="header-section-number">11</span> NTEE-V2 conversion: what changed and where it applies</h2>
+<section id="two-places-ntee-v2-is-produced" class="level3" data-number="11.1">
+<h3 data-number="11.1" class="anchored" data-anchor-id="two-places-ntee-v2-is-produced"><span class="header-section-number">11.1</span> Two places NTEE-V2 is produced</h3>
+<ol type="1">
+<li><strong><code>ntee_best$nteev2</code>, the final column.</strong> It is assembled directly from the chosen <code>best_ntee</code> and <code>org_type</code> (<code>scripts/19_ntee_best.R</code>, macro <code>nteev2_sub</code>) as <code>SUBSECTOR-CODE-TYPE</code>:
+<ul>
+<li><strong>Subsector:</strong> from the first letter of the field, with <code>UNI</code> for B40–B43 and B50, and <code>HOS</code> for E20–E22 and E24.</li>
+<li><strong>Code:</strong> the 3-character field.</li>
+<li><strong>Type:</strong> the org type.</li>
+</ul>
+<strong>It does not re-run any raw-code heuristics.</strong> The source choice, padding, crosswalks and invalid-code handling below all happen upstream, when each raw observation becomes a field and type in the org’s history, or in the review that picked the code. By this point every input is already a valid field and a valid type. An org with no usable code gets <code>NA</code> here, not <code>UNU-Z99-RG</code>.</li>
+<li><strong><code>nteev2_clean()</code></strong> (<code>scripts/nteev2_clean.R</code>) converts any raw code column row by row: one BMF file, or one raw value. It is the stand-alone version of the same rules. The SQL pipeline behind <code>ntee_best</code> applies the same rules in its own macros (<code>ntee_kind</code>, <code>spec_field</code>, <code>as_field</code>, …) and adds org-level evidence that a single row can’t see, such as other years’ <code>NTEEFINAL</code>, the org’s history, and reviews.</li>
+</ol>
+</section>
+<section id="rules-that-depend-on-the-input-source" class="level3" data-number="11.2">
+<h3 data-number="11.2" class="anchored" data-anchor-id="rules-that-depend-on-the-input-source"><span class="header-section-number">11.2</span> Rules that depend on the input source</h3>
+<p><code>nteev2_clean(ntee, source_type, companion, ein)</code> takes the source explicitly, because the same raw string means different things in different files:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>source_type</code></th>
+<th>Input</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>legacy_nteecc</code></td>
+<td>Legacy NCCS <code>NTEECC</code>, optionally with the same-row <code>NTEEFINAL</code> as <code>companion</code></td>
+<td>A 4-character specialty code (<code>B117</code>) is decoded from the companion <code>NTEEFINAL</code> (<code>B1170</code> → B70, MS) <strong>before</strong> any padding. Without a companion it is padded.</td>
+</tr>
+<tr class="even">
+<td><code>legacy_nteefinal</code></td>
+<td>Legacy 5-character <code>NTEEFINAL</code> itself</td>
+<td>Decoded directly: letter + characters 4–5 when it is a specialty code (<code>I0360</code> → I60, PA), otherwise the first 3 characters. Codes not in the lookup fall back to the NCCS legacy 5-character crosswalk.</td>
+</tr>
+<tr class="odd">
+<td><code>irs</code></td>
+<td>IRS <code>NTEE_CD</code></td>
+<td>There is no <code>NTEEFINAL</code> in IRS files, so a companion is ignored, with a warning. A 4-character specialty code can only be padded and validated, or resolved through the EIN crosswalk built from the org’s legacy history (<code>ein crosswalk: history: NTEEFINAL</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>In the <code>ntee_best</code> pipeline the same distinction holds:</p>
+<ul>
+<li><strong>Legacy specialty codes:</strong> use the same-row <code>NTEEFINAL</code>, then the org’s <code>NTEEFINAL</code> from other years.</li>
+<li><strong>IRS-era specialty codes:</strong> padded only, and kept only when the padded code is valid. They are high confidence when a plain valid code confirms the field, and medium otherwise (scenario 3).</li>
+</ul>
+</section>
+<section id="rule-order-in-nteev2_clean" class="level3" data-number="11.3">
+<h3 data-number="11.3" class="anchored" data-anchor-id="rule-order-in-nteev2_clean"><span class="header-section-number">11.3</span> Rule order in <code>nteev2_clean()</code></h3>
+<p>The first rule that applies wins. Each row records <code>resolution_method</code> and <code>resolution_confidence</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Rule</th>
+<th>Example</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Missing</td>
+<td>blank → <code>NA</code></td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Valid 3-character code; common codes 01–19 → x00 with type</td>
+<td><code>X20</code>; <code>B11</code> → B00 MS</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Valid code plus a 4th character → drop the 4th character</td>
+<td><code>E22I</code> → E22</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>5-character code (<code>NTEEFINAL</code>)</td>
+<td><code>S0341</code> → S41 PA</td>
+<td>high (medium if it falls back to x00)</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Legacy 4-character specialty code with same-row <code>NTEEFINAL</code></td>
+<td><code>B117</code> + <code>B1170</code> → B70 MS</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>EIN crosswalk: reviewed or history-based decision for this org</td>
+<td></td>
+<td>as recorded</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Code crosswalk: typos, chapter families, undocumented codes</td>
+<td><code>052</code> → O52; <code>P72</code> → P70</td>
+<td>high / medium</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>4-character specialty code padded and validated, else x00</td>
+<td><code>B117</code> → B70 MS</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Stub: 2 characters padded and validated; 1 character → x00</td>
+<td><code>X2</code> → X20</td>
+<td>medium / low</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Letter O keyed for zero in the digit positions</td>
+<td><code>O5O</code> → O50</td>
+<td>medium</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Undefined common code → x00, type RG; <code>Z0x</code> → Z99</td>
+<td><code>B04</code> → B00</td>
+<td>low</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Otherwise unresolved</td>
+<td><code>G8XZ</code> → <code>UNU-Z99-RG</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Input is normalized first: text after the first comma is cut, other non-alphanumerics are dropped, and case is upper. Placeholder strings (<code>INVALID</code>, <code>UNDEFINED</code>, <code>0</code>, <code>000</code>, …) become missing. The raw input is always returned unchanged in <code>ntee_orig</code>.</p>
+</section>
+<section id="changes-from-the-nccs-and-fiscal-functions" class="level3" data-number="11.4">
+<h3 data-number="11.4" class="anchored" data-anchor-id="changes-from-the-nccs-and-fiscal-functions"><span class="header-section-number">11.4</span> Changes from the NCCS and fiscal functions</h3>
+<p>NCCS’s <code>transform_ntee_code()</code> and fiscal’s <code>get_nteev2()</code> were run on more than 6,700 distinct raw codes (<code>output/nteev2_edge_case_rules.md</code>). They agree on valid codes, 4th-character modifiers, common codes, university and hospital codes, and blanks. Where they differ, <code>nteev2_clean()</code> does this:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Example</th>
+<th>NCCS</th>
+<th>fiscal</th>
+<th><code>nteev2_clean()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4-character specialty code (~200k rows per file)</td>
+<td><code>B117</code></td>
+<td><code>EDU-B00-MS</code> (field lost)</td>
+<td><code>EDU-B70-MS</code> (padded, unvalidated)</td>
+<td><code>NTEEFINAL</code> first (same row, or other years in the pipeline), then padded <strong>and validated</strong>, then x00. <code>S034</code> → S41 from <code>S0341</code>, where padding gives S40.</td>
+</tr>
+<tr class="even">
+<td>Specialty org serving a university or hospital</td>
+<td><code>B1143</code></td>
+<td><code>EDU-B43-MS</code></td>
+<td><code>UNI-B43-MS</code></td>
+<td><strong>UNI / HOS</strong> (fiscal’s reading, by decision). Filter on type <code>RG</code> to drop support orgs.</td>
+</tr>
+<tr class="odd">
+<td>3-character code not in the lookup</td>
+<td><code>P72</code>, <code>X26</code></td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>HMS-P72-RG</code> (non-existent code)</td>
+<td>Code or EIN crosswalk (<code>P72</code> → P70 medium; <code>X26</code> → K26 high). Otherwise unresolved. In <code>ntee_best</code>, dropped from the history when the org has valid codes.</td>
+</tr>
+<tr class="even">
+<td>4-character code whose first 3 aren’t valid</td>
+<td><code>B71Z</code>, <code>T00Z</code></td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>EDU-B71-RG</code>; <code>PSB-TZ0-RG</code> (malformed)</td>
+<td>Crosswalk, EIN crosswalk or letter-O rule, else unresolved. Never emits a code that isn’t in the lookup.</td>
+</tr>
+<tr class="odd">
+<td>1–2 character stub</td>
+<td><code>X2</code>, <code>B1</code></td>
+<td><code>REL-X20-RG</code>; <code>UNU-Z99-RG</code></td>
+<td><code>REL-X2-MT</code>; <code>EDU-B1-AA</code></td>
+<td>Padded and validated (NCCS-like): <code>X2</code> → X20, medium. A single letter → x00, low.</td>
+</tr>
+<tr class="even">
+<td>Punctuation</td>
+<td><code>E01,</code></td>
+<td><code>HEL-E00-AA</code></td>
+<td><code>HEL-E,0-AA</code></td>
+<td>Cut at the comma first (NCCS-like).</td>
+</tr>
+<tr class="odd">
+<td>Undefined common code (04, 06–10, 13–18)</td>
+<td><code>B04</code></td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>EDU-B00-RG</code></td>
+<td>x00, type RG, low (fiscal-like). <code>Z0x</code> → Z99.</td>
+</tr>
+<tr class="even">
+<td>5-character non-specialty code not in the NCCS crosswalk</td>
+<td><code>B4310</code></td>
+<td><code>UNU-B00-RG</code> (NCCS bug)</td>
+<td><code>UNI-B43-RG</code></td>
+<td>First 3 characters when valid: <code>UNI-B43-RG</code>.</td>
+</tr>
+<tr class="odd">
+<td>Type on an invalid code</td>
+<td><code>Z01</code></td>
+<td><code>UNU-Z99-AA</code></td>
+<td><code>UNU-Z00-AA</code></td>
+<td>Type <code>RG</code>: no type is inferred from a code that doesn’t exist.</td>
+</tr>
+<tr class="even">
+<td>First character not a letter</td>
+<td><code>052</code>, <code>000</code></td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>UNU-052-RG</code></td>
+<td>Code crosswalk only (<code>052</code> → O52), else unresolved. <code>000</code> is treated as missing.</td>
+</tr>
+<tr class="odd">
+<td>Missing</td>
+<td>blank</td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>UNU-Z99-RG</code></td>
+<td><code>NA</code>, so missing stays distinguishable from unresolved.</td>
+</tr>
+</tbody>
+</table>
+<p>Beyond the code itself, <code>nteev2_clean()</code> adds:</p>
+<ul>
+<li><strong>Extra output columns:</strong> <code>ntee_kind</code>, <code>resolution_method</code> and <code>resolution_confidence</code> for every row.</li>
+<li><strong>Two crosswalks:</strong>
+<ul>
+<li>a code-level one, applied to every org carrying a raw code;</li>
+<li>an org-level one, the EIN crosswalk of 107,023 decisions from history and mission review.</li>
+</ul></li>
+</ul>
+</section>
+<section id="validation" class="level3" data-number="11.5">
+<h3 data-number="11.5" class="anchored" data-anchor-id="validation"><span class="header-section-number">11.5</span> Validation</h3>
+<p><code>scripts/14_test_nteev2_clean.R</code> runs 22 edge-case tests; all pass.</p>
+<p>Wherever the input is a valid code, a common code or a valid code with a modifier, the converter matches NCCS’s published NTEE-V2 on <strong>100.0%</strong> of 3,065,169 rows (legacy 2022-08 and IRS 2026-07 files). Every difference is one of the cases in the table above, by design.</p>
+</section>
+</section>
+<section id="sec-plan" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="sec-plan"><span class="header-section-number">12</span> Review waves W1–W3: how they were run</h2>
+<p>The remaining orgs that need judgment were sent to LLM review <strong>by problem, then by EIN</strong>. <code>scripts/29_review_plan.R</code> gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in <a href="../prompts/README.md"><code>prompts/</code></a>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 2%">
-<col style="width: 61%">
-<col style="width: 4%">
+<col style="width: 77%">
+<col style="width: 12%">
 <col style="width: 8%">
-<col style="width: 8%">
-<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Wave</th>
 <th style="text-align: left;">Contents</th>
-<th style="text-align: right;">EINs</th>
+<th style="text-align: right;">EINs still to review</th>
 <th style="text-align: right;">With programs</th>
-<th style="text-align: right;">Batches of 400</th>
-<th style="text-align: right;">Est. tokens (M, Sonnet)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">W1</td>
-<td style="text-align: left;">Cross-major conflicts, low confidence, with text</td>
-<td style="text-align: right;">47,169</td>
-<td style="text-align: right;">28,152</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: right;">27.1</td>
+<td style="text-align: left;">Cross-major conflicts, hybrid rule at low confidence, with text (brief C)</td>
+<td style="text-align: right;">808</td>
+<td style="text-align: right;">108</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">W2</td>
-<td style="text-align: left;">Cross-major conflicts, medium confidence, with text</td>
-<td style="text-align: right;">59,137</td>
-<td style="text-align: right;">38,737</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">34.7</td>
+<td style="text-align: left;">Cross-major conflicts, hybrid rule at medium confidence, with text (brief C)</td>
+<td style="text-align: right;">881</td>
+<td style="text-align: right;">152</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">W3</td>
-<td style="text-align: left;">Re-reviews with programs: mission-coded at medium/low, still uncoded, weaker invalid-code fixes with text</td>
-<td style="text-align: right;">3,941</td>
-<td style="text-align: right;">3,091</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">2.4</td>
+<td style="text-align: left;">Everything else flagged that has text: mission-only codes, the 290 uncoded, same-major conflicts, weaker invalid-code fixes (brief D)</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">29</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">W4</td>
-<td style="text-align: left;">No text: no review possible</td>
-<td style="text-align: right;">307,785</td>
+<td style="text-align: left;">No mission or program text: no review possible</td>
+<td style="text-align: right;">307,786</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.0</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><strong>Order.</strong> Waves are ranked by expected gain per reviewed row.</p>
-<ul>
-<li><strong>W1:</strong> the hybrid rule is about 57% acceptable on low-confidence cross-major conflicts.</li>
-<li><strong>W2:</strong> about 62% on medium.</li>
-<li><strong>W3:</strong> small, and runs in parallel.</li>
-<li><strong>W4:</strong> keeps its rule-based codes. It should be re-queued when a new filing adds mission or program text (not automated yet). Its no-code orgs (category 4) can only wait for filings.</li>
-</ul>
+<p>The table counts only EINs <strong>not yet reviewed</strong>, so after a full run W1–W3 are near zero.</p>
 <p><strong>Procedure for each wave:</strong></p>
-<ol start="0" type="1">
-<li><strong>Model calibration (done; use Sonnet).</strong> Haiku reviewed the same 800 programs-test orgs with the same brief (<code>output/adjudication/calibration/CALIBRATION_SUMMARY.md</code>).
+<ol type="1">
+<li><strong>Model.</strong> Sonnet. Haiku was about 7 points worse on the same 800 orgs, and a Haiku-first cascade would save only about 16% of tokens (<code>output/adjudication/calibration/CALIBRATION_SUMMARY.md</code>).</li>
+<li><strong>Test batch.</strong> One batch, plus a 30-row spot-check by a separate agent, before the wave is launched. The W2 test found 27/30 acceptable: two misses were trade associations where the reviewer put the right code (S41) in <code>none_fit_alternative</code> but kept a weaker candidate as <code>best</code>. W3 found 30/30.</li>
+<li><strong>Fix the brief, then launch.</strong> The brief now says to leave <code>best</code> empty when a clearly better code exists, and adds the 501(c)(6) → S41 note. The batches run 16 at a time; after each group of 15 batches, a checker re-judges 2 rows per batch.</li>
+<li><strong>Merge</strong> with <code>27_cat2_review_merge.R</code>:
 <ul>
-<li>A blind arbiter on the 121 disagreements backed Sonnet 81 times and Haiku 23, so Haiku is about <strong>7 points worse</strong>. The threshold was 3.</li>
-<li>Haiku anchors on the historical candidates: 75 of its 81 losses kept an old code where Sonnet wrote in a better one.</li>
-<li>Haiku’s high-confidence answers match Sonnet’s quality, but a Haiku-first cascade would cut cost only about 16%. The Haiku pass used nearly as many tokens.</li>
-<li>So W1–W3 use Sonnet.</li>
+<li>Codes are validated against the lookup.</li>
+<li>Two known reviewer errors are fixed: credit unions → W61, and 501(c)(8) Y42 → Y41.</li>
+<li>The answer is <code>none_fit_alternative</code> whenever it is filled, else <code>best</code>. A blind arbiter on 60 W1 rows where both were filled preferred the alternative 49 times; both were fine 11 times; <code>best</code> was never better.</li>
 </ul></li>
-<li><strong>Build inputs</strong> with <code>Rscript scripts/29_review_plan.R W1 &lt;n&gt;</code>.
-<ul>
-<li>Each 400-row batch carries name, subsection, mission (600 characters), programs (900 characters, blank if none) and shuffled candidates with definitions.</li>
-<li>W1–W2 use <code>REVIEW_BRIEF_progs.md</code>. W3 rows for uncoded orgs have no candidates, so W3 uses the category 3 open-coding brief with programs added.</li>
-</ul></li>
-<li><strong>Review</strong> in groups of about 10 batches, one subagent per batch, judged by hand without keyword scripts.
-<ul>
-<li>Each group includes 20 rows duplicated from another batch, to keep measuring run-to-run agreement.</li>
-</ul></li>
-<li><strong>Quality control</strong> after each group:
-<ul>
-<li>Validate codes against the lookup.</li>
-<li>Apply the known fixes: credit unions W61, 501(c)(8) Y41, x00 handling.</li>
-<li>Spot-check 25 rows by hand.</li>
-<li>Send rows where the duplicate reviews disagree to an arbiter.</li>
-</ul></li>
-<li><strong>Merge</strong> into <code>reviewed_cat2.csv</code> with the same rules as <a href="#sec-experiment" class="quarto-xref">Section 10</a>, then rebuild with <code>scripts/19_ntee_best.R</code> and update the counts here.</li>
-<li><strong>Stop rule:</strong> if a group’s spot-check falls below 80% acceptable, pause and revise the brief before continuing.</li>
+<li><strong>Rebuild</strong> <code>ntee_best</code>. Reviewed answers outrank both the rules and the earlier mission-only reviews.</li>
 </ol>
-<p><strong>Run as a workflow:</strong> at 266 batches, W1–W2 need a scripted multi-agent workflow rather than hand-launched subagents. Each group is a checkpoint where results can be inspected before spending more.</p>
-</section>
-<section id="reproducing" class="level2" data-number="12">
-<h2 data-number="12" class="anchored" data-anchor-id="reproducing"><span class="header-section-number">12</span> Reproducing</h2>
-<p>Scripts are in <code>scripts/</code>; the 54 GB DuckDB database and raw downloads are not in the repo.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th>Step</th>
-<th>Script</th>
+<th style="text-align: left;">Wave</th>
+<th style="text-align: right;">Rows re-judged</th>
+<th style="text-align: right;">Acceptable</th>
+<th style="text-align: left;">Rate</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Download and load BMF files; build <code>bmf_long</code></td>
-<td><code>01_download.sh</code>, <code>02_load_sources.R</code>, <code>02b_hashes.R</code>, <code>03_build_long.R</code></td>
+<td style="text-align: left;">W1</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: left;">95.3%</td>
 </tr>
 <tr class="even">
-<td>Classify codes, evidence ladder, mission tables</td>
-<td><code>07_reconcile_evidence.R</code> – <code>11_count_review.R</code></td>
+<td style="text-align: left;">W2</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: left;">96.9%</td>
 </tr>
 <tr class="odd">
-<td>Reviewer bundle and crosswalks</td>
-<td><code>12_reviewer_bundle.R</code>, <code>13_build_xwalks.R</code></td>
-</tr>
-<tr class="even">
-<td>Code histories and conflict rules</td>
-<td><code>16_adjudicate_conflicts.R</code>, <code>17_score_rules_workflow.R</code>, <code>18_mixed_valid_invalid.R</code></td>
-</tr>
-<tr class="odd">
-<td>Category 3 mission review</td>
-<td><code>20_cat3_review_input.R</code>, <code>21_cat3_merge.R</code></td>
-</tr>
-<tr class="even">
-<td>Cross-major pilot and subsection rule</td>
-<td><code>22_cat2_pilot_input.R</code>, <code>23_score_pilot.R</code></td>
-</tr>
-<tr class="odd">
-<td>Program text and the programs test</td>
-<td><code>24_efile_programs.R</code>, <code>25_programs_test_input.R</code>, <code>26_score_programs_test.R</code></td>
-</tr>
-<tr class="even">
-<td>Merge reviewed answers</td>
-<td><code>27_cat2_review_merge.R</code></td>
-</tr>
-<tr class="odd">
-<td><strong>Build <code>ntee_best</code></strong></td>
-<td><code>19_ntee_best.R</code></td>
-</tr>
-<tr class="even">
-<td>Tables for this guide; review plan</td>
-<td><code>28_workflow_guide_tables.R</code>, <code>29_review_plan.R</code></td>
+<td style="text-align: left;">W3</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: left;">97.9%</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+<p>Spot-check problems are listed in <code>output/review_plan/spot_check_problems.csv</code>. The recurring ones:</p>
+<ul>
+<li>trade associations given an industry code instead of S41;</li>
+<li>church-run services coded X20 instead of the service they provide;</li>
+<li>support organizations coded to philanthropy (T) instead of the field they serve.</li>
+</ul>
+</section>
+<section id="sec-reproduce" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="sec-reproduce"><span class="header-section-number">13</span> Reproducing and versions</h2>
+<p>The full pipeline is in <a href="../PIPELINE.md"><code>PIPELINE.md</code></a>, stage by stage: sources, database, audit, EIN profile, routing, crosswalks, solution, deliverables. Each stage lists its scripts, inputs and outputs. <code>Rscript run_pipeline.R &lt;stage&gt;</code> runs one stage. The raw downloads (168 GB) and the DuckDB database (88 GB) are not in the repository.</p>
+<p><strong>Sources.</strong> <code>sources/source_manifest.csv</code> lists every input file with its URL, size, SHA-256 and update policy:</p>
+<ul>
+<li><strong>Frozen:</strong> NCCS legacy extracts, never re-downloaded. A changed hash is an error.</li>
+<li><strong>Append-only:</strong> IRS monthly archive, NCCS processed monthly, e-file tax years. New vintages are probed and added.</li>
+<li><strong>Mutable:</strong> IRS <code>eo1–4</code>, the NCCS unified BMF, the NTEE-resolved crosswalk. Same URL, new content. The hash shows whether it changed.</li>
+</ul>
+<p><code>scripts/01_fetch_sources.R check</code> reports what is new or changed against the manifest. <code>download</code> fetches it and logs old and new hashes in <code>sources/fetch_log/</code>.</p>
+<p><strong>Versions.</strong> Three labels tie a result to its inputs:</p>
+<ul>
+<li><strong>Data vintage</strong> (2026-12): the month of the latest source file.</li>
+<li><strong>Build version</strong> (v3-2026-12-17): one run of <code>19_ntee_best.R</code>. It is stored in every row of <code>ntee_best</code>.</li>
+<li><strong>Source manifest hash</strong> (cedd92330863…): a SHA-256 of every input file’s hash.</li>
+</ul>
+<p>The R package <code>nteefix</code> carries all three in its <code>DESCRIPTION</code>; <code>nteefix::nteefix_version()</code> returns them. A new data vintage, or a rule change that alters codes, is a minor version bump.</p>
+<p><strong>LLM steps.</strong> Review is the only step that a rerun can’t reproduce exactly. The reviewed files are committed (<code>output/review_plan/W*/reviewed_*.csv</code>, <code>output/adjudication/</code>, <code>output/mission_review/</code>), so a rebuild reuses them. Only orgs not yet reviewed go to new waves. The briefs are in <code>prompts/</code>.</p>
 </section>
 
 </main>

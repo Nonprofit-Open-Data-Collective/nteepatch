@@ -15,7 +15,7 @@
 # Writes table ntee_best and output/ntee_best/ (parquet + summary CSVs).
 suppressPackageStartupMessages({ library(DBI); library(duckdb) })
 ROOT <- "D:/BMF_NTEE_AUDIT"; OUT <- file.path(ROOT, "output/ntee_best"); dir.create(OUT, showWarnings = FALSE)
-VERSION <- "v2-2026-12-17"
+VERSION <- "v3-2026-12-17"
 con <- dbConnect(duckdb(), file.path(ROOT, "bmf_ntee_audit.duckdb"))
 on.exit(dbDisconnect(con, shutdown = TRUE))
 dbExecute(con, sprintf("SET temp_directory='%s'", file.path(ROOT, "tmp"))); dbExecute(con, "SET memory_limit='24GB'")
@@ -115,8 +115,8 @@ WITH j AS (
   LEFT JOIN ein_bundle b USING (ein2) LEFT JOIN efile_mission m USING (ein2) LEFT JOIN c3rev r USING (ein2) LEFT JOIN c2rev r2 USING (ein2)),
 c AS (
   SELECT *,
-    CASE WHEN b_basis = 'mission review' AND b_conf IN ('high','medium') THEN 'review'
-         WHEN c2_code IS NOT NULL THEN 'c2'
+    CASE WHEN c2_code IS NOT NULL THEN 'c2'   -- category 2/3 reviews with program text (scripts 22-29) take precedence
+         WHEN b_basis = 'mission review' AND b_conf IN ('high','medium') THEN 'review'
          WHEN h_fld IS NOT NULL THEN 'history'
          WHEN b_code IS NOT NULL AND b_basis <> 'fallback' AND b_code <> 'Z99' THEN 'bundle'
          WHEN c3_code IS NOT NULL THEN 'c3'
@@ -134,7 +134,7 @@ SELECT ein2,
            WHEN 'review' THEN 'mission review (' || coalesce(reviewer, 'claude-subagent') || ')'
            WHEN 'bundle' THEN 'invalid code resolved: ' || b_basis
            WHEN 'c3' THEN 'mission review, uncoded org (' || c3_reviewer || ')'
-           WHEN 'c2' THEN c2_source || ', conflicting codes (' || c2_reviewer || ')'
+           WHEN 'c2' THEN c2_source || CASE WHEN conflict_class LIKE 'conflict%%' THEN ', conflicting codes' ELSE '' END || ' (' || c2_reviewer || ')'
            WHEN 'none' THEN CASE WHEN c3_reviewed THEN 'mission reviewed: too vague to code'
                             WHEN any_code THEN 'no usable code (only invalid or Z99)' ELSE 'never coded' END END AS method,
   CASE src WHEN 'history' THEN h_conf WHEN 'none' THEN 'none' WHEN 'c3' THEN c3_conf WHEN 'c2' THEN c2_conf ELSE b_conf END AS confidence,
@@ -163,7 +163,7 @@ x(sprintf("UPDATE ntee_best SET
   version = '%s'", VERSION))
 
 cnt <- q("SELECT category, method_group, confidence, count(*) n_eins FROM (
-  SELECT category, confidence, CASE WHEN method LIKE 'subsection rule%%' THEN 'subsection rule (' || conflict_class || ')' WHEN method LIKE 'hybrid%%' THEN 'hybrid rule (' || conflict_class || ')' ELSE regexp_replace(method, ' \\(.*$', '') END method_group
+  SELECT category, confidence, CASE WHEN method LIKE 'subsection rule%%' THEN 'subsection rule (' || conflict_class || ')' WHEN method LIKE 'hybrid%%' THEN 'hybrid rule (' || conflict_class || ')' WHEN method LIKE '%%, wave W%%' THEN regexp_replace(regexp_replace(method, ', wave W[0-9]', ''), ' \\(.*$', '') ELSE regexp_replace(method, ' \\(.*$', '') END method_group
   FROM ntee_best) GROUP BY ALL ORDER BY 1, 4 DESC")
 cnt$pct <- round(100 * cnt$n_eins / sum(cnt$n_eins), 2)
 print(cnt, row.names = FALSE)

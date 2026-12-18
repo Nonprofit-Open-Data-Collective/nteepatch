@@ -37,7 +37,7 @@ dbExecute(con, "
 CREATE OR REPLACE TEMP TABLE ein_route AS
 SELECT b.ein2, b.category, b.confidence, b.method, b.conflict_class, b.has_mission, f.*  EXCLUDE (ein2),
   CASE
-    WHEN b.best_ntee IS NULL OR b.method LIKE 'mission review, uncoded org%' THEN '5 none'
+    WHEN b.best_ntee IS NULL OR (b.conflict_class IS NULL AND (b.method LIKE 'mission review, uncoded org%' OR b.method LIKE '%, wave W%')) THEN '5 none'
     WHEN b.conflict_class LIKE 'conflict%' THEN '4 inconsistent'
     WHEN b.method LIKE 'mission review (%' OR b.method LIKE 'invalid code resolved%'
       THEN CASE WHEN b.confidence = 'high' THEN '2 invalid, reliable fix' ELSE '3 invalid, weaker fix' END
@@ -47,10 +47,12 @@ SELECT b.ein2, b.category, b.confidence, b.method, b.conflict_class, b.has_missi
   CASE
     WHEN b.best_ntee IS NULL THEN regexp_replace(b.method, ' \\(.*$', '')
     WHEN b.method LIKE 'mission review, uncoded org%' THEN 'coded from mission'
+    WHEN b.conflict_class IS NULL AND b.method LIKE '%, wave W%' THEN 'coded from mission + programs'
     WHEN b.conflict_class LIKE 'conflict%' THEN
       CASE WHEN b.method LIKE 'hybrid%' THEN 'hybrid rule' WHEN b.method LIKE 'subsection%' THEN 'subsection rule'
            ELSE regexp_replace(b.method, '(;| \\(|, conflicting).*$', '') END
     WHEN b.method LIKE 'invalid code resolved%' THEN regexp_replace(b.method, 'invalid code resolved: ', '')
+    WHEN b.method LIKE '%, wave W%' THEN 'mission + programs review'
     WHEN b.method LIKE 'mission review (%' THEN 'mission review of ambiguous code'
     WHEN coalesce(f.n_mod + f.n_spec_final + f.n_five + f.n_spec_pad + f.n_bad, 0) = 0 THEN 'single valid code'
     WHEN f.n_spec_final + f.n_five > 0 THEN 'specialty code decoded with NTEEFINAL'

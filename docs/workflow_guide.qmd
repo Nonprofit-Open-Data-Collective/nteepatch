@@ -1,6 +1,6 @@
 ---
 title: "Best-guess NTEE codes for every EIN: workflow guide"
-subtitle: "Inputs, decision rules, evidence and results for `ntee_best` (v2-2026-12-17)"
+subtitle: "Inputs, decision rules, evidence and results for `ntee_best` (v3-2026-12-17)"
 date: 2026-12-17
 format:
   html:
@@ -48,7 +48,7 @@ This guide documents how the table is built, in three parts:
 2. **Routing**: how each EIN is sent to one of five scenarios, according to the state of its code history.
 3. **Decision rules by scenario**: for each scenario, the evidence used and the rule that follows from it, with results.
 
-The final section is the plan for reviewing the orgs that are still flagged.
+The last sections cover the NTEE-V2 converter, how the LLM review waves were run and checked, and how to reproduce the build.
 
 ::: {.callout-note}
 All mission reviews, crosswalk decisions and arbiter verdicts described here were made by Claude subagents (AI), not people. They are tagged `claude-subagent …` in the data. Spot-checks support them, but they need human review before production use.
@@ -243,7 +243,8 @@ d <- x[, c("raw_code", "ntee_code", "org_type", "method", "evidence", "confidenc
 names(d) <- c("Raw", "Fixed", "Type", "Pattern", "Evidence", "Confidence"); kt(d)
 ```
 
-- **Letter O keyed as zero** (`052` → O52). All 14 orgs coded `052` are Ohio State University 4-H clubs, and 3,279 sibling EINs in the same group carry O52. The same pattern covers the few other `0xx` codes (`r f(sum(read.csv(file.path(G, "ev_letter_o.csv"))$n_eins))` EINs in all): read the leading zero as the letter O. These orgs rarely have other codes to confirm the fix, so the evidence is the mission check, not history.
+- **Zero keyed for the letter O** (`052` → O52). All 14 orgs coded `052` are Ohio State University 4-H clubs, and 3,279 sibling EINs in the same group carry O52, so this crosswalk row substitutes O52 for all of them. The evidence is the mission check, not history: these orgs have no other codes. The substitution is **not** applied to other leading-zero codes. The other `0xx` codes (`r f(sum(read.csv(file.path(G, "ev_letter_o.csv"))$n_eins) - 14)` EINs) are too few and too mixed to support a rule, so they are dropped from the history like other invalid codes.
+- **Letter O keyed for zero** is a separate rule in the converter (@sec-nteev2): a letter O inside the digit positions (`O5O`, `B3O`) is read as 0, if the result is a valid code. It applies to only a handful of rows.
 - **High-confidence rows** cover typos with 100% mission agreement (X26, beekeepers, 20/20), chapter families (N5XC doll clubs, 62/62) and truncated stubs (X2, B2, O5). They are applied to all orgs and land in category 1. The `invalid code resolved` paths in scenario 2 come from these rows plus mission reviews rated high.
 
 **Result.** All scenario 2 orgs are category 1, high confidence.
@@ -458,66 +459,156 @@ The rule for each of the 2,000 pilot orgs (`scripts/27_cat2_review_merge.R`):
 2. **The other 1,200:** take the mission-only pilot answer.
 3. **Uninformative text** (rated `none`; 48 orgs): no reviewed answer; the rule-based code stays.
 
-An answer is the reviewer's best candidate, or its write-in code when no candidate fit, with the reviewer's type and confidence. High-confidence answers go to category 1; medium and low stay in category 2.
+An answer is the reviewer's write-in code (`none_fit_alternative`) when one is filled, and otherwise its best candidate, with the reviewer's type and confidence (see @sec-plan for why the write-in wins). High-confidence answers go to category 1; medium and low stay in category 2. In `ntee_best`, a mission + programs answer (pilot or wave) outranks an earlier mission-only review of the same org, and both outrank the rules.
 
 **Implication:** program text should accompany every further review. It exists for 63% of category 2 orgs with a mission. It also exists for 2,497 orgs already coded from mission alone (category 3 reviews at medium or low) and for 49 of the 290 still uncoded.
 
-## Remaining review: batching plan {#sec-plan}
+## NTEE-V2 conversion: what changed and where it applies {#sec-nteev2}
 
-Built by `scripts/29_review_plan.R`, which writes `output/review_plan/manifest.csv`: one row per EIN with its wave and batch. Orgs already reviewed are excluded.
+### Two places NTEE-V2 is produced
+
+1. **`ntee_best$nteev2`, the final column.** It is assembled directly from the chosen `best_ntee` and `org_type` (`scripts/19_ntee_best.R`, macro `nteev2_sub`) as `SUBSECTOR-CODE-TYPE`:
+   - **Subsector:** from the first letter of the field, with `UNI` for B40–B43 and B50, and `HOS` for E20–E22 and E24.
+   - **Code:** the 3-character field.
+   - **Type:** the org type.
+
+   **It does not re-run any raw-code heuristics.** The source choice, padding, crosswalks and invalid-code handling below all happen upstream, when each raw observation becomes a field and type in the org's history, or in the review that picked the code. By this point every input is already a valid field and a valid type. An org with no usable code gets `NA` here, not `UNU-Z99-RG`.
+2. **`nteev2_clean()`** (`scripts/nteev2_clean.R`) converts any raw code column row by row: one BMF file, or one raw value. It is the stand-alone version of the same rules. The SQL pipeline behind `ntee_best` applies the same rules in its own macros (`ntee_kind`, `spec_field`, `as_field`, …) and adds org-level evidence that a single row can't see, such as other years' `NTEEFINAL`, the org's history, and reviews.
+
+### Rules that depend on the input source
+
+`nteev2_clean(ntee, source_type, companion, ein)` takes the source explicitly, because the same raw string means different things in different files:
+
+| `source_type` | Input | What changes |
+|---|---|---|
+| `legacy_nteecc` | Legacy NCCS `NTEECC`, optionally with the same-row `NTEEFINAL` as `companion` | A 4-character specialty code (`B117`) is decoded from the companion `NTEEFINAL` (`B1170` → B70, MS) **before** any padding. Without a companion it is padded. |
+| `legacy_nteefinal` | Legacy 5-character `NTEEFINAL` itself | Decoded directly: letter + characters 4–5 when it is a specialty code (`I0360` → I60, PA), otherwise the first 3 characters. Codes not in the lookup fall back to the NCCS legacy 5-character crosswalk. |
+| `irs` | IRS `NTEE_CD` | There is no `NTEEFINAL` in IRS files, so a companion is ignored, with a warning. A 4-character specialty code can only be padded and validated, or resolved through the EIN crosswalk built from the org's legacy history (`ein crosswalk: history: NTEEFINAL`). |
+
+In the `ntee_best` pipeline the same distinction holds:
+
+- **Legacy specialty codes:** use the same-row `NTEEFINAL`, then the org's `NTEEFINAL` from other years.
+- **IRS-era specialty codes:** padded only, and kept only when the padded code is valid. They are high confidence when a plain valid code confirms the field, and medium otherwise (scenario 3).
+
+### Rule order in `nteev2_clean()`
+
+The first rule that applies wins. Each row records `resolution_method` and `resolution_confidence`.
+
+| # | Rule | Example | Confidence |
+|---|---|---|---|
+| 0 | Missing | blank → `NA` | none |
+| 1 | Valid 3-character code; common codes 01–19 → x00 with type | `X20`; `B11` → B00 MS | high |
+| 2 | Valid code plus a 4th character → drop the 4th character | `E22I` → E22 | high |
+| 3 | 5-character code (`NTEEFINAL`) | `S0341` → S41 PA | high (medium if it falls back to x00) |
+| 4 | Legacy 4-character specialty code with same-row `NTEEFINAL` | `B117` + `B1170` → B70 MS | high |
+| 5 | EIN crosswalk: reviewed or history-based decision for this org | | as recorded |
+| 6 | Code crosswalk: typos, chapter families, undocumented codes | `052` → O52; `P72` → P70 | high / medium |
+| 7 | 4-character specialty code padded and validated, else x00 | `B117` → B70 MS | low |
+| 8 | Stub: 2 characters padded and validated; 1 character → x00 | `X2` → X20 | medium / low |
+| 9 | Letter O keyed for zero in the digit positions | `O5O` → O50 | medium |
+| 10 | Undefined common code → x00, type RG; `Z0x` → Z99 | `B04` → B00 | low |
+| 11 | Otherwise unresolved | `G8XZ` → `UNU-Z99-RG` | none |
+
+Input is normalized first: text after the first comma is cut, other non-alphanumerics are dropped, and case is upper. Placeholder strings (`INVALID`, `UNDEFINED`, `0`, `000`, …) become missing. The raw input is always returned unchanged in `ntee_orig`.
+
+### Changes from the NCCS and fiscal functions
+
+NCCS's `transform_ntee_code()` and fiscal's `get_nteev2()` were run on more than 6,700 distinct raw codes (`output/nteev2_edge_case_rules.md`). They agree on valid codes, 4th-character modifiers, common codes, university and hospital codes, and blanks. Where they differ, `nteev2_clean()` does this:
+
+| Case | Example | NCCS | fiscal | `nteev2_clean()` |
+|---|---|---|---|---|
+| 4-character specialty code (~200k rows per file) | `B117` | `EDU-B00-MS` (field lost) | `EDU-B70-MS` (padded, unvalidated) | `NTEEFINAL` first (same row, or other years in the pipeline), then padded **and validated**, then x00. `S034` → S41 from `S0341`, where padding gives S40. |
+| Specialty org serving a university or hospital | `B1143` | `EDU-B43-MS` | `UNI-B43-MS` | **UNI / HOS** (fiscal's reading, by decision). Filter on type `RG` to drop support orgs. |
+| 3-character code not in the lookup | `P72`, `X26` | `UNU-Z99-RG` | `HMS-P72-RG` (non-existent code) | Code or EIN crosswalk (`P72` → P70 medium; `X26` → K26 high). Otherwise unresolved. In `ntee_best`, dropped from the history when the org has valid codes. |
+| 4-character code whose first 3 aren't valid | `B71Z`, `T00Z` | `UNU-Z99-RG` | `EDU-B71-RG`; `PSB-TZ0-RG` (malformed) | Crosswalk, EIN crosswalk or letter-O rule, else unresolved. Never emits a code that isn't in the lookup. |
+| 1–2 character stub | `X2`, `B1` | `REL-X20-RG`; `UNU-Z99-RG` | `REL-X2-MT`; `EDU-B1-AA` | Padded and validated (NCCS-like): `X2` → X20, medium. A single letter → x00, low. |
+| Punctuation | `E01,` | `HEL-E00-AA` | `HEL-E,0-AA` | Cut at the comma first (NCCS-like). |
+| Undefined common code (04, 06–10, 13–18) | `B04` | `UNU-Z99-RG` | `EDU-B00-RG` | x00, type RG, low (fiscal-like). `Z0x` → Z99. |
+| 5-character non-specialty code not in the NCCS crosswalk | `B4310` | `UNU-B00-RG` (NCCS bug) | `UNI-B43-RG` | First 3 characters when valid: `UNI-B43-RG`. |
+| Type on an invalid code | `Z01` | `UNU-Z99-AA` | `UNU-Z00-AA` | Type `RG`: no type is inferred from a code that doesn't exist. |
+| First character not a letter | `052`, `000` | `UNU-Z99-RG` | `UNU-052-RG` | Code crosswalk only (`052` → O52), else unresolved. `000` is treated as missing. |
+| Missing | blank | `UNU-Z99-RG` | `UNU-Z99-RG` | `NA`, so missing stays distinguishable from unresolved. |
+
+Beyond the code itself, `nteev2_clean()` adds:
+
+- **Extra output columns:** `ntee_kind`, `resolution_method` and `resolution_confidence` for every row.
+- **Two crosswalks:**
+  - a code-level one, applied to every org carrying a raw code;
+  - an org-level one, the EIN crosswalk of 107,023 decisions from history and mission review.
+
+### Validation
+
+`scripts/14_test_nteev2_clean.R` runs 22 edge-case tests; all pass.
+
+```{r}
+m <- read.csv("../output/30_nteev2_clean_methods.csv")
+v <- m[m$resolution_method %in% c("valid code", "common code -> x00", "4th character dropped"), ]
+```
+
+Wherever the input is a valid code, a common code or a valid code with a modifier, the converter matches NCCS's published NTEE-V2 on **`r p(sum(v$agree_nccs) / sum(v$nccs_present))`** of `r f(sum(v$nccs_present))` rows (legacy 2022-08 and IRS 2026-07 files). Every difference is one of the cases in the table above, by design.
+
+## Review waves W1–W3: how they were run {#sec-plan}
+
+The remaining orgs that need judgment were sent to LLM review **by problem, then by EIN**. `scripts/29_review_plan.R` gives every flagged org a wave, by the problem it has. Each wave is then split into batches of 400 EINs, in hash order, so every batch is a random draw from its wave. The briefs and run instructions are in [`prompts/`](../prompts/README.md).
 
 ```{r}
 s <- read.csv("../output/review_plan/plan_summary.csv")
-s$what <- c(W1 = "Cross-major conflicts, low confidence, with text",
-            W2 = "Cross-major conflicts, medium confidence, with text",
-            W3 = "Re-reviews with programs: mission-coded at medium/low, still uncoded, weaker invalid-code fixes with text",
-            W4 = "No text: no review possible")[s$wave]
-d <- s[, c("wave", "what", "n_eins", "with_programs", "batches", "est_sonnet_tokens_M")]
-names(d) <- c("Wave", "Contents", "EINs", "With programs", "Batches of 400", "Est. tokens (M, Sonnet)"); kt(d)
+s$what <- c(W1 = "Cross-major conflicts, hybrid rule at low confidence, with text (brief C)",
+            W2 = "Cross-major conflicts, hybrid rule at medium confidence, with text (brief C)",
+            W3 = "Everything else flagged that has text: mission-only codes, the 290 uncoded, same-major conflicts, weaker invalid-code fixes (brief D)",
+            W4 = "No mission or program text: no review possible")[s$wave]
+d <- s[, c("wave", "what", "n_eins", "with_programs")]
+names(d) <- c("Wave", "Contents", "EINs still to review", "With programs"); kt(d)
 ```
 
-**Order.** Waves are ranked by expected gain per reviewed row.
-
-- **W1:** the hybrid rule is about 57% acceptable on low-confidence cross-major conflicts.
-- **W2:** about 62% on medium.
-- **W3:** small, and runs in parallel.
-- **W4:** keeps its rule-based codes. It should be re-queued when a new filing adds mission or program text (not automated yet). Its no-code orgs (category 4) can only wait for filings.
+The table counts only EINs **not yet reviewed**, so after a full run W1–W3 are near zero.
 
 **Procedure for each wave:**
 
-0. **Model calibration (done; use Sonnet).** Haiku reviewed the same 800 programs-test orgs with the same brief (`output/adjudication/calibration/CALIBRATION_SUMMARY.md`).
-   - A blind arbiter on the 121 disagreements backed Sonnet 81 times and Haiku 23, so Haiku is about **7 points worse**. The threshold was 3.
-   - Haiku anchors on the historical candidates: 75 of its 81 losses kept an old code where Sonnet wrote in a better one.
-   - Haiku's high-confidence answers match Sonnet's quality, but a Haiku-first cascade would cut cost only about 16%. The Haiku pass used nearly as many tokens.
-   - So W1–W3 use Sonnet.
-1. **Build inputs** with `Rscript scripts/29_review_plan.R W1 <n>`.
-   - Each 400-row batch carries name, subsection, mission (600 characters), programs (900 characters, blank if none) and shuffled candidates with definitions.
-   - W1–W2 use `REVIEW_BRIEF_progs.md`. W3 rows for uncoded orgs have no candidates, so W3 uses the category 3 open-coding brief with programs added.
-2. **Review** in groups of about 10 batches, one subagent per batch, judged by hand without keyword scripts.
-   - Each group includes 20 rows duplicated from another batch, to keep measuring run-to-run agreement.
-3. **Quality control** after each group:
-   - Validate codes against the lookup.
-   - Apply the known fixes: credit unions W61, 501(c)(8) Y41, x00 handling.
-   - Spot-check 25 rows by hand.
-   - Send rows where the duplicate reviews disagree to an arbiter.
-4. **Merge** into `reviewed_cat2.csv` with the same rules as @sec-experiment, then rebuild with `scripts/19_ntee_best.R` and update the counts here.
-5. **Stop rule:** if a group's spot-check falls below 80% acceptable, pause and revise the brief before continuing.
+1. **Model.** Sonnet. Haiku was about 7 points worse on the same 800 orgs, and a Haiku-first cascade would save only about 16% of tokens (`output/adjudication/calibration/CALIBRATION_SUMMARY.md`).
+2. **Test batch.** One batch, plus a 30-row spot-check by a separate agent, before the wave is launched. The W2 test found 27/30 acceptable: two misses were trade associations where the reviewer put the right code (S41) in `none_fit_alternative` but kept a weaker candidate as `best`. W3 found 30/30.
+3. **Fix the brief, then launch.** The brief now says to leave `best` empty when a clearly better code exists, and adds the 501(c)(6) → S41 note. The batches run 16 at a time; after each group of 15 batches, a checker re-judges 2 rows per batch.
+4. **Merge** with `27_cat2_review_merge.R`:
+   - Codes are validated against the lookup.
+   - Two known reviewer errors are fixed: credit unions → W61, and 501(c)(8) Y42 → Y41.
+   - The answer is `none_fit_alternative` whenever it is filled, else `best`. A blind arbiter on 60 W1 rows where both were filled preferred the alternative 49 times; both were fine 11 times; `best` was never better.
+5. **Rebuild** `ntee_best`. Reviewed answers outrank both the rules and the earlier mission-only reviews.
 
-**Run as a workflow:** at 266 batches, W1–W2 need a scripted multi-agent workflow rather than hand-launched subagents. Each group is a checkpoint where results can be inspected before spending more.
+```{r}
+qc <- read.csv("../output/review_plan/spot_checks.csv")
+a <- aggregate(cbind(n_checked, n_acceptable) ~ wave, qc, sum)
+a$rate <- p(a$n_acceptable / a$n_checked)
+names(a) <- c("Wave", "Rows re-judged", "Acceptable", "Rate"); kt(a)
+```
 
-## Reproducing
+Spot-check problems are listed in `output/review_plan/spot_check_problems.csv`. The recurring ones:
 
-Scripts are in `scripts/`; the 54 GB DuckDB database and raw downloads are not in the repo.
+- trade associations given an industry code instead of S41;
+- church-run services coded X20 instead of the service they provide;
+- support organizations coded to philanthropy (T) instead of the field they serve.
 
-| Step | Script |
-|---|---|
-| Download and load BMF files; build `bmf_long` | `01_download.sh`, `02_load_sources.R`, `02b_hashes.R`, `03_build_long.R` |
-| Classify codes, evidence ladder, mission tables | `07_reconcile_evidence.R` – `11_count_review.R` |
-| Reviewer bundle and crosswalks | `12_reviewer_bundle.R`, `13_build_xwalks.R` |
-| Code histories and conflict rules | `16_adjudicate_conflicts.R`, `17_score_rules_workflow.R`, `18_mixed_valid_invalid.R` |
-| Category 3 mission review | `20_cat3_review_input.R`, `21_cat3_merge.R` |
-| Cross-major pilot and subsection rule | `22_cat2_pilot_input.R`, `23_score_pilot.R` |
-| Program text and the programs test | `24_efile_programs.R`, `25_programs_test_input.R`, `26_score_programs_test.R` |
-| Merge reviewed answers | `27_cat2_review_merge.R` |
-| **Build `ntee_best`** | `19_ntee_best.R` |
-| Tables for this guide; review plan | `28_workflow_guide_tables.R`, `29_review_plan.R` |
+## Reproducing and versions {#sec-reproduce}
+
+The full pipeline is in [`PIPELINE.md`](../PIPELINE.md), stage by stage: sources, database, audit, EIN profile, routing, crosswalks, solution, deliverables. Each stage lists its scripts, inputs and outputs. `Rscript run_pipeline.R <stage>` runs one stage. The raw downloads (168 GB) and the DuckDB database (88 GB) are not in the repository.
+
+**Sources.** `sources/source_manifest.csv` lists every input file with its URL, size, SHA-256 and update policy:
+
+- **Frozen:** NCCS legacy extracts, never re-downloaded. A changed hash is an error.
+- **Append-only:** IRS monthly archive, NCCS processed monthly, e-file tax years. New vintages are probed and added.
+- **Mutable:** IRS `eo1–4`, the NCCS unified BMF, the NTEE-resolved crosswalk. Same URL, new content. The hash shows whether it changed.
+
+`scripts/01_fetch_sources.R check` reports what is new or changed against the manifest. `download` fetches it and logs old and new hashes in `sources/fetch_log/`.
+
+```{r}
+mh <- readLines("../sources/source_manifest.sha256"); desc <- read.dcf("../nteefix/DESCRIPTION")
+```
+
+**Versions.** Three labels tie a result to its inputs:
+
+- **Data vintage** (`r desc[, "DataVintage"]`): the month of the latest source file.
+- **Build version** (`r desc[, "BuildVersion"]`): one run of `19_ntee_best.R`. It is stored in every row of `ntee_best`.
+- **Source manifest hash** (`r substr(mh, 1, 12)`…): a SHA-256 of every input file's hash.
+
+The R package `nteefix` carries all three in its `DESCRIPTION`; `nteefix::nteefix_version()` returns them. A new data vintage, or a rule change that alters codes, is a minor version bump.
+
+**LLM steps.** Review is the only step that a rerun can't reproduce exactly. The reviewed files are committed (`output/review_plan/W*/reviewed_*.csv`, `output/adjudication/`, `output/mission_review/`), so a rebuild reuses them. Only orgs not yet reviewed go to new waves. The briefs are in `prompts/`.

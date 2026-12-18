@@ -1,6 +1,6 @@
 "scenario","n_eins","pct"
 "1 consistent, valid",2868035,76.49
-"2 invalid, reliable fix",113834,3.04
-"3 invalid, weaker fix",5101,0.14
+"2 invalid, reliable fix",114033,3.04
+"3 invalid, weaker fix",4785,0.13
 "4 inconsistent",646816,17.25
-"5 none",115828,3.09
+"5 none",115945,3.09

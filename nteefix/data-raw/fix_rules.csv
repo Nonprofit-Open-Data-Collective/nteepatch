@@ -1,0 +1,18 @@
+rule,applies_to,confidence,evidence,n_checked,pct_acceptable,source
+single code in history,orgs that only ever held one valid code,high,by construction: the only valid code the IRS or NCCS ever recorded; not re-checked by review,,,
+4th-character modifier dropped,valid 3-character code + extra character (B20Z),high,97.4% of these orgs also carry the same 3-character code without the modifier,84028,97.4,output/workflow_guide/ev_path_confirmation.csv
+invalid code dropped; valid history used,orgs with valid codes plus an invalid one,high,the org's valid codes decide; the invalid code adds nothing,6617,100,output/workflow_guide/ev_path_confirmation.csv
+specialty code decoded with NTEEFINAL (E1),4-character specialty code with a 5-character NTEEFINAL,high,mission spot-check: 96% acceptable,25,96,output/28_confidence_by_fix.csv
+NTEEFINAL from another vintage (E2),specialty or invalid code whose org has NTEEFINAL in another year,high,mission spot-check: 96% acceptable,25,96,output/28_confidence_by_fix.csv
+specialty code padded; confirmed by a valid code,B117 -> B70 where the org also holds B70,high,padding agrees with a plain valid code in the org's history,2230,100,output/workflow_guide/ev_path_confirmation.csv
+specialty code padded; no confirmation (E5),B117 -> B70 with nothing else to confirm it,medium,mission spot-check: 88% acceptable; true last digit is 0 in 64% of NTEEFINAL pairs,25,88,output/28_confidence_by_fix.csv
+code-level crosswalk: typo or chapter family,"052 -> O52, X26 -> K26, N5XC -> N50, P2C -> P40",high,mission review of every org carrying the code (e.g. 14/14 Ohio 4-H clubs; 20/20 beekeepers; 62/62 doll clubs),,100,reference/xwalk/ntee_code_xwalk.csv
+code-level crosswalk: undocumented IRS code,"P72 -> P70, codes not in any NTEE list",medium,mission review of a sample of carriers; field clear but code a judgment call,,,reference/xwalk/ntee_code_xwalk.csv
+stub padded,X2 -> X20,high,mission spot-check: 96% acceptable,25,96,output/28_confidence_by_fix.csv
+undefined common code -> x00,"B04, S10",low,mission spot-check: 28% acceptable; kept only as a major-group placeholder,25,28,output/28_confidence_by_fix.csv
+group siblings,invalid code resolved from other EINs in the same group exemption,low,mission spot-check: 80% acceptable on 5 checked,5,80,output/28_confidence_by_fix.csv
+hybrid rule: same-major conflict,codes differ only below the major group,high,blind mission review: 87-89% acceptable,150,87,output/adjudication/rule_scores.csv
+hybrid rule: cross-major conflict,"mode if it holds >=80% of years, else latest code held 3+ years",medium / low,2000-org pilot: 59.8% acceptable (ceiling 88.2%),1935,59.8,output/adjudication/pilot2k/PILOT_SUMMARY.md
+subsection rule,non-501(c)(3) org whose candidates include the code its subsection implies,high (07: medium),pilot: 94% acceptable where it fires; 82% for all non-501(c)(3)s,308,94,output/adjudication/pilot2k/rule_scores_subsection.csv
+mission review (mission only),conflicts and uncoded orgs reviewed from the e-file mission,as rated by reviewer,programs test: mission-only answer acceptable ~7 points less often than mission + programs,800,,output/adjudication/programs_test/PROGRAMS_TEST_SUMMARY.md
+mission + programs review,"conflicts and weak codes reviewed from mission + Form 990 Part III programs (waves W1-W3)",as rated by reviewer,"W1-W3 spot-checks: 586 of 608 acceptable (96.4%); arbiter preferred it over mission-only 75 to 19",608,96.4,output/review_plan/spot_checks.csv

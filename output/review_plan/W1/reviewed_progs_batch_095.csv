@@ -1,0 +1,401 @@
+ein2,best,best_type,acceptable,none_fit_alternative,confidence,notes
+EIN-72-1327274,P20,RG,P20,P81,medium,Senior center; P81 more specific
+EIN-45-3110101,S20,RG,S20,B90,medium,Community development with after school academic support
+EIN-74-1611894,L41,RG,L41,,high,Homeless shelter and services
+EIN-32-0436873,B00,MS,B00,,high,Friends group funding school in Kenya
+EIN-75-2469048,P20,RG,P20,,medium,Info and referral clearinghouse for churches
+EIN-26-3147263,I60,PA,I60,,low,Police officers association; boilerplate mission
+EIN-36-3095979,B82,RG,B82,,high,Scholarships for advanced education
+EIN-84-1994330,N60,RG,N60,,high,Volleyball club
+EIN-27-4548961,B21,RG,B21;A25,,medium,School with child care and arts-based education
+EIN-13-3911845,A80,MS,A80,A51,medium,Supports manuscript research and conservation abroad
+EIN-41-2187038,,RG,,P40,medium,Maternity housing for pregnant women; no candidate fits
+EIN-47-1854699,,RG,,A62,high,Tap dance education
+EIN-26-4605633,N00,MS,N00;B00,,medium,Football booster club
+EIN-30-0131575,N00,MS,N00;B94,,medium,Athletics booster club
+EIN-39-1632711,M24,RG,M24,,high,Fire protection
+EIN-45-4837546,K31,RG,K31,,high,Food pantry distribution
+EIN-27-3228712,A23,RG,A23,,medium,Unity festival and youth dance and sports
+EIN-45-4013343,,RG,,E40,medium,Reproductive health education and housing
+EIN-20-3244567,I60,RG,I60,I20,medium,Neighborhood crime prevention patrol
+EIN-35-2159001,B00,MS,B00,,medium,Foundation for Lutheran school scholarships
+EIN-46-2427706,X20,RG,X20,,low,Retreat only
+EIN-42-1685982,P20,RG,P20;B60,,low,Community financial education thin text
+EIN-74-2601188,O41,MS,O41;I60,,medium,Explorer post advisors scholarships
+EIN-46-5468220,T90,RG,T90,,low,Named foundation grants for youth and golf legacy
+EIN-86-1170272,P84,RG,P84,,medium,Haitian community services
+EIN-20-3574586,L22,RG,L21;L22,,high,Low income elderly housing
+EIN-80-0962264,M24,RG,M24,,high,Volunteer fire company
+EIN-27-2703426,C36,MT,C36,,high,Forest collaborative support
+EIN-63-0819233,,MS,,H90,medium,Supports university health system research and education
+EIN-90-0942554,B24,RG,B24,,high,Public charter school K-8
+EIN-62-1553312,E90,RG,E90,,medium,Respite for Alzheimer caregivers
+EIN-84-1712256,G30,RG,G30;G40,,high,Prostate cancer coalition
+EIN-26-4069905,G30,RG,G30;E00,,medium,Cancer fundraising for children and research
+EIN-59-3648501,X20,RG,X20,,high,Church planting and evangelism
+EIN-47-5198975,U41,RG,U41,,medium,FIRST robotics team
+EIN-20-5027699,Q33,RG,Q33,,medium,Mission school in Liberia
+EIN-27-5571355,P28,RG,P28;A23,,medium,Ethnic community center
+EIN-46-5612227,P32,RG,P32,,high,Support for foster families
+EIN-46-1222839,F00,RG,F00,,medium,Mental health awareness and grants
+EIN-90-0501573,,RG,,L21,medium,Affordable rental housing provider
+EIN-45-4856406,B82,RG,B82;T30,,high,Scholarship granting for Christian schools
+EIN-75-2816066,H30,RG,H30;G80;H00,,high,Mesothelioma research funding and patient support
+EIN-45-1799529,A80,RG,A80,,high,Historic preservation museum
+EIN-45-2286709,Q33,RG,Q33,,medium,Aid and Christian education for children in Honduras
+EIN-27-3013125,P33,RG,P33;B90,,medium,After school child care
+EIN-46-5306418,,RG,O99,K30,medium,Free meals for children
+EIN-45-3784984,B80,RG,B80,,high,Student council association
+EIN-26-2657759,A6E,RG,A6E,,high,Dance and performing arts school
+EIN-62-1216888,A82,RG,A82,,high,Historical society
+EIN-43-1418689,E50,RG,E50;E99,,medium,Assistive technology and wheelchairs
+EIN-13-3602365,A00,MS,A00;Q21,A51,medium,Friends of London portrait museum
+EIN-45-0492753,C32,RG,C32,,medium,Water quality monitoring for members
+EIN-30-0754638,,RG,,P85,medium,Homeless support supplies
+EIN-26-2873124,P99,RG,P99,P60,medium,Emergency material assistance
+EIN-86-0695862,G81,RG,G81,,high,HIV AIDS services
+EIN-45-4009377,Q33,MS,Q33,,medium,Support for orphanage in Uganda
+EIN-56-2500794,Q33,RG,Q33,,medium,Orphanages abroad
+EIN-47-5424963,,RG,,A27,medium,Centennial parade community celebration
+EIN-13-4351984,,RG,,,none,See Schedule O
+EIN-90-0714361,B82,RG,B82,,low,Single award to schools foundation
+EIN-59-3652641,B99,RG,B99;P50,,low,Charitable education vague
+EIN-45-3637215,,RG,,,none,Uninformative
+EIN-47-4304986,X90,RG,X90,,low,Association of churches
+EIN-59-3708106,P20,RG,P20;A23,,low,African American community development
+EIN-30-0144364,V22,RP,V22,,medium,Economic education and research
+EIN-27-3259744,,RG,,N52,medium,County agricultural fair
+EIN-66-0457384,G9B,AA,G9B,,high,International hand surgery society federation
+EIN-43-2109336,P33,RG,P33;S20,,medium,Child care and meals sponsor
+EIN-26-1399433,X20,RG,X20,,high,Christian men retreats
+EIN-20-0993106,T31,MS,T31;T30,,medium,Supporting org of community foundation
+EIN-36-4519393,Q41,RG,Q41;X99,,medium,Meditation groups for world peace
+EIN-27-3164321,Q33,MS,Q33,,medium,Orphan care abroad and grants to partners
+EIN-27-5554961,N67,RG,N67;C32,,medium,Scuba club with ocean cleanup
+EIN-02-0612110,I60,PA,I60;I00,,low,Police canine handler testing and certification
+EIN-61-1504739,X30,MS,X30,,medium,Jewish religious teaching in Jerusalem
+EIN-83-0604576,B82,RG,B82,,high,Scholarships to students
+EIN-47-3649523,D60,RG,D60,F30,medium,Animal sanctuary with animal-assisted therapy
+EIN-20-3775972,B99,MT,B99;W70,,medium,Professional development for school leaders
+EIN-27-2195454,C34,RG,C34,,medium,Community farm and natural burial ground
+EIN-80-0813815,N32,MS,N32,,high,Parks foundation fundraising
+EIN-45-4153732,D20,RG,D20,,high,Farm animal sanctuary
+EIN-45-0487246,C35,RG,C35,,medium,Tribal renewable energy projects
+EIN-42-1640827,B00,AA,B00,,medium,Education policy alliance and conferences
+EIN-26-1289148,G43,RG,G43,,medium,Funds AEDs for cardiac rescue
+EIN-61-1596586,E90,PA,E90,,medium,Professional nursing association
+EIN-30-0259272,N00,MS,N00;B00,,medium,Football booster club
+EIN-26-2371941,D20,RG,D20,,high,Dog rescue
+EIN-75-3097666,,MS,,S80,low,Rotary district fundraising for Rotoplast
+EIN-11-3819643,P20,RG,P20,P60,medium,Food furniture and cash assistance
+EIN-59-3813356,,RG,,,none,Community betterment; see Schedule O
+EIN-92-0169940,L20,RG,L20;L21,,high,Operates low income housing
+EIN-45-5354878,,RG,,P33,medium,Daycare and after school care
+EIN-27-0237341,B28,RG,B28,,medium,French language after school and camps
+EIN-62-6343892,X20,MS,X20,,medium,Trust benefiting a church
+EIN-13-4130096,Q70,RG,Q70,,medium,Falun Gong information and human rights
+EIN-54-1444525,,RG,,,none,Public announcements only
+EIN-20-5763648,T20,RG,T20,P60,medium,Cash aid for medical emergencies
+EIN-90-0750005,,RG,,B82,medium,Tuition scholarships for MBA students
+EIN-30-0527856,,RG,,P60,medium,Donated household goods to low income families
+EIN-55-0852814,A82,RG,A82,,low,Antique farm equipment education
+EIN-52-2328472,B82,RG,B82,,high,College scholarships
+EIN-46-2630190,Q33,RG,Q33;X20,,medium,Mission teams to medical center in Mozambique
+EIN-47-4695836,T31,RG,T31,,high,Community foundation awarding scholarships
+EIN-20-4799819,E22,MS,E22;E20,,medium,Hospital auxiliary gift shop
+EIN-47-1846514,B82,RG,B82,,high,Veterans family scholarship fund
+EIN-27-3631584,A80,RG,A80,,medium,Lighthouse restoration
+EIN-95-3497064,,RG,,R20,low,African American LAPD group equality advocacy
+EIN-65-1317810,P28,RG,P28;S22,,medium,Community park and clubhouse
+EIN-01-0960774,K30,RG,K30,,high,Food distribution for needy
+EIN-22-3201959,B00,MS,B00,,high,Foundation for special services school district
+EIN-27-4435744,N65,RG,N65;O50,,high,Youth football and cheer league
+EIN-04-3355127,E00,AA,E00;E99,,medium,Health system advocacy and grants
+EIN-27-5177332,Y20,PA,Y20,,low,Insurance claims association charity golf
+EIN-26-2066331,P47,RG,P47,,high,Pregnancy center
+EIN-81-1690796,G30,RG,G30;E00,,medium,Support for families affected by cancer
+EIN-20-0947831,E00,MS,E00,,medium,Foundation for continuing and home care
+EIN-47-0932204,L20,RG,L20;L00,,medium,Housing for mentally ill and homeless
+EIN-64-0947447,N00,MS,N00;B00,,medium,Athletic foundation for school district
+EIN-20-3404109,B21,RG,B21;P33,,medium,Early childhood education and care
+EIN-45-1855403,D20,RG,D20;D00,,high,Dog rescue and veterinary care
+EIN-74-2608764,P74,MS,P74;P00,,medium,Funds hospice care for uninsured
+EIN-26-0604624,A50,PA,A50,,high,Museum educators professional group
+EIN-42-1545511,W40,RG,W40,,high,Public transportation service
+EIN-16-1765276,S20,RG,S20;P84,,medium,Immigrant microlending and asset building
+EIN-30-0194364,P50,RG,P50,,medium,Information and referral hotline
+EIN-32-0046759,P74,MS,P74;P00,,medium,Funds hospice and home
+EIN-64-0908002,,RG,,B21,medium,Preschool and daycare
+EIN-16-1695931,N65,MS,N65;B00,,high,Football booster club
+EIN-20-3591894,F00,RG,F00;E70,,medium,Pediatric mental health screening
+EIN-46-1295667,Q33,RG,Q33,,medium,School for orphans in Kenya
+EIN-27-2059536,X00,RG,X00,,medium,Christian leadership curriculum
+EIN-77-0651642,A23,RG,A23;Q21,,low,Brazilian cultural center; mission thin
+EIN-45-4539743,Q30,RG,Q30,,medium,Water purification development in Dominican Republic
+EIN-56-2602213,Q33,RG,Q33,,medium,Care for orphans in South Africa
+EIN-27-2614027,K26,RG,K26,,medium,Junior livestock show and sale
+EIN-01-0463028,C30,RG,C30,,medium,Urban land trust and trail network
+EIN-74-3006565,M00,PA,M00,M24,medium,Fire district association
+EIN-93-1126176,A40,RG,A40;N50,,medium,Quilting guild
+EIN-47-1087192,,RG,,F30,medium,Behavioral health outreach and recovery
+EIN-47-3211538,M24,MS,M24,,high,Supports fire department
+EIN-36-4254819,F22,RG,F22,,medium,Luncheon and retreat for addicted women in recovery
+EIN-45-4947528,E00,RG,E00;P75,E92,medium,Home health help for elderly
+EIN-47-5018783,S20,RG,S20;T31,,medium,Community development
+EIN-13-4224704,,RG,,A40,low,Art gallery educating public
+EIN-26-4095233,S20,RP,S20;J00,,medium,Research on workforce and economic development
+EIN-26-2948288,,RG,,L20,high,Affordable housing development and rentals
+EIN-27-0093393,,MS,,T70,high,Federated workplace giving for member charities
+EIN-27-0254185,,RG,,I40,high,Offender reentry ministry and housing
+EIN-46-5749360,X20,RG,X20,,high,Partnership of churches
+EIN-95-4596990,X40,RG,X40,,high,Islamic heritage center and relief
+EIN-63-0912045,P30,RG,P30;P28,,medium,Grants to youth programs
+EIN-55-0749735,P40,RG,P40,,high,Family resource center
+EIN-20-1755229,M20,RG,M20,,medium,Disaster medicine training and research
+EIN-47-5368529,G30,MS,G30,,medium,Donation to cancer foundation
+EIN-47-2566705,N52,MS,N52;B99,,medium,Friends of county fair with scholarships
+EIN-46-5077536,D99,RG,D99,D30,medium,Bat conservation education
+EIN-27-2223816,F00,MS,F00;B00,,medium,Psychology specialty board certification
+EIN-13-3839101,L21,RG,L21,,high,Low income rental housing
+EIN-88-2809178,F99,RG,F99,,high,Suicide prevention
+EIN-35-2383452,N60,MS,N60,,high,Wrestling booster club
+EIN-87-0745403,,RP,,U50,medium,Bioinformatics conference
+EIN-45-2343023,B00,MS,B00,,medium,Band boosters
+EIN-47-3187874,,RG,,L20,medium,Community land trust affordable housing
+EIN-46-1206302,D20,RG,D20,,medium,Dog rescue ranch
+EIN-27-4542683,B90,RG,B90,,low,Academic exchange and networking
+EIN-14-1967247,I60,RG,I60;I00,,medium,Flags for families of fallen peace officers
+EIN-47-1555234,N6A,RG,N6A,,low,Charitable golf events
+EIN-77-0640000,C35,RG,C35,,medium,Clean energy entrepreneur grants
+EIN-86-1080776,B00,MS,B00;A69,,medium,Middle school orchestra boosters
+EIN-46-3963537,O50,RG,O50,,medium,Youth baseball and basketball in Nicaragua
+EIN-72-1551104,,RG,,B99,medium,STEM robotics competitions and teacher training
+EIN-84-1520728,,RG,,,none,Uninformative
+EIN-46-0547813,O50,RG,O50,,low,Bike repair and giveaways
+EIN-75-3046415,B82,MS,B82;A32,,medium,Scholarships and TV academy support
+EIN-01-0628078,A32,RG,A32,,high,Community access television
+EIN-46-4021815,X20,RG,X20,,high,Gospel ministry
+EIN-61-1156092,,PA,,K20,medium,Fruit and vegetable growers conference
+EIN-45-4300694,G80,RG,G80;E60,,medium,Lupus awareness and support
+EIN-47-2110206,X20,RG,X20,,high,Church planting
+EIN-26-2639107,,NS,,J40,medium,Title holder for union local property
+EIN-47-3467771,,RG,,Y43,medium,Employer health benefit trust
+EIN-27-2899392,Q33,RG,Q33,,medium,Feeding homeless and orphans with gospel
+EIN-27-3641289,,RG,,B20,high,Charter school
+EIN-91-1807304,W00,MT,W00,,medium,Collaborative governance assistance to states
+EIN-45-2994660,G41,RG,G41,,medium,Free eye surgery and clinics
+EIN-46-1916701,H45,RG,H45,,high,Lung disease research network
+EIN-48-1009238,E90,PA,E90;E00,,medium,Emergency nurses association chapter courses
+EIN-32-0365452,B00,RG,B00,B21,medium,Early learning center and child care
+EIN-46-1839725,,RG,,N63,medium,Baseball for children with disabilities
+EIN-20-5986583,X20,RG,X20;P30,,medium,Evangelism to youth through music
+EIN-27-0348011,,PA,,G90,medium,Pediatric interventional radiology society
+EIN-64-6023669,M00,MS,M00;I60;I00,,medium,Supports police and fire departments
+EIN-26-1236570,G30,RG,G30,,medium,Aid to law enforcement families with cancer
+EIN-45-4833884,N67,RG,N67,,high,Youth swim club
+EIN-95-2833815,,RG,,I23,medium,DUI classes
+EIN-20-2220389,O52,MS,O52,,high,FFA alumni support for members
+EIN-81-2107435,P60,RG,P60,,high,Meals and clothing for homeless
+EIN-31-1675769,O50,RG,O50;W70,,medium,Youth leadership study abroad
+EIN-34-6819028,B82,RG,B82,,high,High school scholarships
+EIN-22-3744037,H30,RG,H30;H00,,medium,Ovarian cancer awareness and research funding
+EIN-65-1243140,B00,MS,B00;B20,,medium,High school choral boosters
+EIN-26-0454779,T31,MS,T31,,low,City projects foundation
+EIN-45-3683043,L99,RG,L99;W30,,medium,Housing and services for veteran families
+EIN-47-2959935,K30,RG,K30;P99,,medium,Pay what you can meals
+EIN-75-2732729,,MT,,S02,medium,Nonprofit grant writing training
+EIN-27-0924053,X20,RG,X20;W70,,medium,Christian leadership ministry
+EIN-20-4904437,G40,RG,G40,,medium,Endometriosis awareness education and research
+EIN-87-0669128,,RG,,P80,medium,Pre-vocational and independent living skills for disabled
+EIN-20-8753042,C42,RG,C42,,high,Master gardener education
+EIN-26-3528894,,RG,,A27,medium,Community music festival
+EIN-47-4742565,A23,RG,A23,,medium,Native American cultural center
+EIN-36-4778907,D20,RG,D20,,high,Companion animal rescue
+EIN-72-0743677,F22,RG,F22;F50,,high,Substance abuse treatment
+EIN-02-0794060,N69,RG,N69;O50,,medium,High school equestrian teams
+EIN-34-1816401,E92,MS,E92;E00,,medium,Foundation for visiting nurse home health
+EIN-56-2398868,X20,RG,X20;X21,,medium,Missionary schools and church planting
+EIN-90-0146840,,RG,,,none,Please see attached
+EIN-45-5039139,C32,RG,C32,,medium,Ocean observing data and education
+EIN-46-1390755,,RG,,I71,low,Woman abuse thin text
+EIN-81-0746386,X20,RG,X20,,medium,Disburses funds to ministries
+EIN-46-4454883,,RG,,P29,medium,Thrift sales for charity
+EIN-20-1059112,G30,RG,G30;G00,,high,Cancer scholarships and funding
+EIN-93-6031295,,MS,,Y40,medium,Masonic lodge facility management
+EIN-46-5445364,N68,RG,N68,,medium,Ski coaching and racing
+EIN-59-1028709,J22,RG,J22;B30,,medium,Apprentice training for trades
+EIN-20-3469787,I43,RG,I43,,medium,Programs for incarcerated individuals and families
+EIN-26-1640345,,RG,,F21,medium,Drug prevention coalition
+EIN-47-3151385,W70,RG,W70,,high,Leadership school
+EIN-47-2463569,B82,RG,B82,,high,Scholarships for mortuary students
+EIN-46-1484699,,RG,,P82,low,Canoe race fundraiser donating to ARC
+EIN-04-3777159,,RG,,N50,low,Astrology discussion forum
+EIN-59-3023229,A6C,MS,A6C;B00,,medium,Band and orchestra boosters
+EIN-56-1859303,A62,RG,A62;X99;A6E,,medium,Christian dance company
+EIN-47-3142276,G25,RG,G25;P40,,high,Down syndrome family support
+EIN-46-2341238,F30,RG,F30,,medium,Trauma therapy services
+EIN-26-4603127,N00,MS,N00;B00,,medium,Athletic boosters
+EIN-46-3424470,B00,RG,B00,,medium,Supplies for rural schools in Afghanistan
+EIN-13-4243053,W30,RG,W30,,medium,Veterans council
+EIN-47-5548831,A68,RG,A68,,medium,Concerts for prisons and nursing homes
+EIN-45-5177314,E00,RG,E00,,low,Health and welfare vague
+EIN-27-2056229,,RG,,A23,medium,Multicultural festival and disaster awareness
+EIN-35-2390673,A6B,RG,A6B,,high,Community chorale
+EIN-60-2596667,M23,RG,M23,,high,Sheriff search and rescue
+EIN-22-3430467,X00,RG,X00,,medium,Spiritual conferences
+EIN-27-3113428,E32,RG,E32,,high,Community health center
+EIN-27-3129182,S80,RG,S80,,high,Rotary club
+EIN-38-3761329,N00,MS,N00;B20,,medium,Football booster club
+EIN-47-1558076,G30,RG,G30,,medium,Support for dance community impacted by cancer
+EIN-45-5288274,I60,MS,I60,,low,Police group travel to Washington
+EIN-81-1645613,R00,AA,R00,,medium,Criminal record consequences advocacy and information
+EIN-64-0432624,N63,RG,N63,,high,Youth baseball and softball
+EIN-46-1121801,X20,RG,X20,,medium,Loan grants for Lutheran church workers
+EIN-31-1596920,K00,MS,K00,,medium,Facilities for agricultural extension
+EIN-27-0362341,,RG,,,none,Maintenance and repairs only
+EIN-80-0615084,O50,RG,O50,,low,Animal-assisted youth ranch
+EIN-26-0441040,S20,RG,S20;L50,,low,Neighborhood networking
+EIN-45-5538995,P60,RG,P60,,high,Household goods for needy families
+EIN-20-1251187,,RG,,W99,low,Grants for rural airstrip safety
+EIN-83-0449421,E20,MS,E20;E00,,medium,Hospital foundation
+EIN-20-2212655,B70,MS,B70,,high,Library endowment
+EIN-22-3225700,P99,RG,P99,K31,medium,Food pantry
+EIN-45-4639407,P00,MS,P00,,medium,Supports human services campus
+EIN-80-0556831,P20,RG,P20,K31,medium,Food distribution and family aid
+EIN-46-3527551,H98,RP,H98,,medium,Child development and digital media research
+EIN-16-1696171,N68,RG,N68,,high,Youth hockey
+EIN-38-3596904,P40,RG,P40,,high,Family support center
+EIN-47-2139071,,RG,,I40,medium,Offender reentry and employment
+EIN-32-0249964,G41,RG,G41;Q33,,medium,Eye surgery in developing countries
+EIN-68-0109311,I72,PA,I72,,medium,Child abuse professional society awards
+EIN-38-3868227,P20,RG,P20;X20,,low,Support for disabled and chronically ill
+EIN-45-4647789,E21,RG,E21,,medium,Community health screenings
+EIN-26-2449342,X84,RG,X84;A34,,high,Catholic radio stations
+EIN-84-1332310,S32,RG,S32;S20,,medium,County economic growth promotion
+EIN-93-1002077,,RG,,N69,low,Equestrian events and rural lifestyle
+EIN-27-1002074,P20,RG,P20,P60,medium,Person-to-person aid to families in need
+EIN-27-2799002,A99,RG,A99;X30,,medium,Jewish cultural and heritage causes
+EIN-47-3634687,X30,RG,X30,P60,medium,Jewish aid for families in financial distress
+EIN-54-1826229,B82,MS,B82;T20;T30,,medium,Scholarships and donations by Legion foundation
+EIN-45-2545276,F22,RG,F22;L40,,medium,Sober housing for men in recovery
+EIN-14-1855127,B00,MS,B00;B90,,medium,Education foundation for school district
+EIN-94-3223734,B70,MS,B70,,high,Library foundation
+EIN-46-0875389,B94,MS,B94,,high,School support association
+EIN-45-0749063,D32,RG,D32,D30,low,Wildlife education with animal ambassadors
+EIN-27-1074284,A6B,RG,A6B;X20,,medium,Youth Christian choir
+EIN-75-3034693,L20,RG,L20;L21,,medium,Affordable housing development
+EIN-32-0207058,A84,RG,A84,A80,low,Teaches US history; Civil War society
+EIN-02-0529397,X50,RG,X50,,high,Buddhist meditation society
+EIN-26-1720415,P60,MS,P60,K30,medium,Fundraising for hunger organizations
+EIN-47-2516951,G43,RG,G43,,medium,Cardiovascular education and research
+EIN-84-4439745,,PA,,W30,medium,Hosts National Guard association conference
+EIN-59-3289594,I40,RG,I40,,medium,Offender drug rehabilitation and employment
+EIN-84-1580593,N60,RG,N60;O50,,medium,Judo instruction
+EIN-26-3351466,X20,RG,X20;Q30,,medium,Feeding and gospel outreach in Romania
+EIN-26-4280995,,MS,,F22,medium,Endowment supporting addiction recovery services
+EIN-83-0318557,S20,RG,S20,,low,Assists local organizations
+EIN-46-1961135,Q99,RG,Q99,,medium,Support for a Haitian school
+EIN-03-0212039,F99,RG,F99;F30;P20,,medium,Community mental health and developmental services
+EIN-52-1942418,,RG,,F30,high,Mental health rehabilitation services
+EIN-83-4436167,O50,RG,O50;P50,,medium,Empowerment of young girls and women
+EIN-27-1178342,B00,MT,B00;W70,,medium,Support for school leaders
+EIN-31-1367737,L20,RG,L20,,medium,Affordable senior independent living housing
+EIN-46-2546719,B84,MS,B84,,high,Medical college alumni association
+EIN-45-2777184,E00,RP,E00,,medium,Health care policy research
+EIN-47-2297522,A6C,MS,A6C;B00,,medium,Band and orchestra parent group
+EIN-20-3867448,,RG,,P99,low,Transportation for the poor
+EIN-45-4024609,P46,RG,P46,,high,Christian family counseling
+EIN-22-2442177,A6C,MS,A6C;B00;B20,,medium,High school music parents association
+EIN-37-1742971,N63,RG,N63,,high,Youth baseball
+EIN-36-3713695,P20,RG,P20;S20,J22,medium,Poverty alleviation and employment training
+EIN-27-2967010,Y44,RG,Y44,,high,Government retiree health reimbursement trust
+EIN-16-1726990,B00,RG,B00,B60,low,Adult lectures on ethics and Western tradition
+EIN-47-1049379,,RG,,F30,medium,Counseling and mental health awareness
+EIN-80-0597268,O30,RG,O30,,medium,Mentoring and scholarships for construction careers
+EIN-27-3728623,A00,MS,A00;B20,,medium,Middle school band boosters
+EIN-11-3377429,X30,MS,X30,,medium,Funds Jewish seminary in Jerusalem
+EIN-47-4722702,C00,RG,C00;A68,,low,Music video promoting land protection
+EIN-36-4284993,B00,RG,B00,,medium,Education enhancement for children
+EIN-45-5135628,N63,MS,N63,,high,Baseball booster club
+EIN-13-4054768,X30,RG,X30;P20,,medium,Jewish campus ministry
+EIN-47-2389975,,RG,,C35,medium,Bioeconomy clean energy conference
+EIN-27-3272794,B82,RG,B82,,medium,Pageant scholarship competition
+EIN-45-3829131,N32,MS,N32;C50,,medium,Fundraising to build greenway trail
+EIN-27-4655716,N32,RG,N32,,medium,Bike trail building
+EIN-26-3657615,D00,MS,D00,D60,medium,Pet cemetery maintenance
+EIN-27-3426253,,RG,,G30,high,Aid for cancer patient expenses
+EIN-20-8921691,B82,RG,B82,,medium,Sponsorship of Kenyan students
+EIN-26-4160755,A80,RG,A80;A82,,medium,Pennhurst history preservation
+EIN-74-2586396,O52,RG,O52,,high,Youth livestock show
+EIN-52-2420995,E00,RP,E00;F52,,medium,Maternal child health research
+EIN-22-2146026,E62,RG,E62;M99,,medium,Volunteer ambulance and first aid
+EIN-27-3266517,N67,RG,N67;O50,,medium,Youth rowing club
+EIN-46-3535874,X20,RG,X20,,medium,Training pastors and church planting
+EIN-20-1781972,N65,RG,N65;O50,,high,Youth football and cheer
+EIN-20-4943021,B00,MS,B00,,medium,Financial literacy scholarships by bankers foundation
+EIN-58-1537582,E20,MS,E20;E00,,medium,Hospital foundation assistance
+EIN-26-3750378,G9B,PA,G9B;E30,,low,Cardiovascular surgery faculty practice
+EIN-76-0745118,X00,MS,X00,X30,medium,Jewish education and seminars for young adults
+EIN-84-1559541,F32,MS,F32,,medium,Property lessor for behavioral health affiliates
+EIN-32-0157967,P84,RG,P84,,medium,Haitian immigrant community services
+EIN-37-1394041,P46,RG,P46;P40;X00,,medium,Biblical counseling and training
+EIN-68-0455379,F32,RG,F32,,medium,Residential care for mentally ill
+EIN-47-5488937,,RG,,K30,low,Masonic foundation hunger relief
+EIN-46-3756713,G43,RG,G43,E30,medium,Cardiology practice
+EIN-54-6553683,W30,MS,W30,,medium,Trust supporting Navy League
+EIN-45-0453004,E91,MS,E91;E90,,medium,Foundation supporting nursing home
+EIN-82-2692557,P50,RG,P50,,low,Yoga and NA classes
+EIN-66-0480131,T31,RG,T31;S20,,high,Community foundation with fiscal sponsorship
+EIN-32-0311813,K30,RG,K30,,high,Food pantry
+EIN-45-0538259,C42,RG,C42,,medium,Master gardeners education and grants
+EIN-80-0253036,,RG,,T50,medium,Forum on Muslim philanthropy
+EIN-16-1423452,P70,MS,P70,,medium,Foundation for senior living services
+EIN-45-5190806,U34,PA,U34,,medium,Biostatistics symposium
+EIN-94-2943489,S99,RG,S99,,medium,RV storage for retirement communities
+EIN-27-4118171,C60,RG,C60,,medium,Environmental literacy education for K12
+EIN-46-5275096,W70,RG,W70;O50,,medium,Leadership education
+EIN-66-0486217,P30,RG,P30,P33,medium,Child care and food program
+EIN-25-1871397,X20,RG,X20,,medium,Youth ministry and basketball
+EIN-20-0634763,M24,MS,M24,,high,Supports fire department
+EIN-27-2677877,X00,RG,X00,,medium,Christian leadership development
+EIN-20-4181129,B00,MS,B00,,medium,Band boosters
+EIN-06-1773154,B94,MS,B94,,high,Elementary PTO
+EIN-80-0592945,L50,AA,L50;R99,,medium,Renters organizing and advocacy
+EIN-26-0175731,,RG,,B21,medium,Preschool and after school program
+EIN-47-4449946,P32,RG,P32,,high,Foster and adoption support
+EIN-93-1122656,A23,RG,A23,,medium,Chinese cultural and immigrant community programs
+EIN-26-3074415,,RG,,N52,high,Community fair
+EIN-46-2640266,B00,RG,B00;U41,,medium,K12 computer science education
+EIN-31-1387519,B00,MS,B00;B20,,medium,Athletic boosters for city schools
+EIN-22-3839462,X30,RG,X30,,medium,Yeshiva providing grants and services to nonprofits
+EIN-27-3287893,A68,RG,A68,,medium,Music lessons for children
+EIN-46-3657707,N69,RG,N69,,high,Youth riding lessons
+EIN-13-3985586,L21,RG,L21,,medium,Housing for deaf and disabled
+EIN-34-0807984,J22,RG,J22,,high,Electrical apprentice training
+EIN-47-3678257,W30,RG,W30,,medium,Veteran support
+EIN-32-0045239,S20,RG,S20;B60,,medium,Neighborhood youth and adult education
+EIN-26-3772574,O50,RG,O50,,low,Equine facility for youth and rodeos
+EIN-23-7315464,R99,RG,R99,,low,Publishes Free to Be works on equality
+EIN-02-0492976,E30,RG,E30,E32,medium,Community health center
+EIN-01-0676328,,RG,,Y42,high,Fraternal lodge c10
+EIN-80-0573170,A23,RG,A23;Q33,,low,Guinean cultural association with village aid
+EIN-20-2105613,M40,RG,M40;B99,M20,medium,Hurricane preparedness conference
+EIN-47-4076745,J99,RG,J99,J22,medium,Apprenticeships for STEM graduates and unemployed
+EIN-46-1260708,Q33,RG,Q33,,medium,Fresh water in Uganda
+EIN-75-2884702,A80,MS,A80,,medium,Colonial Virginia history society
+EIN-32-0244704,E00,PA,E00,G30,medium,Cutaneous lymphoma educational sessions
+EIN-26-1508675,,RG,,C30,medium,Environmental area preservation
+EIN-46-4275951,,RG,,,none,Mission listed as zero
+EIN-85-0459211,C35,MS,C35,,medium,Energy conservation for university
+EIN-04-2749823,B90,MT,B90;N99,,medium,Adventure program consulting and training
+EIN-52-2041766,X50,RG,X50,,high,Buddhist teaching
+EIN-33-0480906,S80,MS,S80,,medium,Rotary charitable foundation
+EIN-59-3434081,C30,RG,C30,,medium,Tropical field education and conservation
+EIN-47-0941676,D33,MS,D33,,medium,Friends of fish hatchery
+EIN-20-5524546,N00,MS,N00;B94,,high,Athletic boosters
+EIN-27-0799294,,RG,,E70,medium,One Health education and outreach
+EIN-33-1007278,G81,RG,G81,,medium,HIV housing and services
+EIN-77-0525624,I60,MS,I60;D60,,medium,Supports police canines
+EIN-47-4888808,P20,RG,P20;F70,,low,Dementia caregiver training and support
+EIN-77-0160465,B00,MS,B00,,high,Foundation supporting school district
+EIN-47-1169471,P74,MS,P74;E00,,high,Foundation supporting hospice

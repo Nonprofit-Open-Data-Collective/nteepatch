@@ -50,14 +50,16 @@ Three caveats:
 
 | Category | EINs | % |
 |---|---|---|
-| 1 Automatic, high confidence | 3,330,187 | 88.8 |
-| 2 Automatic temporary fix, flagged for review (medium and low) | 312,223 | 8.3 |
-| 3 Queue: mission available, no usable code | 290 | <0.1 |
+| 1 Automatic, high confidence | 3,359,047 | 89.6 |
+| 2 Automatic temporary fix, flagged for review (medium and low) | 283,400 | 7.6 |
+| 3 Queue: mission available, no usable code | 253 | <0.1 |
 | 4 Flag: no usable code, no mission | 106,914 | 2.9 |
 
 Category 3 started at 8,914 orgs. Each one's mission was reviewed and coded (`output/mission_review/reviewed_cat3.csv`; scripts `20`–`21`): 3,170 high confidence moved to category 1, 5,454 medium or low moved to category 2, and 290 with missions too vague to code ("see Schedule O", "N/A") remain. A 45-row spot-check found all high-confidence codes correct and 14 of 15 medium ones defensible.
 
-Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot); about 40% of them have mission or program text to review.
+Category 1 is single-code orgs, conflicts within one major group, conflicts settled by the 501(c) subsection rule, and high-confidence crosswalk or mission-review fixes. Category 2 is mostly conflicts across major groups that the subsection rule doesn't settle (about 60% acceptable in the 2,000-org pilot).
+
+**Version 3 (2026-12-17): review waves W1–W3.** Every flagged org with mission or program text was coded from that text by LLM review: 110,246 EINs in three waves, briefed by problem (`prompts/`). Spot-checks found 586 of 608 re-judged answers acceptable (96.4%). Reviewed answers now outrank the rules and earlier mission-only reviews, and a reviewer's write-in code beats its candidate pick (arbiter: 49 better, 11 tie, 0 worse on 60 rows). What remains in category 2 are cross-major conflicts with **no** text (about 192k, hybrid rule) plus reviewed codes rated medium or low. Details: [DELIVERABLES.md](DELIVERABLES.md).
 
 Version 2 (2026-12-17) made three changes:
 
